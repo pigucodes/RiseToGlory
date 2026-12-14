@@ -25,6 +25,7 @@ namespace RiseToGlory.Core
         public readonly GameDatabase Db;
         public readonly CareerState S;
         readonly Rng rng;
+        double weightMultiplier = 1.0; // reputation weight of the match being played (cups use their prestige)
 
         const double EventChancePerWeek = 0.28;
 
@@ -34,6 +35,13 @@ namespace RiseToGlory.Core
             S = state;
             rng = new Rng(S.rng);
             while (S.player.progress.Count < Ratings.StatCount) S.player.progress.Add(0f);
+
+            // Saves from before the calendar existed: one league round per week
+            if (S.calendar.Count == 0 && S.rounds > 0)
+            {
+                for (int r = 0; r < S.rounds; r++) S.calendar.Add(new CalendarSlot { leagueRound = r });
+            }
+            S.saveVersion = 2;
         }
 
         // =====================================================================
@@ -132,7 +140,64 @@ namespace RiseToGlory.Core
             }
         }
 
-        public Fixture NextFixture() => S.fixtures.FirstOrDefault(f => f.round == S.week && (f.home == S.clubId || f.away == S.clubId));
+        public CalendarSlot CurrentSlot => S.week >= 0 && S.week < S.calendar.Count ? S.calendar[S.week] : null;
+
+        public CupRun CupRunOf(string cupId) => S.cups.FirstOrDefault(c => c.cupId == cupId);
+
+        /// <summary>The player's league fixture this week, or null (cup week or a bye).</summary>
+        public Fixture NextFixture()
+        {
+            var slot = CurrentSlot;
+            if (slot == null || slot.cup) return null;
+            return S.fixtures.FirstOrDefault(f => f.round == slot.leagueRound && (f.home == S.clubId || f.away == S.clubId));
+        }
+
+        public class UpcomingMatch
+        {
+            public string competition;
+            public string round;
+            public string home;
+            public string away;
+            public bool cup;
+        }
+
+        /// <summary>What the player's club plays this week, league or cup. Null if nothing.</summary>
+        public UpcomingMatch NextMatch()
+        {
+            var slot = CurrentSlot;
+            if (slot == null) return null;
+            if (slot.cup)
+            {
+                var run = CupRunOf(slot.cupId);
+                var tie = run?.ties.FirstOrDefault(t => t.home == S.clubId || t.away == S.clubId);
+                return tie == null ? null : new UpcomingMatch { competition = run.name, round = run.roundName, home = tie.home, away = tie.away, cup = true };
+            }
+            var fx = NextFixture();
+            return fx == null ? null : new UpcomingMatch { competition = S.competitionName, round = $"Matchday {slot.leagueRound + 1}", home = fx.home, away = fx.away };
+        }
+
+        /// <summary>One line per cup the player's club entered this season.</summary>
+        public List<string> CupStatusLines()
+        {
+            var lines = new List<string>();
+            foreach (var run in S.cups.Where(c => c.playerClubEntered))
+            {
+                string status;
+                if (run.winner == S.clubId) status = "Winners!";
+                else if (!string.IsNullOrEmpty(run.playerExit)) status = $"Out in the {run.playerExit}";
+                else if (!string.IsNullOrEmpty(run.winner)) status = $"Won by {ClubName(run.winner)}";
+                else if (run.roundsPlayed == 0) status = "Not started";
+                else status = $"Still in: {run.roundName ?? "next round"}";
+                lines.Add($"{run.name}: {status}");
+            }
+            return lines;
+        }
+
+        public string LeagueFlagOf(string clubId)
+        {
+            var m = S.leagues.FirstOrDefault(l => l.clubIds.Contains(clubId));
+            return m == null ? null : Db.LeagueInfo(m.leagueId)?.flag;
+        }
 
         public List<TableRow> SortedTable()
         {
@@ -274,40 +339,63 @@ namespace RiseToGlory.Core
         {
             if (S.phase != Phase.Match) return;
             var p = S.player;
-            var fx = NextFixture();
-            var report = new MatchReport { valid = true, round = S.week };
+            var slot = CurrentSlot;
+            var report = new MatchReport { valid = true, round = S.week, competition = S.competitionName };
+            weightMultiplier = 1.0;
 
-            foreach (var f in S.fixtures.Where(f => f.round == S.week && f != fx))
+            if (slot != null && slot.cup)
             {
-                SimScore(TeamLevel(f.home), TeamLevel(f.away), out f.homeGoals, out f.awayGoals);
-                f.played = true;
-                ApplyResult(f);
+                var run = CupRunOf(slot.cupId);
+                var def = Db.Cup(slot.cupId);
+                report.cup = true;
+                report.competition = run?.name ?? slot.cupId;
+                report.cupRound = run?.roundName;
+                weightMultiplier = def?.prestige ?? 1.0;
+                if (run != null) PlayCupRound(run, report);
             }
+            else
+            {
+                int round = slot?.leagueRound ?? S.week;
+                var fx = NextFixture();
+                foreach (var f in S.fixtures.Where(f => f.round == round && f != fx))
+                {
+                    SimScore(TeamLevel(f.home), TeamLevel(f.away), out f.homeGoals, out f.awayGoals);
+                    f.played = true;
+                    ApplyResult(f);
+                }
 
-            if (fx == null)
-            {
-                report.selection = Selection.NoFixture;
-                report.summary = "No fixture this week. A chance to recharge.";
+                if (fx == null)
+                {
+                    report.selection = Selection.NoFixture;
+                    report.summary = "No fixture this week. A chance to recharge.";
+                }
+                else
+                {
+                    PlayOwnMatch(fx.home, fx.away, report, out fx.homeGoals, out fx.awayGoals);
+                    fx.played = true;
+                    ApplyResult(fx);
+                }
             }
-            else PlayOwnFixture(fx, report);
 
             // End of week
             p.fitness = Clamp(p.fitness + 12, 0, 100);
             if (p.injuryWeeks > 0) p.injuryWeeks--;
             S.lastMatch = report;
             S.week++;
+            AdvanceCalendar();
 
             if (S.week >= S.rounds) EndSeason();
             else S.phase = Phase.Training;
         }
 
-        void PlayOwnFixture(Fixture fx, MatchReport report)
+        /// <summary>Plays the player's own match. Fills the report and returns the score.</summary>
+        void PlayOwnMatch(string homeId, string awayId, MatchReport report, out int homeGoals, out int awayGoals)
         {
             var p = S.player;
             int ovr = Overall;
-            bool home = fx.home == S.clubId;
-            report.homeId = fx.home;
-            report.awayId = fx.away;
+            bool home = homeId == S.clubId;
+            report.homeId = homeId;
+            report.awayId = awayId;
             report.playerIsHome = home;
             float myLevel = TeamLevel(S.clubId);
 
@@ -335,25 +423,23 @@ namespace RiseToGlory.Core
             }
 
             // ---- Team result ----
-            float hs = TeamLevel(fx.home), aws = TeamLevel(fx.away);
+            float hs = TeamLevel(homeId), aws = TeamLevel(awayId);
             if (minutes > 0)
             {
                 float boost = (ovr - myLevel) * 0.12f * minutes / 90f;
                 if (home) hs += boost; else aws += boost;
             }
-            SimScore(hs, aws, out fx.homeGoals, out fx.awayGoals);
-            fx.played = true;
-            ApplyResult(fx);
-            report.homeGoals = fx.homeGoals;
-            report.awayGoals = fx.awayGoals;
-            int forGoals = home ? fx.homeGoals : fx.awayGoals;
-            int against = home ? fx.awayGoals : fx.homeGoals;
+            SimScore(hs, aws, out homeGoals, out awayGoals);
+            report.homeGoals = homeGoals;
+            report.awayGoals = awayGoals;
+            int forGoals = home ? homeGoals : awayGoals;
+            int against = home ? awayGoals : homeGoals;
 
             // ---- Player contribution and feed ----
             float quality = Math.Max(0.4f, Math.Min(1.45f, 1f + (ovr - myLevel) * 0.04f));
             var events = new List<KeyValuePair<int, string>>();
             string mine = TeamName(S.clubId);
-            string opp = TeamName(home ? fx.away : fx.home);
+            string opp = TeamName(home ? awayId : homeId);
 
             for (int i = 0; i < forGoals; i++)
             {
@@ -389,7 +475,7 @@ namespace RiseToGlory.Core
                 bool isGoal = e.Value.StartsWith("GOAL") || e.Value.StartsWith("Goal");
                 report.feed.Add(isGoal ? $"{e.Key}'  {e.Value}  ({h}-{a})" : $"{e.Key}'  {e.Value}");
             }
-            report.feed.Add($"Full time: {TeamName(fx.home)} {fx.homeGoals}-{fx.awayGoals} {TeamName(fx.away)}");
+            report.feed.Add($"Full time: {TeamName(homeId)} {report.homeGoals}-{report.awayGoals} {TeamName(awayId)}");
 
             // ---- Rating ----
             report.minutes = minutes;
@@ -436,7 +522,8 @@ namespace RiseToGlory.Core
                 p.morale = Clamp(p.morale + morale, 0, 100);
                 p.fitness = Clamp(p.fitness - (int)Math.Round(20.0 * m.minutes / 90.0), 0, 100);
 
-                double repDelta = (m.rating - 6.6) * CompetitionWeight() + m.goals * 0.3 * CompetitionWeight();
+                double w = CompetitionWeight() * weightMultiplier;
+                double repDelta = (m.rating - 6.6) * w + m.goals * 0.3 * w;
                 p.reputation = Clamp(p.reputation + ProbRound(repDelta), 0, 100);
 
                 float mult = GrowthMultiplier();
@@ -509,6 +596,19 @@ namespace RiseToGlory.Core
                 : "You didn't make a single appearance this season.");
             int delta = rec.overallEnd - rec.overallStart;
             S.reviewNotes.Add($"Overall rating: {rec.overallStart} -> {rec.overallEnd} ({Signed(delta)}).");
+
+            // Cups and silverware
+            FinishCups();
+            foreach (var line in CupStatusLines()) S.reviewNotes.Add(line);
+            if (pos == 1)
+            {
+                bool pro = S.status == CareerStatus.Professional;
+                AwardTrophy(pro ? S.competitionName : $"{S.competitionName} (youth)", pro ? "league" : "youth");
+                S.reviewNotes.Add($"Champions! {TeamName(S.clubId)} win the {S.competitionName}.");
+            }
+            int wonThisSeason = S.trophies.Count(t => t.seasonYear == S.seasonYear);
+            if (wonThisSeason > 0)
+                S.reviewNotes.Add($"Trophies this season: {string.Join(", ", S.trophies.Where(t => t.seasonYear == S.seasonYear).Select(t => t.name))}.");
 
             // Capture before memberships, age and club change
             float levelThisSeason = TeamLevel(S.clubId);
@@ -800,6 +900,193 @@ namespace RiseToGlory.Core
             S.reviewNotes.Clear();
             S.mustChooseOffer = false;
             S.pendingEventId = null;
+
+            SetupCups();
+            BuildCalendar();
+            AdvanceCalendar();
+        }
+
+        // ------------------------------------------------------------------ cups
+
+        float Strength(string clubId) => Db.Club(clubId)?.strength ?? 60;
+
+        void SetupCups()
+        {
+            S.cups = new List<CupRun>();
+            foreach (var def in Db.Cups)
+            {
+                var entrants = new List<string>();
+                foreach (var lid in def.leagueIds) entrants.AddRange(Membership(lid).clubIds);
+                foreach (var q in def.qualifiers) entrants.AddRange(QualifiedClubs(q.leagueId, q.spots));
+                entrants = entrants.Distinct().ToList();
+                if (entrants.Count < 2) continue;
+                int rounds = 0;
+                for (int size = 1; size < entrants.Count; size *= 2) rounds++;
+                S.cups.Add(new CupRun
+                {
+                    cupId = def.id,
+                    name = def.name,
+                    alive = entrants,
+                    totalRounds = rounds,
+                    playerClubEntered = S.status == CareerStatus.Professional && entrants.Contains(S.clubId),
+                });
+            }
+        }
+
+        /// <summary>Top finishers of a league last season; in the first season, the strongest clubs.</summary>
+        List<string> QualifiedClubs(string leagueId, int spots)
+        {
+            var members = Membership(leagueId).clubIds;
+            var last = S.lastStandings.FirstOrDefault(l => l.leagueId == leagueId);
+            var order = last != null && last.clubIds.Count > 0
+                ? last.clubIds.Where(members.Contains).ToList()
+                : members.OrderByDescending(Strength).ToList();
+            return order.Take(spots).ToList();
+        }
+
+        /// <summary>League rounds, with the rounds of every cup the player's club entered spread through the season.</summary>
+        void BuildCalendar()
+        {
+            int leagueRounds = S.fixtures.Count > 0 ? S.fixtures.Max(f => f.round) + 1 : 0;
+            var cupSlots = new List<KeyValuePair<float, CalendarSlot>>();
+            foreach (var run in S.cups.Where(c => c.playerClubEntered))
+            {
+                var def = Db.Cup(run.cupId);
+                for (int k = 0; k < run.totalRounds; k++)
+                {
+                    float frac = run.totalRounds == 1 ? def.endFraction
+                        : def.startFraction + (def.endFraction - def.startFraction) * k / (run.totalRounds - 1);
+                    cupSlots.Add(new KeyValuePair<float, CalendarSlot>(frac * leagueRounds + k * 0.001f, new CalendarSlot { cup = true, cupId = run.cupId }));
+                }
+            }
+            cupSlots.Sort((a, b) => a.Key.CompareTo(b.Key));
+
+            S.calendar = new List<CalendarSlot>();
+            int next = 0;
+            for (int r = 0; r < leagueRounds; r++)
+            {
+                S.calendar.Add(new CalendarSlot { leagueRound = r });
+                while (next < cupSlots.Count && (cupSlots[next].Key < r + 1 || r == leagueRounds - 1))
+                    S.calendar.Add(cupSlots[next++].Value);
+            }
+            S.rounds = S.calendar.Count;
+        }
+
+        /// <summary>Skips (and simulates) cup weeks the player's club isn't playing in.</summary>
+        void AdvanceCalendar()
+        {
+            while (S.week < S.calendar.Count)
+            {
+                var slot = S.calendar[S.week];
+                if (!slot.cup) return;
+                var run = CupRunOf(slot.cupId);
+                if (run == null || !string.IsNullOrEmpty(run.winner)) { S.week++; continue; }
+                if (run.ties.Count == 0) DrawCupRound(run);
+                if (run.ties.Any(t => t.home == S.clubId || t.away == S.clubId)) return;
+                PlayCupRound(run, null);
+                S.week++;
+            }
+        }
+
+        void DrawCupRound(CupRun run)
+        {
+            int n = run.alive.Count;
+            if (n < 2) return;
+            int pow = 1;
+            while (pow * 2 <= n) pow *= 2;
+            List<string> playing;
+            if (pow == n)
+            {
+                playing = new List<string>(run.alive);
+                run.roundName = n == 2 ? "Final" : n == 4 ? "Semi-finals" : n == 8 ? "Quarter-finals" : $"Round of {n}";
+            }
+            else
+            {
+                // Weakest clubs play a preliminary round to get down to a power of two
+                playing = run.alive.OrderBy(Strength).Take(2 * (n - pow)).ToList();
+                run.roundName = "Preliminary round";
+            }
+            rng.Shuffle(playing);
+            run.ties = new List<CupTie>();
+            for (int i = 0; i + 1 < playing.Count; i += 2)
+                run.ties.Add(new CupTie { home = playing[i], away = playing[i + 1] });
+        }
+
+        /// <summary>Plays the current round. If report is given, the player's own tie is played in full.</summary>
+        void PlayCupRound(CupRun run, MatchReport report)
+        {
+            if (run.ties.Count == 0) DrawCupRound(run);
+            CupTie mine = null;
+            foreach (var tie in run.ties)
+            {
+                bool own = report != null && (tie.home == S.clubId || tie.away == S.clubId);
+                if (own)
+                {
+                    mine = tie;
+                    PlayOwnMatch(tie.home, tie.away, report, out tie.homeGoals, out tie.awayGoals);
+                }
+                else SimScore(Strength(tie.home), Strength(tie.away), out tie.homeGoals, out tie.awayGoals);
+
+                if (tie.homeGoals == tie.awayGoals)
+                {
+                    tie.penalties = true;
+                    double pHome = 0.5 + (Strength(tie.home) - Strength(tie.away)) * 0.01;
+                    tie.winner = rng.Chance(pHome) ? tie.home : tie.away;
+                }
+                else tie.winner = tie.homeGoals > tie.awayGoals ? tie.home : tie.away;
+                tie.played = true;
+                run.alive.Remove(tie.winner == tie.home ? tie.away : tie.home);
+            }
+            run.roundsPlayed++;
+            string roundName = run.roundName;
+
+            if (mine != null)
+            {
+                bool through = mine.winner == S.clubId;
+                if (mine.penalties)
+                {
+                    report.penalties = true;
+                    report.penaltiesWon = through;
+                    int a = rng.Range(3, 6), b = a - 1 - (rng.Chance(0.3) ? 1 : 0);
+                    report.feed.Add(through ? $"Penalties: {TeamName(S.clubId)} win {a}-{Math.Max(0, b)}!" : $"Penalties: {TeamName(S.clubId)} lose {Math.Max(0, b)}-{a}.");
+                    report.summary += through ? " Through on penalties!" : " Out on penalties.";
+                }
+                if (!through)
+                {
+                    run.playerExit = roundName;
+                    AddNews($"{ClubName(S.clubId)} are knocked out of the {run.name} in the {roundName}.");
+                }
+                else if (run.alive.Count > 1) AddNews($"{ClubName(S.clubId)} are through in the {run.name}.");
+            }
+
+            run.ties = new List<CupTie>();
+            if (run.alive.Count == 1)
+            {
+                run.winner = run.alive[0];
+                run.roundName = null;
+                AddNews($"{Db.Club(run.winner)?.name ?? run.winner} win the {run.name}.");
+                if (run.winner == S.clubId && run.playerClubEntered && S.status == CareerStatus.Professional)
+                {
+                    var def = Db.Cup(run.cupId);
+                    AwardTrophy(run.name, def != null && def.country == "Europe" ? "continental" : "cup");
+                }
+            }
+        }
+
+        /// <summary>Plays out any cup that hasn't finished (cups the player isn't involved in).</summary>
+        void FinishCups()
+        {
+            foreach (var run in S.cups)
+            {
+                int guard = 0;
+                while (string.IsNullOrEmpty(run.winner) && run.alive.Count > 1 && guard++ < 20)
+                    PlayCupRound(run, null);
+            }
+        }
+
+        void AwardTrophy(string name, string kind)
+        {
+            S.trophies.Add(new TrophyRecord { name = name, kind = kind, clubId = S.clubId, seasonYear = S.seasonYear });
         }
 
         void BuildFixtures()
@@ -851,17 +1138,28 @@ namespace RiseToGlory.Core
 
         void UpdateLeagueMemberships()
         {
-            var tiers = Db.Leagues.Select(l => l.league).ToList();
-            for (int i = 0; i + 1 < tiers.Count; i++)
+            // Final order of every league (stored for next season's continental places)
+            var rankings = new Dictionary<string, List<string>>();
+            foreach (var l in Db.Leagues) rankings[l.league.id] = FinalRanking(Membership(l.league.id));
+            S.lastStandings = rankings.Select(kv => new LeagueMembership { leagueId = kv.Key, clubIds = new List<string>(kv.Value) }).ToList();
+
+            foreach (var country in Db.Leagues.Select(l => l.league.country).Distinct().ToList())
             {
-                var upperInfo = tiers[i];
-                var lowerInfo = tiers[i + 1];
+                var tiers = Db.CountryLadder(country);
+                for (int i = 0; i + 1 < tiers.Count; i++)
+                    SwapDivisions(tiers[i], tiers[i + 1], rankings);
+            }
+        }
+
+        void SwapDivisions(LeagueInfo upperInfo, LeagueInfo lowerInfo, Dictionary<string, List<string>> rankings)
+        {
+            {
                 int n = Math.Min(upperInfo.relegationSpots, lowerInfo.promotionSpots);
-                if (n <= 0) continue;
+                if (n <= 0) return;
                 var upper = Membership(upperInfo.id);
                 var lower = Membership(lowerInfo.id);
-                var upperRank = FinalRanking(upper);
-                var lowerRank = FinalRanking(lower);
+                var upperRank = rankings[upperInfo.id];
+                var lowerRank = rankings[lowerInfo.id];
                 var down = upperRank.Skip(upperRank.Count - n).ToList();
                 var up = lowerRank.Take(n).ToList();
                 foreach (var c in down) { upper.clubIds.Remove(c); lower.clubIds.Add(c); }

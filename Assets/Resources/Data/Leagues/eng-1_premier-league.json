@@ -3,6 +3,8 @@
     "id": "eng-1",
     "name": "Premier League",
     "country": "England",
+    "flag": "gb-eng",
+    "academyPathway": true,
     "tier": 1,
     "season": "2026-27",
     "promotionSpots": 0,

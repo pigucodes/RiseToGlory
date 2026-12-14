@@ -3,10 +3,11 @@
     "id": "eng-2",
     "name": "Championship",
     "country": "England",
+    "flag": "gb-eng",
     "tier": 2,
     "season": "2026-27",
     "promotionSpots": 3,
-    "relegationSpots": 0,
+    "relegationSpots": 3,
     "youthLeagueName": "",
     "reserveLeagueName": ""
   },

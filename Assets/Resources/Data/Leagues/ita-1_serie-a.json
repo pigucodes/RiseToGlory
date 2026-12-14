@@ -1,0 +1,36 @@
+{
+  "league": {
+    "id": "ita-1",
+    "name": "Serie A",
+    "country": "Italy",
+    "flag": "it",
+    "tier": 1,
+    "season": "2026-27",
+    "promotionSpots": 0,
+    "relegationSpots": 3,
+    "youthLeagueName": "",
+    "reserveLeagueName": ""
+  },
+  "clubs": [
+    { "id": "ATA", "name": "Atalanta", "shortName": "Atalanta", "strength": 81, "reputation": 78, "academy": 88, "primaryColour": "#1E71B8", "secondaryColour": "#1A1A1A" },
+    { "id": "BOG", "name": "Bologna", "shortName": "Bologna", "strength": 78, "reputation": 70, "academy": 72, "primaryColour": "#A21C26", "secondaryColour": "#1A2F48" },
+    { "id": "CAG", "name": "Cagliari", "shortName": "Cagliari", "strength": 73, "reputation": 62, "academy": 66, "primaryColour": "#A50044", "secondaryColour": "#002350" },
+    { "id": "COM", "name": "Como", "shortName": "Como", "strength": 79, "reputation": 68, "academy": 62, "primaryColour": "#1C4B9C", "secondaryColour": "#FFFFFF" },
+    { "id": "FIO", "name": "Fiorentina", "shortName": "Fiorentina", "strength": 77, "reputation": 76, "academy": 76, "primaryColour": "#482E92", "secondaryColour": "#FFFFFF" },
+    { "id": "FRO", "name": "Frosinone", "shortName": "Frosinone", "strength": 71, "reputation": 54, "academy": 58, "primaryColour": "#FFD200", "secondaryColour": "#0047AB" },
+    { "id": "GEN", "name": "Genoa", "shortName": "Genoa", "strength": 74, "reputation": 64, "academy": 70, "primaryColour": "#A50034", "secondaryColour": "#002B5C" },
+    { "id": "INT", "name": "Inter Milan", "shortName": "Inter", "strength": 85, "reputation": 90, "academy": 84, "primaryColour": "#0068A8", "secondaryColour": "#1A1A1A" },
+    { "id": "JUV", "name": "Juventus", "shortName": "Juventus", "strength": 83, "reputation": 90, "academy": 82, "primaryColour": "#1A1A1A", "secondaryColour": "#FFFFFF" },
+    { "id": "LAZ", "name": "Lazio", "shortName": "Lazio", "strength": 79, "reputation": 76, "academy": 70, "primaryColour": "#87D8F7", "secondaryColour": "#FFFFFF" },
+    { "id": "LEC", "name": "Lecce", "shortName": "Lecce", "strength": 72, "reputation": 58, "academy": 66, "primaryColour": "#FFD200", "secondaryColour": "#D71920" },
+    { "id": "ACM", "name": "AC Milan", "shortName": "Milan", "strength": 83, "reputation": 90, "academy": 78, "primaryColour": "#FB090B", "secondaryColour": "#1A1A1A" },
+    { "id": "MON", "name": "Monza", "shortName": "Monza", "strength": 72, "reputation": 58, "academy": 62, "primaryColour": "#E31E24", "secondaryColour": "#FFFFFF" },
+    { "id": "NAP", "name": "Napoli", "shortName": "Napoli", "strength": 84, "reputation": 86, "academy": 70, "primaryColour": "#12A0D7", "secondaryColour": "#FFFFFF" },
+    { "id": "PAR", "name": "Parma", "shortName": "Parma", "strength": 73, "reputation": 64, "academy": 70, "primaryColour": "#FFD200", "secondaryColour": "#0047AB" },
+    { "id": "ROM", "name": "AS Roma", "shortName": "Roma", "strength": 81, "reputation": 84, "academy": 84, "primaryColour": "#8E1F2F", "secondaryColour": "#F0BC42" },
+    { "id": "SAS", "name": "Sassuolo", "shortName": "Sassuolo", "strength": 73, "reputation": 60, "academy": 72, "primaryColour": "#00A752", "secondaryColour": "#1A1A1A" },
+    { "id": "TOR", "name": "Torino", "shortName": "Torino", "strength": 75, "reputation": 68, "academy": 72, "primaryColour": "#8A1E03", "secondaryColour": "#FFFFFF" },
+    { "id": "UDI", "name": "Udinese", "shortName": "Udinese", "strength": 75, "reputation": 64, "academy": 66, "primaryColour": "#1A1A1A", "secondaryColour": "#FFFFFF" },
+    { "id": "VEN", "name": "Venezia", "shortName": "Venezia", "strength": 72, "reputation": 58, "academy": 62, "primaryColour": "#F47920", "secondaryColour": "#00512F" }
+  ]
+}

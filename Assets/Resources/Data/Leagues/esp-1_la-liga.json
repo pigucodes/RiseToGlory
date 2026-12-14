@@ -1,0 +1,36 @@
+{
+  "league": {
+    "id": "esp-1",
+    "name": "La Liga",
+    "country": "Spain",
+    "flag": "es",
+    "tier": 1,
+    "season": "2026-27",
+    "promotionSpots": 0,
+    "relegationSpots": 3,
+    "youthLeagueName": "",
+    "reserveLeagueName": ""
+  },
+  "clubs": [
+    { "id": "ALA", "name": "Deportivo Alavés", "shortName": "Alavés", "strength": 73, "reputation": 62, "academy": 64, "primaryColour": "#0761AF", "secondaryColour": "#FFFFFF" },
+    { "id": "ATH", "name": "Athletic Club", "shortName": "Athletic", "strength": 80, "reputation": 78, "academy": 86, "primaryColour": "#EE2523", "secondaryColour": "#FFFFFF" },
+    { "id": "ATM", "name": "Atlético Madrid", "shortName": "Atlético", "strength": 84, "reputation": 88, "academy": 82, "primaryColour": "#CB3524", "secondaryColour": "#272E61" },
+    { "id": "BCN", "name": "FC Barcelona", "shortName": "Barcelona", "strength": 87, "reputation": 95, "academy": 94, "primaryColour": "#A50044", "secondaryColour": "#004D98" },
+    { "id": "CEL", "name": "Celta Vigo", "shortName": "Celta", "strength": 76, "reputation": 66, "academy": 78, "primaryColour": "#8AC3EE", "secondaryColour": "#E5254E" },
+    { "id": "DEP", "name": "Deportivo La Coruña", "shortName": "Deportivo", "strength": 72, "reputation": 66, "academy": 70, "primaryColour": "#0052A5", "secondaryColour": "#FFFFFF" },
+    { "id": "ELC", "name": "Elche", "shortName": "Elche", "strength": 72, "reputation": 58, "academy": 62, "primaryColour": "#05642C", "secondaryColour": "#FFFFFF" },
+    { "id": "ESP", "name": "RCD Espanyol", "shortName": "Espanyol", "strength": 74, "reputation": 64, "academy": 76, "primaryColour": "#007FC8", "secondaryColour": "#FFFFFF" },
+    { "id": "GET", "name": "Getafe", "shortName": "Getafe", "strength": 74, "reputation": 62, "academy": 64, "primaryColour": "#005999", "secondaryColour": "#FFFFFF" },
+    { "id": "LEV", "name": "Levante", "shortName": "Levante", "strength": 72, "reputation": 60, "academy": 68, "primaryColour": "#004D98", "secondaryColour": "#A50044" },
+    { "id": "MAL", "name": "Málaga", "shortName": "Málaga", "strength": 71, "reputation": 62, "academy": 70, "primaryColour": "#0072CE", "secondaryColour": "#FFFFFF" },
+    { "id": "OSA", "name": "CA Osasuna", "shortName": "Osasuna", "strength": 75, "reputation": 64, "academy": 76, "primaryColour": "#D91A21", "secondaryColour": "#0A346F" },
+    { "id": "RAC", "name": "Racing Santander", "shortName": "Racing", "strength": 72, "reputation": 60, "academy": 70, "primaryColour": "#00843D", "secondaryColour": "#FFFFFF" },
+    { "id": "RAY", "name": "Rayo Vallecano", "shortName": "Rayo", "strength": 75, "reputation": 62, "academy": 66, "primaryColour": "#E53027", "secondaryColour": "#FFFFFF" },
+    { "id": "BET", "name": "Real Betis", "shortName": "Betis", "strength": 79, "reputation": 74, "academy": 76, "primaryColour": "#00954C", "secondaryColour": "#FFFFFF" },
+    { "id": "RMA", "name": "Real Madrid", "shortName": "Real Madrid", "strength": 88, "reputation": 98, "academy": 90, "primaryColour": "#FEBE10", "secondaryColour": "#00529F" },
+    { "id": "RSO", "name": "Real Sociedad", "shortName": "Real Sociedad", "strength": 77, "reputation": 74, "academy": 88, "primaryColour": "#0067B1", "secondaryColour": "#FFFFFF" },
+    { "id": "SEV", "name": "Sevilla", "shortName": "Sevilla", "strength": 75, "reputation": 78, "academy": 82, "primaryColour": "#D81E05", "secondaryColour": "#FFFFFF" },
+    { "id": "VAL", "name": "Valencia", "shortName": "Valencia", "strength": 75, "reputation": 76, "academy": 84, "primaryColour": "#EE3524", "secondaryColour": "#1A1A1A" },
+    { "id": "VIL", "name": "Villarreal", "shortName": "Villarreal", "strength": 80, "reputation": 76, "academy": 84, "primaryColour": "#FFE667", "secondaryColour": "#005187" }
+  ]
+}

@@ -104,6 +104,51 @@ namespace RiseToGlory.Core
         public string detail;
     }
 
+    /// <summary>One week of the player's season: a league round or a cup round.</summary>
+    [Serializable]
+    public class CalendarSlot
+    {
+        public bool cup;
+        public int leagueRound;
+        public string cupId;
+    }
+
+    [Serializable]
+    public class CupTie
+    {
+        public string home;
+        public string away;
+        public bool played;
+        public int homeGoals, awayGoals;
+        public bool penalties;
+        public string winner;
+    }
+
+    /// <summary>One cup's progress this season.</summary>
+    [Serializable]
+    public class CupRun
+    {
+        public string cupId;
+        public string name;
+        public List<string> alive = new List<string>();     // clubs still in
+        public List<CupTie> ties = new List<CupTie>();      // current round's draw
+        public string roundName;                            // name of the current round
+        public int roundsPlayed;
+        public int totalRounds;
+        public string winner;
+        public bool playerClubEntered;
+        public string playerExit;                           // round the player's club went out in
+    }
+
+    [Serializable]
+    public class TrophyRecord
+    {
+        public string name;
+        public string kind;      // "league", "cup", "continental", "youth"
+        public string clubId;
+        public int seasonYear;
+    }
+
     [Serializable]
     public class TrainingReport
     {
@@ -118,6 +163,11 @@ namespace RiseToGlory.Core
     {
         public bool valid;
         public int round;
+        public string competition;
+        public bool cup;
+        public string cupRound;
+        public bool penalties;
+        public bool penaltiesWon;
         public string homeId, awayId;
         public int homeGoals, awayGoals;
         public bool playerIsHome;
@@ -154,6 +204,11 @@ namespace RiseToGlory.Core
         public int rounds;
 
         public List<LeagueMembership> leagues = new List<LeagueMembership>();
+        public List<LeagueMembership> lastStandings = new List<LeagueMembership>(); // last season's final order, best first
+
+        public List<CalendarSlot> calendar = new List<CalendarSlot>();
+        public List<CupRun> cups = new List<CupRun>();
+        public List<TrophyRecord> trophies = new List<TrophyRecord>();
 
         public SeasonStats season = new SeasonStats();
         public int seasonStartOverall;

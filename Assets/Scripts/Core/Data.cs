@@ -11,7 +11,9 @@ namespace RiseToGlory.Core
         public string id;
         public string name;
         public string country;
-        public int tier;
+        public string flag;            // flag image code in Resources/Flags
+        public bool academyPathway;    // new players start in this league's academies
+        public int tier;               // 1 = top division within its country
         public string season;
         public int promotionSpots;
         public int relegationSpots;
@@ -37,6 +39,33 @@ namespace RiseToGlory.Core
     {
         public LeagueInfo league;
         public List<ClubData> clubs = new List<ClubData>();
+    }
+
+    [Serializable]
+    public class CupQualifier
+    {
+        public string leagueId;
+        public int spots;
+    }
+
+    /// <summary>A knockout cup. Entrants are every club in leagueIds, plus the top finishers named in qualifiers.</summary>
+    [Serializable]
+    public class CupDef
+    {
+        public string id;
+        public string name;
+        public string country;
+        public List<string> leagueIds = new List<string>();
+        public List<CupQualifier> qualifiers = new List<CupQualifier>();
+        public float startFraction = 0.1f;   // where in the league season the first round falls (0-1)
+        public float endFraction = 0.9f;     // where the final falls
+        public float prestige = 1f;          // reputation weight of its matches
+    }
+
+    [Serializable]
+    public class CupsFile
+    {
+        public List<CupDef> cups = new List<CupDef>();
     }
 
     [Serializable]
@@ -106,6 +135,7 @@ namespace RiseToGlory.Core
         public readonly List<LeagueFile> Leagues = new List<LeagueFile>();
         public readonly List<string> Nations = new List<string>();
         public readonly List<EventDef> Events = new List<EventDef>();
+        public readonly List<CupDef> Cups = new List<CupDef>();
 
         readonly Dictionary<string, ClubData> clubs = new Dictionary<string, ClubData>();
         readonly Dictionary<string, string> clubHomeLeague = new Dictionary<string, string>();
@@ -114,7 +144,7 @@ namespace RiseToGlory.Core
         /// <summary>Flag code for a nation name, or null if none.</summary>
         public string FlagCode(string nation) => nation != null && flagCodes.TryGetValue(nation, out var c) ? c : null;
 
-        public GameDatabase(IEnumerable<LeagueFile> leagues, NationsFile nations, EventsFile events)
+        public GameDatabase(IEnumerable<LeagueFile> leagues, NationsFile nations, EventsFile events, CupsFile cups = null)
         {
             foreach (var l in leagues)
             {
@@ -125,7 +155,15 @@ namespace RiseToGlory.Core
                     clubHomeLeague[c.id] = l.league.id;
                 }
             }
-            Leagues.Sort((a, b) => a.league.tier.CompareTo(b.league.tier));
+            // Academy-pathway league first, then by country and tier
+            Leagues.Sort((a, b) =>
+            {
+                int p = b.league.academyPathway.CompareTo(a.league.academyPathway);
+                if (p != 0) return p;
+                int c = string.CompareOrdinal(a.league.country, b.league.country);
+                return c != 0 ? c : a.league.tier.CompareTo(b.league.tier);
+            });
+            if (cups != null) Cups.AddRange(cups.cups);
             if (nations != null)
             {
                 foreach (var n in nations.nations)
@@ -138,6 +176,7 @@ namespace RiseToGlory.Core
         }
 
         public ClubData Club(string id) => id != null && clubs.TryGetValue(id, out var c) ? c : null;
+        public CupDef Cup(string id) => Cups.Find(c => c.id == id);
         public IEnumerable<ClubData> AllClubs => clubs.Values;
 
         public LeagueInfo LeagueInfo(string leagueId)
@@ -148,7 +187,15 @@ namespace RiseToGlory.Core
 
         public string InitialLeagueOf(string clubId) => clubHomeLeague.TryGetValue(clubId, out var l) ? l : null;
 
-        /// <summary>Top-tier league; its clubs' academies are the ones a new player can join.</summary>
-        public LeagueFile TopLeague => Leagues.Count > 0 ? Leagues[0] : null;
+        /// <summary>The academy-pathway league (Premier League); its clubs' academies are the ones a new player can join.</summary>
+        public LeagueFile TopLeague => Leagues.Find(l => l.league.academyPathway) ?? (Leagues.Count > 0 ? Leagues[0] : null);
+
+        /// <summary>Leagues of one country ordered top division first.</summary>
+        public List<LeagueInfo> CountryLadder(string country)
+        {
+            var list = Leagues.ConvertAll(l => l.league).FindAll(l => l.country == country);
+            list.Sort((a, b) => a.tier.CompareTo(b.tier));
+            return list;
+        }
     }
 }

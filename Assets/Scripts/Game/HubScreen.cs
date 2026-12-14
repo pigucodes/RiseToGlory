@@ -183,10 +183,10 @@ namespace RiseToGlory.Game
 
         void BuildTraining(Transform main)
         {
-            var fx = C.NextFixture();
-            Heading(main, "This week", fx == null
+            var nm = C.NextMatch();
+            Heading(main, "This week", nm == null
                 ? "No fixture this week."
-                : $"Next: <b>{C.TeamName(fx.home)}</b> vs <b>{C.TeamName(fx.away)}</b>  ({(fx.home == S.clubId ? "home" : "away")})  ·  opposition level {Mathf.RoundToInt(C.TeamLevel(fx.home == S.clubId ? fx.away : fx.home))}");
+                : $"Next: {CompetitionTag(nm)}<b>{C.TeamName(nm.home)}</b> vs <b>{C.TeamName(nm.away)}</b>  ({(nm.home == S.clubId ? "home" : "away")})  ·  opposition level {Mathf.RoundToInt(C.TeamLevel(nm.home == S.clubId ? nm.away : nm.home))}");
 
             if (S.lastMatch.valid) MatchCard(main, S.lastMatch);
 
@@ -242,10 +242,18 @@ namespace RiseToGlory.Game
                 Ui.Label(box.transform, S.lastEventResult, 20);
             }
 
-            var fx = C.NextFixture();
+            var nm = C.NextMatch();
             Ui.Size(Ui.Rect(main, "Spacer"), -1, -1, 0, 1);
-            string label = fx == null ? "Continue  (Space)" : $"Play match vs {C.TeamName(fx.home == S.clubId ? fx.away : fx.home)}  (Space)";
-            Ui.Button(main, label, DoMatch, Ui.ButtonPrimary, 70, 26);
+            string label = nm == null ? "Continue  (Space)"
+                : nm.cup ? $"Play {nm.competition} {nm.round} vs {C.TeamName(nm.home == S.clubId ? nm.away : nm.home)}  (Space)"
+                : $"Play match vs {C.TeamName(nm.home == S.clubId ? nm.away : nm.home)}  (Space)";
+            Ui.Button(main, label, DoMatch, nm != null && nm.cup ? Ui.Hex("#8957E5") : Ui.ButtonPrimary, 70, 26);
+        }
+
+        static string CompetitionTag(Career.UpcomingMatch nm)
+        {
+            if (!nm.cup) return "";
+            return $"<color={Ui.ColourTag(Ui.Accent)}>{nm.competition} · {nm.round}</color>  ";
         }
 
         void TrainingSummary(Transform main)
@@ -265,7 +273,9 @@ namespace RiseToGlory.Game
                 Ui.Label(box.transform, m.summary, 20, Ui.Muted);
                 return;
             }
-            Ui.Label(box.transform, $"Last match: <b>{C.TeamName(m.homeId)} {m.homeGoals}-{m.awayGoals} {C.TeamName(m.awayId)}</b>", 22);
+            string comp = m.cup ? $"<color={Ui.ColourTag(Ui.Accent)}>{m.competition}{(string.IsNullOrEmpty(m.cupRound) ? "" : " · " + m.cupRound)}</color>  " : "";
+            string pens = m.penalties ? (m.penaltiesWon ? "  (won on penalties)" : "  (lost on penalties)") : "";
+            Ui.Label(box.transform, $"{comp}Last match: <b>{C.TeamName(m.homeId)} {m.homeGoals}-{m.awayGoals} {C.TeamName(m.awayId)}</b>{pens}", 22);
             var colour = m.minutes == 0 ? Ui.Muted : m.rating >= 7.5f ? Ui.Good : m.rating >= 6.5f ? Ui.Text : Ui.Warn;
             Ui.Label(box.transform, m.summary, 20, colour);
 
@@ -301,6 +311,9 @@ namespace RiseToGlory.Game
                 Ui.Row(row, 14, 14);
                 var club = App.Db.Club(o.clubId);
                 if (club != null) Ui.Size(Ui.Box(row.transform, Ui.Hex(club.primaryColour), "Swatch"), 10, 60);
+                var flagCode = o.type == OfferType.Retire ? null : C.LeagueFlagOf(o.clubId);
+                var flag = string.IsNullOrEmpty(flagCode) ? null : Ui.FlagSprite(flagCode);
+                if (flag != null) Ui.Flag(row.transform, flag, 28);
                 Ui.Size(Ui.Label(row.transform, $"<b>{o.headline}</b>\n<size=18><color={Ui.ColourTag(Ui.Muted)}>{o.detail}</color></size>", 21), -1, -1, 1);
                 var colour = o.type == OfferType.Retire ? Ui.Bad : Ui.ButtonPrimary;
                 Ui.Size(Ui.Button(row.transform, $"[{i + 1}] {(o.type == OfferType.Retire ? "Retire" : "Accept")}", () => DoOffer(idx), colour, 52, 20, null, o.type == OfferType.Retire ? Sound.Back : Sound.Confirm), 180);
@@ -319,6 +332,8 @@ namespace RiseToGlory.Game
             int apps = S.history.Sum(h => h.appearances), goals = S.history.Sum(h => h.goals), assists = S.history.Sum(h => h.assists);
             int peak = S.history.Count > 0 ? S.history.Max(h => h.overallEnd) : C.Overall;
             Ui.Label(main, $"{apps} appearances  ·  {goals} goals  ·  {assists} assists  ·  peak overall {peak}", 24, Ui.Accent, FontStyles.Bold);
+            var senior = S.trophies.Where(t => t.kind != "youth").ToList();
+            Ui.Label(main, senior.Count == 0 ? "No senior trophies." : "Trophies: " + string.Join(", ", senior.GroupBy(t => t.name).Select(g => g.Count() > 1 ? $"{g.Key} x{g.Count()}" : g.Key)), 20, Ui.Text);
             HistoryTable(main);
             Ui.Button(main, "Main menu", App.ShowMainMenu, Ui.ButtonColor, 56, 22, null, Sound.Back);
         }
@@ -359,6 +374,20 @@ namespace RiseToGlory.Game
                 bool me = r.clubId == S.clubId;
                 var rowBox = Ui.Box(list, me ? Ui.Panel3 : (i % 2 == 0 ? Ui.PanelColor : Ui.Panel2), r.clubId);
                 TableRowLayout(rowBox.transform, $"{i + 1}", C.ClubName(r.clubId), $"{r.played}", $"{r.goalsFor - r.goalsAgainst:+0;-0;0}", $"{r.points}", me ? Ui.Accent : Ui.Text, 19, me);
+            }
+
+            var cupLines = C.CupStatusLines();
+            if (cupLines.Count > 0 && S.phase != Phase.Retired)
+            {
+                Section(panel.transform, "Cups");
+                foreach (var line in cupLines)
+                    Ui.Label(panel.transform, line, 17, line.EndsWith("Winners!") ? Ui.Accent : line.Contains("Out in") ? Ui.Muted : Ui.Text);
+            }
+
+            if (S.trophies.Count > 0 && S.phase != Phase.Retired)
+            {
+                Section(panel.transform, $"Trophies ({S.trophies.Count})");
+                Ui.Label(panel.transform, string.Join(", ", S.trophies.GroupBy(t => t.name).Select(g => g.Count() > 1 ? $"{g.Key} x{g.Count()}" : g.Key)), 16, Ui.Accent);
             }
 
             if (S.history.Count > 0 && S.phase != Phase.Retired)
@@ -408,16 +437,20 @@ namespace RiseToGlory.Game
         void DoMatch()
         {
             int injuredBefore = S.player.injuryWeeks;
+            int trophiesBefore = S.trophies.Count;
             C.PlayMatch();
             var m = S.lastMatch;
             if (m.valid && m.selection != Selection.NoFixture)
             {
                 int forGoals = m.playerIsHome ? m.homeGoals : m.awayGoals;
                 int against = m.playerIsHome ? m.awayGoals : m.homeGoals;
+                bool won = forGoals > against || (m.penalties && m.penaltiesWon);
+                bool lost = forGoals < against || (m.penalties && !m.penaltiesWon);
                 Sfx.Play(Sound.FullTime);
                 if (m.goals > 0) Sfx.Play(Sound.Goal, 0.75f, 1f);
-                else if (forGoals > against) Sfx.Play(Sound.Goal, 0.75f, 0.5f);
-                else if (forGoals < against) Sfx.Play(Sound.Bad, 0.8f, 0.5f);
+                else if (won) Sfx.Play(Sound.Goal, 0.75f, 0.5f);
+                else if (lost) Sfx.Play(Sound.Bad, 0.8f, 0.5f);
+                if (S.trophies.Count > trophiesBefore) Sfx.Play(Sound.Fanfare, 1.4f);
                 if (m.manOfTheMatch) Sfx.Play(Sound.StatUp, 1.6f);
                 if (S.player.injuryWeeks > 0 && injuredBefore == 0) Sfx.Play(Sound.Bad, 1.2f);
             }

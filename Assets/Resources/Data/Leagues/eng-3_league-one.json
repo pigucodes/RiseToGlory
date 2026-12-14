@@ -1,0 +1,40 @@
+{
+  "league": {
+    "id": "eng-3",
+    "name": "League One",
+    "country": "England",
+    "flag": "gb-eng",
+    "tier": 3,
+    "season": "2026-27",
+    "promotionSpots": 3,
+    "relegationSpots": 4,
+    "youthLeagueName": "",
+    "reserveLeagueName": ""
+  },
+  "clubs": [
+    { "id": "WIM", "name": "AFC Wimbledon", "shortName": "Wimbledon", "strength": 60, "reputation": 44, "academy": 52, "primaryColour": "#1C3A8C", "secondaryColour": "#FFD200" },
+    { "id": "BNS", "name": "Barnsley", "shortName": "Barnsley", "strength": 62, "reputation": 50, "academy": 58, "primaryColour": "#D71920", "secondaryColour": "#FFFFFF" },
+    { "id": "BPL", "name": "Blackpool", "shortName": "Blackpool", "strength": 62, "reputation": 50, "academy": 54, "primaryColour": "#F68712", "secondaryColour": "#FFFFFF" },
+    { "id": "BRA", "name": "Bradford City", "shortName": "Bradford", "strength": 62, "reputation": 48, "academy": 52, "primaryColour": "#800020", "secondaryColour": "#FDB913" },
+    { "id": "BRO", "name": "Bromley", "shortName": "Bromley", "strength": 58, "reputation": 38, "academy": 44, "primaryColour": "#1A1A1A", "secondaryColour": "#FFFFFF" },
+    { "id": "BRT", "name": "Burton Albion", "shortName": "Burton", "strength": 59, "reputation": 40, "academy": 48, "primaryColour": "#FDB913", "secondaryColour": "#1A1A1A" },
+    { "id": "CAM", "name": "Cambridge United", "shortName": "Cambridge", "strength": 59, "reputation": 42, "academy": 50, "primaryColour": "#FDB913", "secondaryColour": "#1A1A1A" },
+    { "id": "DON", "name": "Doncaster Rovers", "shortName": "Doncaster", "strength": 61, "reputation": 44, "academy": 50, "primaryColour": "#E2231A", "secondaryColour": "#FFFFFF" },
+    { "id": "HUD", "name": "Huddersfield Town", "shortName": "Huddersfield", "strength": 64, "reputation": 52, "academy": 60, "primaryColour": "#0E63AD", "secondaryColour": "#FFFFFF" },
+    { "id": "LEI", "name": "Leicester City", "shortName": "Leicester", "strength": 68, "reputation": 66, "academy": 74, "primaryColour": "#003090", "secondaryColour": "#FDBE11" },
+    { "id": "LEY", "name": "Leyton Orient", "shortName": "Orient", "strength": 61, "reputation": 44, "academy": 50, "primaryColour": "#C8102E", "secondaryColour": "#FFFFFF" },
+    { "id": "LUT", "name": "Luton Town", "shortName": "Luton", "strength": 65, "reputation": 54, "academy": 54, "primaryColour": "#F78F1E", "secondaryColour": "#002D62" },
+    { "id": "MNS", "name": "Mansfield Town", "shortName": "Mansfield", "strength": 61, "reputation": 42, "academy": 48, "primaryColour": "#FDB913", "secondaryColour": "#0047AB" },
+    { "id": "MKD", "name": "Milton Keynes Dons", "shortName": "MK Dons", "strength": 60, "reputation": 44, "academy": 58, "primaryColour": "#FFFFFF", "secondaryColour": "#D4AF37" },
+    { "id": "NTC", "name": "Notts County", "shortName": "Notts County", "strength": 60, "reputation": 44, "academy": 48, "primaryColour": "#1A1A1A", "secondaryColour": "#FFFFFF" },
+    { "id": "OXF", "name": "Oxford United", "shortName": "Oxford", "strength": 64, "reputation": 50, "academy": 56, "primaryColour": "#FFD200", "secondaryColour": "#001D5E" },
+    { "id": "PET", "name": "Peterborough United", "shortName": "Peterborough", "strength": 61, "reputation": 46, "academy": 62, "primaryColour": "#005BAC", "secondaryColour": "#FFFFFF" },
+    { "id": "PLY", "name": "Plymouth Argyle", "shortName": "Plymouth", "strength": 63, "reputation": 50, "academy": 56, "primaryColour": "#00563F", "secondaryColour": "#FFFFFF" },
+    { "id": "REA", "name": "Reading", "shortName": "Reading", "strength": 63, "reputation": 52, "academy": 66, "primaryColour": "#004494", "secondaryColour": "#FFFFFF" },
+    { "id": "SHW", "name": "Sheffield Wednesday", "shortName": "Sheff Wed", "strength": 64, "reputation": 58, "academy": 60, "primaryColour": "#0E4C92", "secondaryColour": "#FFFFFF" },
+    { "id": "STE", "name": "Stevenage", "shortName": "Stevenage", "strength": 60, "reputation": 40, "academy": 48, "primaryColour": "#D4021D", "secondaryColour": "#FFFFFF" },
+    { "id": "STO", "name": "Stockport County", "shortName": "Stockport", "strength": 63, "reputation": 46, "academy": 50, "primaryColour": "#0047AB", "secondaryColour": "#FFFFFF" },
+    { "id": "WIG", "name": "Wigan Athletic", "shortName": "Wigan", "strength": 62, "reputation": 50, "academy": 58, "primaryColour": "#1D59AF", "secondaryColour": "#FFFFFF" },
+    { "id": "WYC", "name": "Wycombe Wanderers", "shortName": "Wycombe", "strength": 62, "reputation": 44, "academy": 50, "primaryColour": "#88D1F1", "secondaryColour": "#002D72" }
+  ]
+}

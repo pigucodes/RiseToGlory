@@ -17,7 +17,7 @@ static class Program
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;
         string dataDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Assets", "Resources", "Data"));
         var db = LoadDb(dataDir);
-        Console.WriteLine($"Loaded {db.Leagues.Count} leagues, {db.AllClubs.Count()} clubs, {db.Events.Count} events, {db.Nations.Count} nations.");
+        Console.WriteLine($"Loaded {db.Leagues.Count} leagues, {db.AllClubs.Count()} clubs, {db.Events.Count} events, {db.Cups.Count} cups, {db.Nations.Count} nations.");
 
         var positions = (Position[])Enum.GetValues(typeof(Position));
         var top = db.TopLeague.clubs;
@@ -26,6 +26,11 @@ static class Program
         var topFlightSeasons = new List<int>();
         var stGoalsPerSeason = new List<float>();
         int releases = 0, poaches = 0, loans = 0;
+        var trophyCounts = new Dictionary<string, int>();
+        var seasonWeeks = new List<int>();
+        var cupGames = new List<int>();
+        var foreignSeasons = 0;
+        var winners = new Dictionary<string, int>();
 
         for (int i = 0; i < careers; i++)
         {
@@ -53,6 +58,10 @@ static class Program
                         break;
                     case Phase.SeasonReview:
                         var rec = career.S.history.Last();
+                        seasonWeeks.Add(career.S.calendar.Count);
+                        if (career.S.status == CareerStatus.Professional) cupGames.Add(career.S.calendar.Count(s => s.cup));
+                        if (career.S.status == CareerStatus.Professional && !career.S.competitionKey.StartsWith("eng")) foreignSeasons++;
+                        foreach (var run in career.S.cups) if (!string.IsNullOrEmpty(run.winner)) { var k = run.cupId + ":" + run.winner; winners[k] = winners.TryGetValue(k, out var v) ? v + 1 : 1; }
                         if (career.S.status == CareerStatus.Professional && career.S.competitionKey == db.TopLeague.league.id) topSeasons++;
                         if (pos == Position.ST && career.S.status == CareerStatus.Professional && rec.appearances >= 20) stGoalsPerSeason.Add(rec.goals);
                         if (career.S.reviewNotes.Any(n => n.Contains("release"))) releases++;
@@ -60,6 +69,7 @@ static class Program
                         if (log)
                         {
                             Console.WriteLine($"{rec.seasonYear} age {rec.age} {career.ClubName(rec.clubId),-12}{(rec.onLoan ? "(loan)" : "      ")} {rec.competition,-20} pos {rec.leaguePosition,2}  apps {rec.appearances,2} g {rec.goals,2} a {rec.assists,2} avg {rec.averageRating:0.00}  OVR {rec.overallStart}->{rec.overallEnd}");
+                            foreach (var cl in career.CupStatusLines()) Console.WriteLine("      " + cl);
                             foreach (var o in career.S.offers) Console.WriteLine($"      offer: {o.type} {o.headline} | {o.detail}");
                         }
                         RoundTrip(db, ref career);
@@ -71,6 +81,8 @@ static class Program
                 }
             }
             if (guard >= 5000) { Console.WriteLine($"Career {i} did not finish!"); return 1; }
+            foreach (var t in career.S.trophies) trophyCounts[t.name] = trophyCounts.TryGetValue(t.name, out var tc) ? tc + 1 : 1;
+            if (log) Console.WriteLine($"Trophies: {string.Join(", ", career.S.trophies.Select(t => $"{t.name} {t.seasonYear}"))}");
             peakOvr.Add(peak);
             retireAge.Add(career.S.player.age);
             topFlightSeasons.Add(topSeasons);
@@ -84,6 +96,13 @@ static class Program
         Console.WriteLine($"Top-flight seasons: avg {topFlightSeasons.Average():0.0}; careers with any: {topFlightSeasons.Count(x => x > 0) * 100.0 / careers:0}%");
         if (stGoalsPerSeason.Count > 0) Console.WriteLine($"Pro striker goals/season (20+ apps): avg {stGoalsPerSeason.Average():0.0}, max {stGoalsPerSeason.Max()}");
         Console.WriteLine($"Academy releases: {releases}, poach offers seen: {poaches}, loans taken: {loans}");
+        Console.WriteLine($"Season length (weeks): avg {seasonWeeks.Average():0.0}, max {seasonWeeks.Max()}; pro cup slots/season avg {(cupGames.Count > 0 ? cupGames.Average() : 0):0.0}; pro seasons abroad: {foreignSeasons}");
+        Console.WriteLine("Trophies won by players: " + string.Join(", ", trophyCounts.OrderByDescending(k => k.Value).Select(k => $"{k.Key} x{k.Value}")));
+        foreach (var cup in db.Cups)
+        {
+            var top3 = winners.Where(k => k.Key.StartsWith(cup.id + ":")).OrderByDescending(k => k.Value).Take(4).Select(k => $"{k.Key.Split(':')[1]} {k.Value}");
+            Console.WriteLine($"  {cup.name} most frequent winners: {string.Join(", ", top3)}");
+        }
         return 0;
     }
 
@@ -134,6 +153,7 @@ static class Program
             .Select(f => JsonSerializer.Deserialize<LeagueFile>(File.ReadAllText(f), Json)).ToList();
         var nations = JsonSerializer.Deserialize<NationsFile>(File.ReadAllText(Path.Combine(dir, "nations.json")), Json);
         var events = JsonSerializer.Deserialize<EventsFile>(File.ReadAllText(Path.Combine(dir, "events.json")), Json);
-        return new GameDatabase(leagues, nations, events);
+        var cups = JsonSerializer.Deserialize<CupsFile>(File.ReadAllText(Path.Combine(dir, "cups.json")), Json);
+        return new GameDatabase(leagues, nations, events, cups);
     }
 }

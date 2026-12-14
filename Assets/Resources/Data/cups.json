@@ -1,0 +1,46 @@
+{
+  "cups": [
+    {
+      "id": "fa-cup", "name": "FA Cup", "country": "England",
+      "leagueIds": [ "eng-1", "eng-2", "eng-3", "eng-4" ],
+      "startFraction": 0.25, "endFraction": 0.92, "prestige": 1.1
+    },
+    {
+      "id": "efl-cup", "name": "EFL Cup", "country": "England",
+      "leagueIds": [ "eng-1", "eng-2", "eng-3", "eng-4" ],
+      "startFraction": 0.03, "endFraction": 0.62, "prestige": 0.8
+    },
+    {
+      "id": "copa-del-rey", "name": "Copa del Rey", "country": "Spain",
+      "leagueIds": [ "esp-1" ],
+      "startFraction": 0.3, "endFraction": 0.9, "prestige": 1.0
+    },
+    {
+      "id": "dfb-pokal", "name": "DFB-Pokal", "country": "Germany",
+      "leagueIds": [ "ger-1" ],
+      "startFraction": 0.05, "endFraction": 0.9, "prestige": 1.0
+    },
+    {
+      "id": "coppa-italia", "name": "Coppa Italia", "country": "Italy",
+      "leagueIds": [ "ita-1" ],
+      "startFraction": 0.2, "endFraction": 0.9, "prestige": 0.9
+    },
+    {
+      "id": "coupe-de-france", "name": "Coupe de France", "country": "France",
+      "leagueIds": [ "fra-1" ],
+      "startFraction": 0.35, "endFraction": 0.9, "prestige": 0.9
+    },
+    {
+      "id": "ucl", "name": "Champions League", "country": "Europe",
+      "leagueIds": [],
+      "qualifiers": [
+        { "leagueId": "eng-1", "spots": 4 },
+        { "leagueId": "esp-1", "spots": 4 },
+        { "leagueId": "ger-1", "spots": 3 },
+        { "leagueId": "ita-1", "spots": 3 },
+        { "leagueId": "fra-1", "spots": 2 }
+      ],
+      "startFraction": 0.45, "endFraction": 0.97, "prestige": 2.0
+    }
+  ]
+}

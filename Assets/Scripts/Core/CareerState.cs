@@ -1,0 +1,176 @@
+using System;
+using System.Collections.Generic;
+
+namespace RiseToGlory.Core
+{
+    // Everything in this file is plain serialisable state: this is what the save file contains.
+    // Rules: public fields only, no dictionaries, no properties (JsonUtility compatible).
+
+    public enum CareerStatus { Academy, Professional, Retired }
+
+    public enum Phase { Training, Event, Match, SeasonReview, Retired }
+
+    public enum Selection { NoFixture, Injured, NotSelected, Substitute, Starter }
+
+    public enum OfferType { AcademyMove, ProContract, DevelopmentContract, Renewal, Transfer, Loan, Retire }
+
+    [Serializable]
+    public class PlayerState
+    {
+        public string name;
+        public string nation;
+        public Position position;
+        public int age;
+        public Attributes attributes = new Attributes();
+        public List<float> progress = new List<float>(); // fractional training progress per Stat
+        public int potential;      // hidden true potential
+        public int potentialLow;   // what scouts report
+        public int potentialHigh;
+        public int morale = 70;    // 0-100
+        public int fitness = 100;  // 0-100
+        public float form = 6.5f;  // rolling match rating
+        public int reputation = 5; // 0-100
+        public int injuryWeeks;
+    }
+
+    [Serializable]
+    public class Contract
+    {
+        public string clubId;
+        public string kind;     // "Scholarship", "Development", "Professional"
+        public string role;
+        public int wage;        // per week, GBP
+        public int endYear;     // contract runs until the end of this season (season start year)
+    }
+
+    [Serializable]
+    public class Fixture
+    {
+        public int round;
+        public string home;
+        public string away;
+        public bool played;
+        public int homeGoals;
+        public int awayGoals;
+    }
+
+    [Serializable]
+    public class TableRow
+    {
+        public string clubId;
+        public int played, won, drawn, lost, goalsFor, goalsAgainst, points;
+        public int GoalDifference => goalsFor - goalsAgainst;
+    }
+
+    [Serializable]
+    public class LeagueMembership
+    {
+        public string leagueId;
+        public List<string> clubIds = new List<string>();
+    }
+
+    [Serializable]
+    public class SeasonStats
+    {
+        public int appearances, starts, minutes, goals, assists, cleanSheets, motm;
+        public float ratingSum;
+        public float AverageRating => appearances > 0 ? ratingSum / appearances : 0f;
+    }
+
+    [Serializable]
+    public class SeasonRecord
+    {
+        public int seasonYear;
+        public int age;
+        public string clubId;
+        public bool onLoan;
+        public string competition;
+        public int appearances, goals, assists;
+        public float averageRating;
+        public int overallStart, overallEnd;
+        public int leaguePosition;
+    }
+
+    [Serializable]
+    public class Offer
+    {
+        public OfferType type;
+        public string clubId;
+        public string kind;
+        public string role;
+        public int wage;
+        public int years;
+        public string headline;
+        public string detail;
+    }
+
+    [Serializable]
+    public class TrainingReport
+    {
+        public bool valid;
+        public string focus;
+        public List<string> lines = new List<string>();
+        public int overallBefore, overallAfter;
+    }
+
+    [Serializable]
+    public class MatchReport
+    {
+        public bool valid;
+        public int round;
+        public string homeId, awayId;
+        public int homeGoals, awayGoals;
+        public bool playerIsHome;
+        public Selection selection;
+        public int minutes;
+        public int goals, assists;
+        public float rating;
+        public bool manOfTheMatch;
+        public List<string> feed = new List<string>();
+        public string summary;
+    }
+
+    [Serializable]
+    public class CareerState
+    {
+        public int saveVersion = 1;
+        public RngState rng = new RngState();
+
+        public PlayerState player = new PlayerState();
+        public CareerStatus status;
+        public Phase phase;
+
+        public int seasonYear;
+        public int week;                       // index of the next round to be played
+        public string clubId;                  // club the player currently plays for
+        public string parentClubId;            // set while on loan
+        public Contract contract = new Contract();
+
+        public string competitionKey;          // "youth", "reserve" or a senior league id
+        public string competitionName;
+        public List<string> competitionClubs = new List<string>();
+        public List<Fixture> fixtures = new List<Fixture>();
+        public List<TableRow> table = new List<TableRow>();
+        public int rounds;
+
+        public List<LeagueMembership> leagues = new List<LeagueMembership>();
+
+        public SeasonStats season = new SeasonStats();
+        public int seasonStartOverall;
+        public List<SeasonRecord> history = new List<SeasonRecord>();
+
+        public string pendingEventId;
+        public List<string> recentEventIds = new List<string>();
+        public string lastEventTitle;
+        public string lastEventResult;
+
+        public TrainingReport lastTraining = new TrainingReport();
+        public MatchReport lastMatch = new MatchReport();
+
+        public List<Offer> offers = new List<Offer>();
+        public List<string> reviewNotes = new List<string>();
+        public bool mustChooseOffer;
+
+        public List<string> news = new List<string>();
+    }
+}

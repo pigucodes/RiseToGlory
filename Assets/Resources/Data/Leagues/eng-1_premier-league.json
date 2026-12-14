@@ -1,0 +1,35 @@
+{
+  "league": {
+    "id": "eng-1",
+    "name": "Premier League",
+    "country": "England",
+    "tier": 1,
+    "season": "2026-27",
+    "promotionSpots": 0,
+    "relegationSpots": 3,
+    "youthLeagueName": "U18 Premier League",
+    "reserveLeagueName": "Premier League 2"
+  },
+  "clubs": [
+    { "id": "ARS", "name": "Arsenal", "shortName": "Arsenal", "strength": 86, "reputation": 90, "academy": 86, "primaryColour": "#EF0107", "secondaryColour": "#FFFFFF" },
+    { "id": "AVL", "name": "Aston Villa", "shortName": "Villa", "strength": 80, "reputation": 78, "academy": 80, "primaryColour": "#670E36", "secondaryColour": "#95BFE5" },
+    { "id": "BOU", "name": "AFC Bournemouth", "shortName": "Bournemouth", "strength": 77, "reputation": 68, "academy": 66, "primaryColour": "#DA291C", "secondaryColour": "#000000" },
+    { "id": "BRE", "name": "Brentford", "shortName": "Brentford", "strength": 77, "reputation": 68, "academy": 68, "primaryColour": "#E30613", "secondaryColour": "#FFFFFF" },
+    { "id": "BHA", "name": "Brighton & Hove Albion", "shortName": "Brighton", "strength": 78, "reputation": 72, "academy": 80, "primaryColour": "#0057B8", "secondaryColour": "#FFFFFF" },
+    { "id": "CHE", "name": "Chelsea", "shortName": "Chelsea", "strength": 84, "reputation": 88, "academy": 90, "primaryColour": "#034694", "secondaryColour": "#FFFFFF" },
+    { "id": "COV", "name": "Coventry City", "shortName": "Coventry", "strength": 73, "reputation": 62, "academy": 64, "primaryColour": "#59CBE8", "secondaryColour": "#FFFFFF" },
+    { "id": "CRY", "name": "Crystal Palace", "shortName": "Palace", "strength": 78, "reputation": 70, "academy": 76, "primaryColour": "#1B458F", "secondaryColour": "#C4122E" },
+    { "id": "EVE", "name": "Everton", "shortName": "Everton", "strength": 76, "reputation": 74, "academy": 78, "primaryColour": "#003399", "secondaryColour": "#FFFFFF" },
+    { "id": "FUL", "name": "Fulham", "shortName": "Fulham", "strength": 77, "reputation": 68, "academy": 78, "primaryColour": "#1A1A1A", "secondaryColour": "#FFFFFF" },
+    { "id": "HUL", "name": "Hull City", "shortName": "Hull", "strength": 72, "reputation": 60, "academy": 60, "primaryColour": "#F5A12D", "secondaryColour": "#000000" },
+    { "id": "IPS", "name": "Ipswich Town", "shortName": "Ipswich", "strength": 73, "reputation": 62, "academy": 64, "primaryColour": "#0044AA", "secondaryColour": "#FFFFFF" },
+    { "id": "LEE", "name": "Leeds United", "shortName": "Leeds", "strength": 75, "reputation": 72, "academy": 72, "primaryColour": "#1D428A", "secondaryColour": "#FFCD00" },
+    { "id": "LIV", "name": "Liverpool", "shortName": "Liverpool", "strength": 87, "reputation": 92, "academy": 85, "primaryColour": "#C8102E", "secondaryColour": "#F6EB61" },
+    { "id": "MCI", "name": "Manchester City", "shortName": "Man City", "strength": 87, "reputation": 92, "academy": 92, "primaryColour": "#6CABDD", "secondaryColour": "#1C2C5B" },
+    { "id": "MUN", "name": "Manchester United", "shortName": "Man Utd", "strength": 82, "reputation": 90, "academy": 86, "primaryColour": "#DA291C", "secondaryColour": "#FBE122" },
+    { "id": "NEW", "name": "Newcastle United", "shortName": "Newcastle", "strength": 82, "reputation": 80, "academy": 70, "primaryColour": "#241F20", "secondaryColour": "#FFFFFF" },
+    { "id": "NFO", "name": "Nottingham Forest", "shortName": "Forest", "strength": 77, "reputation": 70, "academy": 70, "primaryColour": "#DD0000", "secondaryColour": "#FFFFFF" },
+    { "id": "SUN", "name": "Sunderland", "shortName": "Sunderland", "strength": 74, "reputation": 68, "academy": 72, "primaryColour": "#EB172B", "secondaryColour": "#FFFFFF" },
+    { "id": "TOT", "name": "Tottenham Hotspur", "shortName": "Spurs", "strength": 81, "reputation": 84, "academy": 82, "primaryColour": "#132257", "secondaryColour": "#FFFFFF" }
+  ]
+}

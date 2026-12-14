@@ -50,3 +50,8 @@ desktop.ini
 
 
 
+
+# Headless sim harness build output
+/Tools/**/bin/
+/Tools/**/obj/
+!/Tools/**/*.csproj

@@ -1,0 +1,182 @@
+{
+  "events": [
+    {
+      "id": "extra_session",
+      "title": "Extra Session",
+      "text": "The coach is staying late on the training pitch and says anyone who wants extra work is welcome.",
+      "weight": 10, "status": "any", "maxAge": 30,
+      "choices": [
+        { "label": "Stay late and put the work in", "result": "You stay until the floodlights go off. Tired, but sharper.",
+          "effects": { "stats": [ { "stat": "key", "amount": 1 } ], "fitness": -12, "morale": 2 } },
+        { "label": "Head home and rest", "result": "You head home. Recovery matters too.",
+          "effects": { "fitness": 6 } }
+      ]
+    },
+    {
+      "id": "school_exams",
+      "title": "Exams Week",
+      "text": "Your education programme has exams this week. The academy expects you to take them seriously.",
+      "weight": 8, "status": "academy", "maxAge": 17,
+      "choices": [
+        { "label": "Revise properly", "result": "You pass comfortably. The academy staff notice your attitude.",
+          "effects": { "morale": 4, "reputation": 1, "fitness": 4 } },
+        { "label": "Skip revision for the gym", "result": "Your grades suffer and your tutor is not happy, but you feel stronger.",
+          "effects": { "stats": [ { "stat": "physical", "amount": 1 } ], "morale": -4 } }
+      ]
+    },
+    {
+      "id": "first_team_training",
+      "title": "Called Up To Train",
+      "text": "A first-team coach wants you to train with the senior squad this week.",
+      "weight": 6, "status": "academy", "minAge": 17, "minOverall": 55,
+      "choices": [
+        { "label": "Go in with confidence", "result": "You hold your own against senior pros. People are talking about you.",
+          "effects": { "stats": [ { "stat": "key", "amount": 1 } ], "reputation": 3, "morale": 6, "fitness": -8 } },
+        { "label": "Keep your head down and learn", "result": "You watch, listen and learn a lot.",
+          "effects": { "stats": [ { "stat": "passing", "amount": 1 } ], "morale": 3 } }
+      ]
+    },
+    {
+      "id": "scout_in_stands",
+      "title": "Scout In The Stands",
+      "text": "Word is going round that a scout from another club is watching this weekend.",
+      "weight": 6, "status": "any", "maxAge": 26,
+      "choices": [
+        { "label": "Try to show off", "result": "You're desperate to impress. It could go either way.",
+          "effects": { "reputation": 2, "morale": 2, "form": 0.4 } },
+        { "label": "Play your normal game", "result": "You stay calm and focus on the team.",
+          "effects": { "morale": 1 } }
+      ]
+    },
+    {
+      "id": "minor_knock",
+      "title": "Minor Knock",
+      "text": "You've picked up a knock on your ankle in training. The physio says it's your call.",
+      "weight": 7, "status": "any",
+      "choices": [
+        { "label": "Play through it", "result": "You strap it up and carry on. It aches.",
+          "effects": { "fitness": -15, "morale": 1 } },
+        { "label": "Sit the week out", "result": "You rest it properly and miss this week's game.",
+          "effects": { "injuryWeeks": 1, "fitness": 15 } }
+      ]
+    },
+    {
+      "id": "social_media",
+      "title": "Social Media Storm",
+      "text": "A clip of you messing about in the dressing room has gone viral. Some fans love it, others don't.",
+      "weight": 4, "status": "any", "maxAge": 30,
+      "choices": [
+        { "label": "Post an apology", "result": "It blows over quickly.",
+          "effects": { "morale": -2 } },
+        { "label": "Lean into it", "result": "Your follower count jumps. The coach is less amused.",
+          "effects": { "reputation": 2, "morale": 3, "form": -0.3 } }
+      ]
+    },
+    {
+      "id": "mentor",
+      "title": "A Senior Mentor",
+      "text": "An experienced player at the club offers to take you under their wing.",
+      "weight": 5, "status": "any", "maxAge": 21,
+      "choices": [
+        { "label": "Accept gratefully", "result": "Their advice on positioning and decision-making is gold.",
+          "effects": { "stats": [ { "stat": "key", "amount": 2 } ], "morale": 4 } },
+        { "label": "Politely decline", "result": "You prefer to find your own way.",
+          "effects": { "morale": 1 } }
+      ]
+    },
+    {
+      "id": "night_out",
+      "title": "Night Out",
+      "text": "Some teammates are going out to celebrate a birthday two nights before the game.",
+      "weight": 6, "status": "any", "minAge": 18,
+      "choices": [
+        { "label": "Go out", "result": "Great night. Rough morning.",
+          "effects": { "morale": 6, "fitness": -18, "form": -0.3 } },
+        { "label": "Stay in", "result": "You get an early night. Professional.",
+          "effects": { "fitness": 5 } }
+      ]
+    },
+    {
+      "id": "boot_deal",
+      "title": "Boot Deal",
+      "text": "A boot brand wants to send you free boots and feature you in a small campaign.",
+      "weight": 4, "status": "any", "minAge": 17, "minOverall": 62,
+      "choices": [
+        { "label": "Sign up", "result": "New boots, new photos. Your profile grows.",
+          "effects": { "reputation": 3, "morale": 4 } },
+        { "label": "Stick with your old boots", "result": "Your trusty boots it is.",
+          "effects": { "morale": 1 } }
+      ]
+    },
+    {
+      "id": "homesick",
+      "title": "Homesick",
+      "text": "Living away from home is getting to you. You haven't been sleeping well.",
+      "weight": 5, "status": "academy", "maxAge": 18, "maxMorale": 60,
+      "choices": [
+        { "label": "Visit family for the day", "result": "A day at home does wonders.",
+          "effects": { "morale": 10, "fitness": 5 } },
+        { "label": "Talk to the welfare officer", "result": "It helps to talk. You feel more settled.",
+          "effects": { "morale": 6 } }
+      ]
+    },
+    {
+      "id": "coach_criticism",
+      "title": "Coach's Criticism",
+      "text": "The coach singles you out in front of the squad for your work rate.",
+      "weight": 6, "status": "any", "maxForm": 6.3,
+      "choices": [
+        { "label": "Respond with hard work", "result": "You run yourself into the ground in training. The coach nods.",
+          "effects": { "stats": [ { "stat": "physical", "amount": 1 } ], "fitness": -10, "morale": -2 } },
+        { "label": "Argue back", "result": "It gets heated. You're not in the coach's good books.",
+          "effects": { "morale": -6, "reputation": -1, "form": -0.3 } }
+      ]
+    },
+    {
+      "id": "player_of_month",
+      "title": "Player Of The Month Nomination",
+      "text": "You've been nominated for player of the month after a great run of form.",
+      "weight": 6, "status": "any", "minForm": 7.4,
+      "choices": [
+        { "label": "Thank the fans", "result": "The fans love it. Your reputation grows.",
+          "effects": { "reputation": 3, "morale": 6 } }
+      ]
+    },
+    {
+      "id": "free_kick_practice",
+      "title": "Set-Piece Practice",
+      "text": "The set-piece coach is running a free-kick and passing session.",
+      "weight": 6, "status": "any", "maxAge": 32,
+      "choices": [
+        { "label": "Work on free kicks", "result": "You bend a few into the top corner.",
+          "effects": { "stats": [ { "stat": "shooting", "amount": 1 } ], "fitness": -5 } },
+        { "label": "Work on long passing", "result": "Your range of passing improves.",
+          "effects": { "stats": [ { "stat": "passing", "amount": 1 } ], "fitness": -5 } }
+      ]
+    },
+    {
+      "id": "gk_shot_stopping",
+      "title": "Shot-Stopping Drills",
+      "text": "The goalkeeping coach wants an intense reflex session this week.",
+      "weight": 10, "status": "any", "position": "GK", "maxAge": 32,
+      "choices": [
+        { "label": "Go all in", "result": "Your hands are sore but your reactions are sharp.",
+          "effects": { "stats": [ { "stat": "reflexes", "amount": 1 }, { "stat": "diving", "amount": 1 } ], "fitness": -10 } },
+        { "label": "Light session", "result": "You keep it ticking over.",
+          "effects": { "fitness": 4 } }
+      ]
+    },
+    {
+      "id": "veteran_role",
+      "title": "Leader In The Dressing Room",
+      "text": "The manager asks you to help guide the younger players.",
+      "weight": 5, "status": "pro", "minAge": 29,
+      "choices": [
+        { "label": "Accept the responsibility", "result": "The youngsters look up to you.",
+          "effects": { "morale": 6, "reputation": 2 } },
+        { "label": "Focus on your own game", "result": "You keep your focus on yourself.",
+          "effects": { "fitness": 5 } }
+      ]
+    }
+  ]
+}

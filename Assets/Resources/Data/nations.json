@@ -1,0 +1,12 @@
+{
+  "nations": [
+    "England", "Scotland", "Wales", "Northern Ireland", "Republic of Ireland",
+    "France", "Spain", "Portugal", "Germany", "Italy", "Netherlands", "Belgium",
+    "Denmark", "Norway", "Sweden", "Poland", "Croatia", "Serbia", "Switzerland", "Austria",
+    "Ukraine", "Czechia", "Turkey", "Greece",
+    "Brazil", "Argentina", "Uruguay", "Colombia", "Ecuador", "Chile", "Paraguay",
+    "United States", "Canada", "Mexico", "Jamaica",
+    "Nigeria", "Ghana", "Senegal", "Ivory Coast", "Cameroon", "Morocco", "Egypt", "Algeria", "Mali", "DR Congo",
+    "Japan", "South Korea", "Australia", "New Zealand"
+  ]
+}

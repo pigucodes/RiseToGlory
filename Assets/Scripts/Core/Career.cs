@@ -1,0 +1,1112 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace RiseToGlory.Core
+{
+    public class TrainingOption
+    {
+        public string id;
+        public string name;
+        public string description;
+        public Stat[] stats = new Stat[0];
+        public float rate;
+        public int fitnessCost;
+        public bool rest;
+        public bool rehab;
+    }
+
+    /// <summary>
+    /// All career rules: creation, weekly training, events, matches, season end, offers.
+    /// Pure C# with no Unity dependency, so it can be tested headlessly.
+    /// </summary>
+    public class Career
+    {
+        public readonly GameDatabase Db;
+        public readonly CareerState S;
+        readonly Rng rng;
+
+        const double EventChancePerWeek = 0.28;
+
+        public Career(GameDatabase db, CareerState state)
+        {
+            Db = db;
+            S = state;
+            rng = new Rng(S.rng);
+            while (S.player.progress.Count < Ratings.StatCount) S.player.progress.Add(0f);
+        }
+
+        // =====================================================================
+        // Creation
+        // =====================================================================
+
+        /// <summary>Rolls a new 16/17-year-old with position-shaped attributes and a hidden potential.</summary>
+        public static PlayerState RollPlayer(string name, string nation, Position pos, int age, uint seed)
+        {
+            var r = new Rng(Rng.Seeded(seed));
+            var p = new PlayerState { name = name, nation = nation, position = pos, age = age };
+            p.potential = Clamp((int)Math.Round(78 + r.Normal() * 6.0), 64, 94);
+            int talent = (p.potential - 80) / 3;
+            int baseLevel = age <= 16 ? 42 : 46;
+
+            for (int i = 0; i < Ratings.StatCount; i++)
+            {
+                var stat = (Stat)i;
+                float w = Ratings.Weight(pos, stat);
+                double v;
+                if (w > 0) v = baseLevel + talent + 4 + w * 20 + r.Normal() * 3.5;
+                else if (pos == Position.GK && stat == Stat.Pace) v = baseLevel + talent - 2 + r.Normal() * 4;
+                else if (pos != Position.GK && i >= (int)Stat.Diving) v = 8 + r.Normal() * 3;
+                else v = baseLevel + talent - 8 + r.Normal() * 5;
+                p.attributes.Set(stat, Clamp((int)Math.Round(v), 5, 80));
+                p.progress.Add(0f);
+            }
+
+            p.potentialLow = Clamp(p.potential - r.Range(2, 7), 40, 99);
+            p.potentialHigh = Clamp(p.potential + r.Range(2, 7), 40, 99);
+            p.morale = 75;
+            p.fitness = 100;
+            p.form = 6.5f;
+            p.reputation = 3;
+            return p;
+        }
+
+        public static Career StartNew(GameDatabase db, PlayerState player, string academyClubId, int seasonYear, uint seed)
+        {
+            var s = new CareerState
+            {
+                rng = Rng.Seeded(seed ^ 0x9E3779B9u),
+                player = player,
+                status = CareerStatus.Academy,
+                seasonYear = seasonYear,
+                clubId = academyClubId,
+            };
+            foreach (var l in db.Leagues)
+                s.leagues.Add(new LeagueMembership { leagueId = l.league.id, clubIds = l.clubs.Select(c => c.id).ToList() });
+
+            s.contract = new Contract
+            {
+                clubId = academyClubId,
+                kind = "Scholarship",
+                role = "Academy scholar",
+                wage = 150,
+                endYear = seasonYear + Math.Max(0, 17 - player.age),
+            };
+
+            var career = new Career(db, s);
+            career.SetupSeason();
+            career.AddNews($"{player.name} joins the {db.Club(academyClubId).name} academy on a scholarship.");
+            return career;
+        }
+
+        // =====================================================================
+        // Queries used by the UI
+        // =====================================================================
+
+        public int Overall => Ratings.Overall(S.player.attributes, S.player.position);
+
+        public ClubData Club => Db.Club(S.clubId);
+
+        public string ClubName(string id) => Db.Club(id)?.shortName ?? id;
+
+        public string TeamName(string id)
+        {
+            var name = ClubName(id);
+            if (S.competitionKey == "youth") return name + " U18";
+            if (S.competitionKey == "reserve") return name + " U21";
+            return name;
+        }
+
+        public string SeasonLabel => $"{S.seasonYear}/{(S.seasonYear + 1) % 100:00}";
+
+        /// <summary>Team quality in the current competition, on the same scale as player overall.</summary>
+        public float TeamLevel(string clubId)
+        {
+            var c = Db.Club(clubId);
+            if (c == null) return 60f;
+            switch (S.competitionKey)
+            {
+                case "youth": return 44f + c.academy * 0.14f;
+                case "reserve": return 52f + c.academy * 0.14f;
+                default: return c.strength;
+            }
+        }
+
+        public Fixture NextFixture() => S.fixtures.FirstOrDefault(f => f.round == S.week && (f.home == S.clubId || f.away == S.clubId));
+
+        public List<TableRow> SortedTable()
+        {
+            return S.table
+                .OrderByDescending(r => r.points)
+                .ThenByDescending(r => r.goalsFor - r.goalsAgainst)
+                .ThenByDescending(r => r.goalsFor)
+                .ThenBy(r => ClubName(r.clubId))
+                .ToList();
+        }
+
+        public int LeaguePosition()
+        {
+            var t = SortedTable();
+            return t.FindIndex(r => r.clubId == S.clubId) + 1;
+        }
+
+        public EventDef PendingEvent() => string.IsNullOrEmpty(S.pendingEventId) ? null : Db.Events.FirstOrDefault(e => e.id == S.pendingEventId);
+
+        public List<TrainingOption> TrainingOptions()
+        {
+            var list = new List<TrainingOption>();
+            var p = S.player;
+            if (p.injuryWeeks > 0)
+            {
+                list.Add(new TrainingOption { id = "rehab", name = "Rehab", description = "You're injured. Work with the physios to get back to fitness.", rehab = true });
+                return list;
+            }
+
+            if (p.position == Position.GK)
+            {
+                list.Add(Opt("shotstop", "Shot-Stopping", "Reflex and diving drills.", 0.18f, 7, Stat.Reflexes, Stat.Diving));
+                list.Add(Opt("handling", "Handling & Positioning", "Catching, angles and starting position.", 0.18f, 6, Stat.Handling, Stat.Positioning));
+                list.Add(Opt("distribution", "Distribution & Speed", "Kicking range and getting off your line quickly.", 0.18f, 7, Stat.Kicking, Stat.Pace));
+            }
+            else
+            {
+                list.Add(Opt("attacking", "Attacking", "Finishing and ball carrying.", 0.18f, 7, Stat.Shooting, Stat.Dribbling));
+                list.Add(Opt("playmaking", "Playmaking", "Passing range and close control.", 0.18f, 6, Stat.Passing, Stat.Dribbling));
+                list.Add(Opt("defending", "Defending", "Tackling, marking and duels.", 0.18f, 8, Stat.Defending, Stat.Physical));
+                list.Add(Opt("athletic", "Athletic", "Sprints and strength work in the gym.", 0.18f, 9, Stat.Pace, Stat.Physical));
+            }
+
+            var rel = Ratings.RelevantStats(p.position).ToArray();
+            list.Add(Opt("drills", "Position Drills", "Balanced work on everything your position needs. Slower per attribute.", 0.075f, 8, rel));
+            list.Add(new TrainingOption { id = "rest", name = "Rest", description = "Recover fitness and clear your head. No attribute gains.", rest = true });
+            return list;
+        }
+
+        static TrainingOption Opt(string id, string name, string desc, float rate, int cost, params Stat[] stats)
+            => new TrainingOption { id = id, name = name, description = desc, rate = rate, fitnessCost = cost, stats = stats };
+
+        // =====================================================================
+        // Weekly loop
+        // =====================================================================
+
+        public void Train(string optionId)
+        {
+            if (S.phase != Phase.Training) return;
+            var options = TrainingOptions();
+            var opt = options.FirstOrDefault(o => o.id == optionId) ?? options[0];
+            var p = S.player;
+            int before = Overall;
+            var rep = new TrainingReport { valid = true, focus = opt.name, overallBefore = before };
+
+            if (opt.rest)
+            {
+                p.fitness = Clamp(p.fitness + 22, 0, 100);
+                p.morale = Clamp(p.morale + 2, 0, 100);
+                rep.lines.Add("You take it easy and recover. Fitness +22.");
+            }
+            else if (opt.rehab)
+            {
+                p.fitness = Clamp(p.fitness + 10, 0, 100);
+                rep.lines.Add($"Rehab with the physios. {p.injuryWeeks} week(s) until you're back.");
+            }
+            else
+            {
+                float mult = GrowthMultiplier() * (p.fitness < 40 ? 0.6f : 1f);
+                foreach (var stat in opt.stats)
+                {
+                    int ups = AddProgress(stat, opt.rate * mult * rng.Range(0.7f, 1.3f));
+                    if (ups > 0) rep.lines.Add($"+{ups} {Ratings.Name(stat, p.position)}");
+                }
+                p.fitness = Clamp(p.fitness - opt.fitnessCost, 0, 100);
+                if (rep.lines.Count == 0) rep.lines.Add("Good session. The improvements are coming.");
+                if (p.fitness < 40) rep.lines.Add("You're running on empty. Training is less effective when tired.");
+            }
+
+            rep.overallAfter = Overall;
+            if (rep.overallAfter > before) rep.lines.Add($"Overall rating up to {rep.overallAfter}!");
+            S.lastTraining = rep;
+            S.lastEventTitle = null;
+            S.lastEventResult = null;
+
+            var ev = RollEvent();
+            if (ev != null)
+            {
+                S.pendingEventId = ev.id;
+                S.phase = Phase.Event;
+            }
+            else S.phase = Phase.Match;
+        }
+
+        public void ResolveEvent(int choiceIndex)
+        {
+            if (S.phase != Phase.Event) return;
+            var e = PendingEvent();
+            if (e == null || e.choices.Count == 0) { S.pendingEventId = null; S.phase = Phase.Match; return; }
+
+            var ch = e.choices[Clamp(choiceIndex, 0, e.choices.Count - 1)];
+            var p = S.player;
+            var fx = ch.effects ?? new EventEffects();
+            var parts = new List<string>();
+
+            foreach (var sc in fx.stats ?? new List<StatChange>())
+            {
+                Stat stat;
+                if (sc.stat == "key") stat = Ratings.KeyStat(p.position);
+                else if (!Ratings.TryParseStat(sc.stat, out stat)) continue;
+                p.attributes.Add(stat, sc.amount);
+                parts.Add($"{Signed(sc.amount)} {Ratings.Name(stat, p.position)}");
+            }
+            if (fx.morale != 0) { p.morale = Clamp(p.morale + fx.morale, 0, 100); parts.Add($"Morale {Signed(fx.morale)}"); }
+            if (fx.fitness != 0) { p.fitness = Clamp(p.fitness + fx.fitness, 0, 100); parts.Add($"Fitness {Signed(fx.fitness)}"); }
+            if (fx.reputation != 0) { p.reputation = Clamp(p.reputation + fx.reputation, 0, 100); parts.Add($"Reputation {Signed(fx.reputation)}"); }
+            if (fx.form != 0) { p.form = Math.Max(3f, Math.Min(10f, p.form + fx.form)); parts.Add(fx.form > 0 ? "Form up" : "Form down"); }
+            if (fx.injuryWeeks > 0) { p.injuryWeeks += fx.injuryWeeks; parts.Add($"Out for {fx.injuryWeeks} week(s)"); }
+
+            S.lastEventTitle = e.title;
+            S.lastEventResult = parts.Count > 0 ? $"{ch.result} ({string.Join(", ", parts)})" : ch.result;
+            S.recentEventIds.Add(e.id);
+            while (S.recentEventIds.Count > 6) S.recentEventIds.RemoveAt(0);
+            S.pendingEventId = null;
+            S.phase = Phase.Match;
+        }
+
+        public void PlayMatch()
+        {
+            if (S.phase != Phase.Match) return;
+            var p = S.player;
+            var fx = NextFixture();
+            var report = new MatchReport { valid = true, round = S.week };
+
+            foreach (var f in S.fixtures.Where(f => f.round == S.week && f != fx))
+            {
+                SimScore(TeamLevel(f.home), TeamLevel(f.away), out f.homeGoals, out f.awayGoals);
+                f.played = true;
+                ApplyResult(f);
+            }
+
+            if (fx == null)
+            {
+                report.selection = Selection.NoFixture;
+                report.summary = "No fixture this week. A chance to recharge.";
+            }
+            else PlayOwnFixture(fx, report);
+
+            // End of week
+            p.fitness = Clamp(p.fitness + 12, 0, 100);
+            if (p.injuryWeeks > 0) p.injuryWeeks--;
+            S.lastMatch = report;
+            S.week++;
+
+            if (S.week >= S.rounds) EndSeason();
+            else S.phase = Phase.Training;
+        }
+
+        void PlayOwnFixture(Fixture fx, MatchReport report)
+        {
+            var p = S.player;
+            int ovr = Overall;
+            bool home = fx.home == S.clubId;
+            report.homeId = fx.home;
+            report.awayId = fx.away;
+            report.playerIsHome = home;
+            float myLevel = TeamLevel(S.clubId);
+
+            // ---- Selection ----
+            int minutes = 0, onMinute = 0, offMinute = 0;
+            if (p.injuryWeeks > 0) report.selection = Selection.Injured;
+            else
+            {
+                double score = ovr - myLevel + (p.form - 6.5) * 1.5 + (p.fitness - 75) / 12.0 + rng.Normal() * 3.0;
+                if (score >= -1.5)
+                {
+                    report.selection = Selection.Starter;
+                    minutes = (p.fitness < 50 || rng.Chance(0.2)) ? rng.Range(58, 88) : 90;
+                    onMinute = 0;
+                    offMinute = minutes;
+                }
+                else if (score >= -5.5 && rng.Chance(0.75))
+                {
+                    report.selection = Selection.Substitute;
+                    minutes = rng.Range(8, 36);
+                    onMinute = 90 - minutes;
+                    offMinute = 90;
+                }
+                else report.selection = Selection.NotSelected;
+            }
+
+            // ---- Team result ----
+            float hs = TeamLevel(fx.home), aws = TeamLevel(fx.away);
+            if (minutes > 0)
+            {
+                float boost = (ovr - myLevel) * 0.12f * minutes / 90f;
+                if (home) hs += boost; else aws += boost;
+            }
+            SimScore(hs, aws, out fx.homeGoals, out fx.awayGoals);
+            fx.played = true;
+            ApplyResult(fx);
+            report.homeGoals = fx.homeGoals;
+            report.awayGoals = fx.awayGoals;
+            int forGoals = home ? fx.homeGoals : fx.awayGoals;
+            int against = home ? fx.awayGoals : fx.homeGoals;
+
+            // ---- Player contribution and feed ----
+            float quality = Math.Max(0.4f, Math.Min(1.45f, 1f + (ovr - myLevel) * 0.04f));
+            var events = new List<KeyValuePair<int, string>>();
+            string mine = TeamName(S.clubId);
+            string opp = TeamName(home ? fx.away : fx.home);
+
+            for (int i = 0; i < forGoals; i++)
+            {
+                int minute = rng.Range(1, 91);
+                bool onPitch = minutes > 0 && minute >= onMinute && minute <= offMinute;
+                string text;
+                if (onPitch && rng.Chance(Ratings.GoalShare(p.position) * quality))
+                {
+                    report.goals++;
+                    text = $"GOAL! {mine}. YOU SCORE!";
+                }
+                else if (onPitch && rng.Chance(Ratings.AssistShare(p.position) * quality))
+                {
+                    report.assists++;
+                    text = $"GOAL! {mine}. Your assist!";
+                }
+                else text = $"Goal, {mine}.";
+                events.Add(new KeyValuePair<int, string>(minute, text));
+            }
+            for (int i = 0; i < against; i++)
+                events.Add(new KeyValuePair<int, string>(rng.Range(1, 91), $"Goal, {opp}."));
+
+            if (report.selection == Selection.Substitute) events.Add(new KeyValuePair<int, string>(onMinute, "You come off the bench."));
+            if (report.selection == Selection.Starter && minutes < 90) events.Add(new KeyValuePair<int, string>(offMinute, "You are substituted."));
+
+            events.Sort((a, b) => a.Key.CompareTo(b.Key));
+            report.feed.Add(report.selection == Selection.Starter ? "Kick-off. You're in the starting XI." : "Kick-off.");
+            int h = 0, a = 0;
+            foreach (var e in events)
+            {
+                if (e.Value.StartsWith("GOAL! " + mine) || e.Value.StartsWith("Goal, " + mine)) { if (home) h++; else a++; }
+                else if (e.Value.StartsWith("Goal, " + opp)) { if (home) a++; else h++; }
+                bool isGoal = e.Value.StartsWith("GOAL") || e.Value.StartsWith("Goal");
+                report.feed.Add(isGoal ? $"{e.Key}'  {e.Value}  ({h}-{a})" : $"{e.Key}'  {e.Value}");
+            }
+            report.feed.Add($"Full time: {TeamName(fx.home)} {fx.homeGoals}-{fx.awayGoals} {TeamName(fx.away)}");
+
+            // ---- Rating ----
+            report.minutes = minutes;
+            if (minutes > 0)
+            {
+                double r = 6.3 + 1.0 * report.goals + 0.7 * report.assists + (ovr - myLevel) * 0.03 + rng.Normal() * 0.45;
+                r += forGoals > against ? 0.35 : forGoals < against ? -0.3 : 0;
+                if (Ratings.IsDefensive(p.position))
+                {
+                    bool gk = p.position == Position.GK;
+                    if (against == 0) r += gk ? 0.8 : 0.6;
+                    else r -= (gk ? 0.3 : 0.2) * Math.Min(against, 4);
+                }
+                if (report.selection == Selection.Substitute) r = 6.2 + (r - 6.2) * 0.6;
+                r = Math.Max(3.5, Math.Min(10.0, r));
+                report.rating = (float)Math.Round(r, 1);
+                report.manOfTheMatch = report.rating >= 8.3 || (report.rating >= 7.6 && rng.Chance(0.35));
+            }
+
+            ApplyMatchToPlayer(report, forGoals, against);
+            report.summary = BuildSummary(report, forGoals, against);
+        }
+
+        void ApplyMatchToPlayer(MatchReport m, int forGoals, int against)
+        {
+            var p = S.player;
+            var st = S.season;
+            if (m.minutes > 0)
+            {
+                st.appearances++;
+                if (m.selection == Selection.Starter) st.starts++;
+                st.minutes += m.minutes;
+                st.goals += m.goals;
+                st.assists += m.assists;
+                st.ratingSum += m.rating;
+                if (m.manOfTheMatch) st.motm++;
+                if (m.selection == Selection.Starter && against == 0 && Ratings.IsDefensive(p.position)) st.cleanSheets++;
+
+                p.form = p.form * 0.65f + m.rating * 0.35f;
+                int morale = 1;
+                if (m.rating >= 7.5f) morale += 3;
+                if (m.rating < 5.8f) morale -= 3;
+                morale += forGoals > against ? 1 : forGoals < against ? -1 : 0;
+                p.morale = Clamp(p.morale + morale, 0, 100);
+                p.fitness = Clamp(p.fitness - (int)Math.Round(20.0 * m.minutes / 90.0), 0, 100);
+
+                double repDelta = (m.rating - 6.6) * CompetitionWeight() + m.goals * 0.3 * CompetitionWeight();
+                p.reputation = Clamp(p.reputation + ProbRound(repDelta), 0, 100);
+
+                float mult = GrowthMultiplier();
+                foreach (var stat in Ratings.RelevantStats(p.position))
+                    AddProgress(stat, 0.035f * m.minutes / 90f * mult);
+
+                double injuryChance = 0.01 + Math.Max(0, 55 - p.fitness) * 0.0015;
+                if (rng.Chance(injuryChance))
+                {
+                    int weeks = rng.Range(1, 7);
+                    p.injuryWeeks = weeks;
+                    AddNews($"Injury: {p.name} will miss around {weeks} week(s).");
+                }
+            }
+            else
+            {
+                p.form += (6.2f - p.form) * 0.1f;
+                if (m.selection == Selection.NotSelected) p.morale = Clamp(p.morale - 3, 0, 100);
+            }
+        }
+
+        string BuildSummary(MatchReport m, int forGoals, int against)
+        {
+            string result = forGoals > against ? "Win" : forGoals < against ? "Defeat" : "Draw";
+            switch (m.selection)
+            {
+                case Selection.Injured: return $"{result}. You missed the game through injury.";
+                case Selection.NotSelected: return $"{result}. You weren't selected this week.";
+                default:
+                    var bits = new List<string> { $"{result}. You played {m.minutes} minutes, rated {m.rating:0.0}." };
+                    if (m.goals > 0) bits.Add(m.goals == 1 ? "You scored." : $"You scored {m.goals}!");
+                    if (m.assists > 0) bits.Add(m.assists == 1 ? "You got an assist." : $"You got {m.assists} assists.");
+                    if (m.manOfTheMatch) bits.Add("Player of the match!");
+                    return string.Join(" ", bits);
+            }
+        }
+
+        // =====================================================================
+        // Season end and decisions
+        // =====================================================================
+
+        void EndSeason()
+        {
+            var p = S.player;
+            S.offers.Clear();
+            S.reviewNotes.Clear();
+            S.mustChooseOffer = false;
+
+            int pos = LeaguePosition();
+            var rec = new SeasonRecord
+            {
+                seasonYear = S.seasonYear,
+                age = p.age,
+                clubId = S.clubId,
+                onLoan = !string.IsNullOrEmpty(S.parentClubId),
+                competition = S.competitionName,
+                appearances = S.season.appearances,
+                goals = S.season.goals,
+                assists = S.season.assists,
+                averageRating = S.season.AverageRating,
+                overallStart = S.seasonStartOverall,
+                overallEnd = Overall,
+                leaguePosition = pos,
+            };
+            S.history.Add(rec);
+
+            S.reviewNotes.Add($"{TeamName(S.clubId)} finished {Ordinal(pos)} in the {S.competitionName}.");
+            S.reviewNotes.Add(rec.appearances > 0
+                ? $"You made {rec.appearances} appearances ({S.season.starts} starts): {rec.goals} goals, {rec.assists} assists, average rating {rec.averageRating:0.00}."
+                : "You didn't make a single appearance this season.");
+            int delta = rec.overallEnd - rec.overallStart;
+            S.reviewNotes.Add($"Overall rating: {rec.overallStart} -> {rec.overallEnd} ({Signed(delta)}).");
+
+            // Capture before memberships, age and club change
+            float levelThisSeason = TeamLevel(S.clubId);
+            int startsThisSeason = S.season.starts;
+            int roundsThisSeason = S.rounds;
+
+            UpdateLeagueMemberships();
+            p.age++;
+            ApplyAgeing();
+
+            if (!string.IsNullOrEmpty(S.parentClubId))
+            {
+                S.reviewNotes.Add($"Your loan at {ClubName(S.clubId)} has ended. You return to {ClubName(S.parentClubId)}.");
+                S.clubId = S.parentClubId;
+                S.parentClubId = null;
+            }
+
+            if (S.status == CareerStatus.Academy) AcademyDecisions(rec, levelThisSeason, roundsThisSeason);
+            else ProDecisions(rec, startsThisSeason, roundsThisSeason);
+
+            S.phase = Phase.SeasonReview;
+        }
+
+        void AcademyDecisions(SeasonRecord rec, float level, int rounds)
+        {
+            var p = S.player;
+            var club = Club;
+            int ovr = Overall;
+            float gap = ovr - level;
+            bool lowApps = rec.appearances < rounds * 0.3f;
+            bool under = (lowApps || rec.averageRating < 6.3f) && gap < -1.5f;
+
+            if (under)
+            {
+                Release($"{club.name} have decided to release you. Your development has stalled and they don't see a future for you there.");
+                return;
+            }
+
+            if (p.age >= 21)
+            {
+                S.mustChooseOffer = true;
+                if (ovr >= club.strength - 12)
+                {
+                    S.reviewNotes.Add("Your development contract is up. The club offers you a professional deal.");
+                    S.offers.Add(MakeProOffer(club.id, OfferType.ProContract, 3));
+                }
+                else
+                {
+                    Release($"You're 21 and {club.name} don't think you're ready for their first team. Time to find a professional club.");
+                    return;
+                }
+            }
+            else if (p.age == 18)
+            {
+                S.mustChooseOffer = true;
+                if (ovr >= club.strength - 14)
+                {
+                    S.reviewNotes.Add("Your scholarship is complete, and the club offers you a professional contract with the first-team squad!");
+                    S.offers.Add(MakeProOffer(club.id, OfferType.ProContract, 3));
+                }
+                if (gap >= -2f)
+                {
+                    S.reviewNotes.Add("The club wants to keep you in the development squad (Premier League 2) on a development contract.");
+                    S.offers.Add(MakeDevOffer(club.id, OfferType.DevelopmentContract));
+                }
+                if (S.offers.Count == 0)
+                {
+                    Release($"Your scholarship is over and {club.name} won't be offering you a contract.");
+                    return;
+                }
+            }
+            else if (p.age >= 19 && ovr >= club.strength - 10)
+            {
+                S.reviewNotes.Add("The manager has been impressed. You're offered a first-team contract.");
+                S.offers.Add(MakeProOffer(club.id, OfferType.ProContract, 3));
+            }
+
+            // Poaching: other academies (or senior clubs for 18+) come calling
+            if (rec.averageRating >= 6.9f && !lowApps)
+            {
+                var targets = TopLeagueClubs()
+                    .Where(c => c.id != club.id && c.academy >= club.academy - 2)
+                    .ToList();
+                rng.Shuffle(targets);
+                double chance = Math.Min(0.85, (rec.averageRating - 6.6) * 0.8);
+                int made = 0;
+                foreach (var t in targets)
+                {
+                    if (made >= 2) break;
+                    if (!rng.Chance(chance)) continue;
+                    made++;
+                    if (p.age >= 18 && ovr >= t.strength - 14) S.offers.Add(MakeProOffer(t.id, OfferType.Transfer, 3, $"{t.name} want to sign you on a professional contract."));
+                    else S.offers.Add(MakeAcademyMove(t.id, $"{t.name} want to poach you for their academy."));
+                }
+                if (made > 0) S.reviewNotes.Add("Your performances have caught the eye of other clubs.");
+            }
+        }
+
+        void ProDecisions(SeasonRecord rec, int starts, int rounds)
+        {
+            var p = S.player;
+            var club = Club;
+            int ovr = Overall;
+            float startShare = rounds > 0 ? (float)starts / rounds : 0f;
+
+            if (p.age >= 39 || (p.age >= 34 && ovr < 68) || (p.age >= 36 && ovr < club.strength - 6))
+            {
+                S.reviewNotes.Add("Your body is telling you it's time. No club is willing to offer you another contract.");
+                S.offers.Add(new Offer { type = OfferType.Retire, headline = "Retire", detail = "Hang up your boots." });
+                S.mustChooseOffer = true;
+                return;
+            }
+
+            bool expiring = S.contract.endYear <= S.seasonYear;
+            if (expiring)
+            {
+                S.mustChooseOffer = true;
+                if (ovr >= club.strength - 8 && p.age < 36)
+                {
+                    S.reviewNotes.Add("Your contract has expired. The club wants to renew.");
+                    int years = p.age >= 32 ? 1 : p.age >= 29 ? 2 : 3;
+                    S.offers.Add(MakeProOffer(club.id, OfferType.Renewal, years));
+                }
+                else S.reviewNotes.Add("Your contract has expired and the club won't be renewing it. You're a free agent.");
+            }
+
+            int wanted = expiring ? 3 : (rec.averageRating >= 7.0f ? 2 : rec.averageRating >= 6.6f ? 1 : 0) + (startShare < 0.3f ? 1 : 0);
+            if (wanted > 0)
+            {
+                var targets = Db.AllClubs
+                    .Where(c => c.id != club.id && c.strength >= ovr - 5 && c.strength <= ovr + 3 && c.reputation <= p.reputation + 45)
+                    .ToList();
+                rng.Shuffle(targets);
+                foreach (var t in targets.Take(wanted))
+                {
+                    int years = p.age >= 32 ? 1 : p.age >= 29 ? 2 : rng.Range(3, 6);
+                    S.offers.Add(MakeProOffer(t.id, OfferType.Transfer, years, $"{t.name} want to sign you."));
+                }
+            }
+
+            if (!expiring && startShare < 0.35f && p.age <= 23)
+            {
+                var loanClubs = Db.AllClubs.Where(c => c.id != club.id && c.strength >= ovr - 7 && c.strength <= ovr - 1).ToList();
+                rng.Shuffle(loanClubs);
+                foreach (var t in loanClubs.Take(2))
+                {
+                    S.offers.Add(new Offer
+                    {
+                        type = OfferType.Loan,
+                        clubId = t.id,
+                        role = RoleFor(ovr, t.strength),
+                        headline = $"Season-long loan to {t.name}",
+                        detail = $"Get regular football in the {LeagueNameOf(t.id)}. Your {club.shortName} contract stays in place.",
+                    });
+                }
+                if (loanClubs.Count > 0) S.reviewNotes.Add("You barely played. Some clubs want you on loan.");
+            }
+
+            if (S.mustChooseOffer && S.offers.Count(o => o.type != OfferType.Retire) == 0)
+            {
+                foreach (var t in Db.AllClubs.Where(c => c.id != club.id).OrderBy(c => c.strength).Take(3))
+                    S.offers.Add(MakeProOffer(t.id, OfferType.Transfer, 1, $"{t.name} offer you a one-year deal."));
+            }
+
+            if (p.age >= 32) S.offers.Add(new Offer { type = OfferType.Retire, headline = "Retire", detail = "End your career on your own terms." });
+        }
+
+        void Release(string reason)
+        {
+            var p = S.player;
+            int ovr = Overall;
+            S.reviewNotes.Add(reason);
+            S.mustChooseOffer = true;
+            S.offers.Clear();
+
+            if (p.age <= 19)
+            {
+                bool youth = p.age <= 17;
+                var academies = TopLeagueClubs()
+                    .Where(c => c.id != S.clubId && (youth ? 44f : 52f) + c.academy * 0.14f <= ovr + 2)
+                    .ToList();
+                rng.Shuffle(academies);
+                var picks = academies.Take(4).ToList();
+                if (picks.Count == 0)
+                    picks = TopLeagueClubs().Where(c => c.id != S.clubId).OrderBy(c => c.academy).Take(3).ToList();
+                foreach (var c in picks) S.offers.Add(MakeAcademyMove(c.id, $"{c.name} offer you a place in their academy."));
+            }
+
+            if (p.age >= 18)
+            {
+                var pros = Db.AllClubs.Where(c => c.id != S.clubId && c.strength <= ovr + 6).ToList();
+                rng.Shuffle(pros);
+                var picks = pros.Take(3).ToList();
+                if (picks.Count == 0) picks = Db.AllClubs.Where(c => c.id != S.clubId).OrderBy(c => c.strength).Take(2).ToList();
+                foreach (var c in picks) S.offers.Add(MakeProOffer(c.id, OfferType.Transfer, 2, $"{c.name} offer you a professional contract."));
+            }
+        }
+
+        /// <summary>Accept an end-of-season offer and start the next season.</summary>
+        public void AcceptOffer(int index)
+        {
+            if (S.phase != Phase.SeasonReview || index < 0 || index >= S.offers.Count) return;
+            var o = S.offers[index];
+            int nextYear = S.seasonYear + 1;
+            var p = S.player;
+
+            switch (o.type)
+            {
+                case OfferType.Retire:
+                    S.status = CareerStatus.Retired;
+                    S.phase = Phase.Retired;
+                    AddNews($"{p.name} retires at the age of {p.age}.");
+                    return;
+                case OfferType.AcademyMove:
+                case OfferType.DevelopmentContract:
+                    S.status = CareerStatus.Academy;
+                    S.clubId = o.clubId;
+                    S.parentClubId = null;
+                    S.contract = new Contract { clubId = o.clubId, kind = o.kind, role = o.role, wage = o.wage, endYear = nextYear + o.years - 1 };
+                    AddNews(o.type == OfferType.AcademyMove ? $"{p.name} joins the {Db.Club(o.clubId).name} academy." : $"{p.name} signs a development contract.");
+                    break;
+                case OfferType.Loan:
+                    S.parentClubId = S.clubId;
+                    S.clubId = o.clubId;
+                    AddNews($"{p.name} joins {Db.Club(o.clubId).name} on a season-long loan.");
+                    break;
+                default:
+                    S.status = CareerStatus.Professional;
+                    S.clubId = o.clubId;
+                    S.parentClubId = null;
+                    S.contract = new Contract { clubId = o.clubId, kind = "Professional", role = o.role, wage = o.wage, endYear = nextYear + o.years - 1 };
+                    AddNews($"{p.name} signs for {Db.Club(o.clubId).name} until {S.contract.endYear + 1}.");
+                    break;
+            }
+            StartNextSeason();
+        }
+
+        /// <summary>Turn down all offers and stay. Only allowed when the player still has a club.</summary>
+        public bool StayPut()
+        {
+            if (S.phase != Phase.SeasonReview || S.mustChooseOffer) return false;
+            StartNextSeason();
+            return true;
+        }
+
+        void StartNextSeason()
+        {
+            S.seasonYear++;
+            SetupSeason();
+            AddNews($"The {SeasonLabel} season begins. {TeamName(S.clubId)} play in the {S.competitionName}.");
+        }
+
+        // =====================================================================
+        // Internals
+        // =====================================================================
+
+        void SetupSeason()
+        {
+            var p = S.player;
+            if (S.status == CareerStatus.Academy)
+            {
+                var top = Db.TopLeague.league;
+                bool youth = p.age <= 17;
+                S.competitionKey = youth ? "youth" : "reserve";
+                S.competitionName = youth ? top.youthLeagueName : top.reserveLeagueName;
+                var members = new List<string>(Membership(top.id).clubIds);
+                if (!members.Contains(S.clubId)) members.Add(S.clubId);
+                S.competitionClubs = members;
+            }
+            else
+            {
+                var m = MembershipOfClub(S.clubId);
+                S.competitionKey = m.leagueId;
+                S.competitionName = Db.LeagueInfo(m.leagueId)?.name ?? m.leagueId;
+                S.competitionClubs = new List<string>(m.clubIds);
+            }
+
+            BuildFixtures();
+            S.table = S.competitionClubs.Select(id => new TableRow { clubId = id }).ToList();
+            S.week = 0;
+            S.season = new SeasonStats();
+            S.seasonStartOverall = Overall;
+            S.phase = Phase.Training;
+            S.lastTraining = new TrainingReport();
+            S.lastMatch = new MatchReport();
+            S.lastEventTitle = null;
+            S.lastEventResult = null;
+            S.offers.Clear();
+            S.reviewNotes.Clear();
+            S.mustChooseOffer = false;
+            S.pendingEventId = null;
+        }
+
+        void BuildFixtures()
+        {
+            var teams = new List<string>(S.competitionClubs);
+            rng.Shuffle(teams);
+            if (teams.Count % 2 == 1) teams.Add(null);
+            int n = teams.Count, half = n / 2;
+            var first = new List<Fixture>();
+            for (int r = 0; r < n - 1; r++)
+            {
+                for (int i = 0; i < half; i++)
+                {
+                    string a = teams[i], b = teams[n - 1 - i];
+                    if (a == null || b == null) continue;
+                    bool aHome = (r + i) % 2 == 0;
+                    first.Add(new Fixture { round = r, home = aHome ? a : b, away = aHome ? b : a });
+                }
+                var last = teams[n - 1];
+                teams.RemoveAt(n - 1);
+                teams.Insert(1, last);
+            }
+            S.fixtures = new List<Fixture>(first);
+            foreach (var f in first)
+                S.fixtures.Add(new Fixture { round = f.round + n - 1, home = f.away, away = f.home });
+            S.rounds = 2 * (n - 1);
+        }
+
+        void SimScore(float home, float away, out int hg, out int ag)
+        {
+            double lh = Math.Max(0.15, Math.Min(4.5, 1.40 * Math.Exp((home - away) / 11.0)));
+            double la = Math.Max(0.15, Math.Min(4.5, 1.12 * Math.Exp((away - home) / 11.0)));
+            hg = rng.Poisson(lh);
+            ag = rng.Poisson(la);
+        }
+
+        void ApplyResult(Fixture f)
+        {
+            var h = S.table.FirstOrDefault(r => r.clubId == f.home);
+            var a = S.table.FirstOrDefault(r => r.clubId == f.away);
+            if (h == null || a == null) return;
+            h.played++; a.played++;
+            h.goalsFor += f.homeGoals; h.goalsAgainst += f.awayGoals;
+            a.goalsFor += f.awayGoals; a.goalsAgainst += f.homeGoals;
+            if (f.homeGoals > f.awayGoals) { h.won++; a.lost++; h.points += 3; }
+            else if (f.homeGoals < f.awayGoals) { a.won++; h.lost++; a.points += 3; }
+            else { h.drawn++; a.drawn++; h.points++; a.points++; }
+        }
+
+        void UpdateLeagueMemberships()
+        {
+            var tiers = Db.Leagues.Select(l => l.league).ToList();
+            for (int i = 0; i + 1 < tiers.Count; i++)
+            {
+                var upperInfo = tiers[i];
+                var lowerInfo = tiers[i + 1];
+                int n = Math.Min(upperInfo.relegationSpots, lowerInfo.promotionSpots);
+                if (n <= 0) continue;
+                var upper = Membership(upperInfo.id);
+                var lower = Membership(lowerInfo.id);
+                var upperRank = FinalRanking(upper);
+                var lowerRank = FinalRanking(lower);
+                var down = upperRank.Skip(upperRank.Count - n).ToList();
+                var up = lowerRank.Take(n).ToList();
+                foreach (var c in down) { upper.clubIds.Remove(c); lower.clubIds.Add(c); }
+                foreach (var c in up) { lower.clubIds.Remove(c); upper.clubIds.Add(c); }
+
+                AddNews($"Promoted to the {upperInfo.name}: {string.Join(", ", up.Select(ClubName))}.");
+                AddNews($"Relegated to the {lowerInfo.name}: {string.Join(", ", down.Select(ClubName))}.");
+                string myClub = string.IsNullOrEmpty(S.parentClubId) ? S.clubId : S.parentClubId;
+                if (up.Contains(myClub)) S.reviewNotes.Add($"{ClubName(myClub)} have been promoted to the {upperInfo.name}!");
+                if (down.Contains(myClub)) S.reviewNotes.Add($"{ClubName(myClub)} have been relegated to the {lowerInfo.name}.");
+            }
+        }
+
+        /// <summary>Best to worst. Uses the real table if the player played in that league, otherwise a quick simulation.</summary>
+        List<string> FinalRanking(LeagueMembership m)
+        {
+            if (S.status == CareerStatus.Professional && S.competitionKey == m.leagueId)
+                return SortedTable().Select(r => r.clubId).Where(m.clubIds.Contains).ToList();
+            return m.clubIds
+                .Select(id => new { id, score = (Db.Club(id)?.strength ?? 60) + rng.Normal() * 4 })
+                .OrderByDescending(x => x.score)
+                .Select(x => x.id)
+                .ToList();
+        }
+
+        void ApplyAgeing()
+        {
+            var p = S.player;
+            var a = p.attributes;
+            int age = p.age;
+            if (p.position == Position.GK)
+            {
+                if (age >= 32)
+                {
+                    int k = age - 31;
+                    a.Add(Stat.Reflexes, -rng.Range(1, 2 + k));
+                    a.Add(Stat.Diving, -rng.Range(1, 2 + k));
+                    a.Add(Stat.Pace, -rng.Range(1, 3));
+                }
+                return;
+            }
+            if (age >= 30) a.Add(Stat.Pace, -(rng.Range(1, 4) + (age - 30)));
+            if (age >= 31) a.Add(Stat.Physical, -(rng.Range(1, 3) + (age - 31)));
+            if (age >= 32)
+            {
+                foreach (var s in new[] { Stat.Shooting, Stat.Dribbling, Stat.Defending, Stat.Passing })
+                    a.Add(s, -(rng.Range(0, 3) + (age - 32) / 2));
+            }
+        }
+
+        float GrowthMultiplier()
+        {
+            var p = S.player;
+            int age = p.age;
+            float ageF = age <= 20 ? 1f : age <= 23 ? 0.75f : age <= 26 ? 0.45f : age <= 29 ? 0.2f : 0.05f;
+            float gapF = Math.Max(0.05f, Math.Min(1.4f, (p.potential - Overall) / 15f));
+            var club = Club;
+            float clubF = club == null ? 1f
+                : S.status == CareerStatus.Academy ? 0.92f + club.academy / 600f
+                : 0.95f + club.reputation / 800f;
+            float moraleF = 0.85f + p.morale / 100f * 0.3f;
+            return ageF * gapF * clubF * moraleF;
+        }
+
+        int AddProgress(Stat stat, float amount)
+        {
+            var p = S.player;
+            int idx = (int)stat;
+            p.progress[idx] += amount;
+            int ups = 0;
+            while (p.progress[idx] >= 1f)
+            {
+                p.progress[idx] -= 1f;
+                if (p.attributes.Get(stat) < 99) { p.attributes.Add(stat, 1); ups++; }
+            }
+            return ups;
+        }
+
+        EventDef RollEvent()
+        {
+            if (!rng.Chance(EventChancePerWeek)) return null;
+            var eligible = Db.Events.Where(e => !S.recentEventIds.Contains(e.id) && Eligible(e)).ToList();
+            int total = eligible.Sum(e => Math.Max(1, e.weight));
+            if (total <= 0) return null;
+            int roll = rng.Range(0, total);
+            foreach (var e in eligible)
+            {
+                roll -= Math.Max(1, e.weight);
+                if (roll < 0) return e;
+            }
+            return null;
+        }
+
+        bool Eligible(EventDef e)
+        {
+            var p = S.player;
+            int ovr = Overall;
+            if (e.status == "academy" && S.status != CareerStatus.Academy) return false;
+            if (e.status == "pro" && S.status != CareerStatus.Professional) return false;
+            if (!string.IsNullOrEmpty(e.position) && e.position != p.position.ToString()) return false;
+            if (e.minAge > 0 && p.age < e.minAge) return false;
+            if (e.maxAge > 0 && p.age > e.maxAge) return false;
+            if (e.minOverall > 0 && ovr < e.minOverall) return false;
+            if (e.maxOverall > 0 && ovr > e.maxOverall) return false;
+            if (e.minMorale > 0 && p.morale < e.minMorale) return false;
+            if (e.maxMorale > 0 && p.morale > e.maxMorale) return false;
+            if (e.minForm > 0 && p.form < e.minForm) return false;
+            if (e.maxForm > 0 && p.form > e.maxForm) return false;
+            return true;
+        }
+
+        Offer MakeProOffer(string clubId, OfferType type, int years, string headline = null)
+        {
+            var c = Db.Club(clubId);
+            int ovr = Overall;
+            string role = RoleFor(ovr, c.strength);
+            int wage = ProWage(ovr, c.reputation);
+            return new Offer
+            {
+                type = type,
+                clubId = clubId,
+                kind = "Professional",
+                role = role,
+                wage = wage,
+                years = years,
+                headline = headline ?? (type == OfferType.Renewal ? $"New contract at {c.name}" : $"Professional contract at {c.name}"),
+                detail = $"{years}-year deal, £{wage:N0} a week. Role: {role}. {LeagueNameOf(clubId)}.",
+            };
+        }
+
+        Offer MakeDevOffer(string clubId, OfferType type)
+        {
+            var c = Db.Club(clubId);
+            int wage = 400 + Math.Max(0, Overall - 50) * 60;
+            int years = Math.Max(1, 21 - S.player.age);
+            return new Offer
+            {
+                type = type,
+                clubId = clubId,
+                kind = "Development",
+                role = "Development squad",
+                wage = wage,
+                years = years,
+                headline = $"Development contract at {c.name}",
+                detail = $"{years}-year deal, £{wage:N0} a week. Play in the {Db.TopLeague.league.reserveLeagueName}.",
+            };
+        }
+
+        Offer MakeAcademyMove(string clubId, string headline)
+        {
+            var c = Db.Club(clubId);
+            var p = S.player;
+            bool scholar = p.age <= 17;
+            int years = scholar ? Math.Max(1, 18 - p.age) : Math.Max(1, 21 - p.age);
+            int wage = scholar ? 150 : 400 + Math.Max(0, Overall - 50) * 60;
+            return new Offer
+            {
+                type = OfferType.AcademyMove,
+                clubId = clubId,
+                kind = scholar ? "Scholarship" : "Development",
+                role = scholar ? "Academy scholar" : "Development squad",
+                wage = wage,
+                years = years,
+                headline = headline,
+                detail = $"Academy rating {c.academy}. {(scholar ? "Scholarship" : "Development contract")}, £{wage:N0} a week.",
+            };
+        }
+
+        static int ProWage(int ovr, int reputation)
+        {
+            double w = 350 * Math.Pow(1.14, ovr - 55) * (0.5 + reputation / 100.0);
+            return Math.Max(500, (int)(Math.Round(w / 50.0) * 50));
+        }
+
+        static string RoleFor(int ovr, int strength)
+        {
+            int d = ovr - strength;
+            if (d >= 3) return "Star player";
+            if (d >= 0) return "First-team regular";
+            if (d >= -4) return "Rotation player";
+            if (d >= -9) return "Squad player";
+            return "Prospect";
+        }
+
+        IEnumerable<ClubData> TopLeagueClubs() => Membership(Db.TopLeague.league.id).clubIds.Select(Db.Club).Where(c => c != null);
+
+        LeagueMembership Membership(string leagueId)
+        {
+            var m = S.leagues.FirstOrDefault(l => l.leagueId == leagueId);
+            if (m == null)
+            {
+                m = new LeagueMembership { leagueId = leagueId };
+                S.leagues.Add(m);
+            }
+            return m;
+        }
+
+        LeagueMembership MembershipOfClub(string clubId)
+        {
+            var m = S.leagues.FirstOrDefault(l => l.clubIds.Contains(clubId));
+            if (m != null) return m;
+            var fallback = Membership(Db.InitialLeagueOf(clubId) ?? Db.Leagues.Last().league.id);
+            fallback.clubIds.Add(clubId);
+            return fallback;
+        }
+
+        public string LeagueNameOf(string clubId)
+        {
+            var m = S.leagues.FirstOrDefault(l => l.clubIds.Contains(clubId));
+            return m == null ? "" : Db.LeagueInfo(m.leagueId)?.name ?? m.leagueId;
+        }
+
+        void AddNews(string line)
+        {
+            S.news.Insert(0, $"[{SeasonLabel} W{S.week + 1}] {line}");
+            while (S.news.Count > 30) S.news.RemoveAt(S.news.Count - 1);
+        }
+
+        double CompetitionWeight()
+        {
+            switch (S.competitionKey)
+            {
+                case "youth": return 0.25;
+                case "reserve": return 0.35;
+                default:
+                    var info = Db.LeagueInfo(S.competitionKey);
+                    return info == null ? 0.5 : info.tier <= 1 ? 1.0 : info.tier == 2 ? 0.6 : 0.4;
+            }
+        }
+
+        int ProbRound(double v)
+        {
+            int whole = (int)Math.Floor(v);
+            return whole + (rng.Chance(v - whole) ? 1 : 0);
+        }
+
+        public static int Clamp(int v, int min, int max) => v < min ? min : v > max ? max : v;
+        static string Signed(int v) => v >= 0 ? "+" + v : v.ToString();
+
+        public static string Ordinal(int n)
+        {
+            if (n <= 0) return "-";
+            int m100 = n % 100;
+            if (m100 >= 11 && m100 <= 13) return n + "th";
+            switch (n % 10) { case 1: return n + "st"; case 2: return n + "nd"; case 3: return n + "rd"; default: return n + "th"; }
+        }
+    }
+}

@@ -603,7 +603,7 @@ namespace RiseToGlory.Core
             if (pos == 1)
             {
                 bool pro = S.status == CareerStatus.Professional;
-                AwardTrophy(pro ? S.competitionName : $"{S.competitionName} (youth)", pro ? "league" : "youth");
+                AwardTrophy(pro ? S.competitionName : $"{S.competitionName} (youth)", pro ? "league" : "youth", pro ? Db.LeagueInfo(S.competitionKey)?.trophy : null);
                 S.reviewNotes.Add($"Champions! {TeamName(S.clubId)} win the {S.competitionName}.");
             }
             int wonThisSeason = S.trophies.Count(t => t.seasonYear == S.seasonYear);
@@ -1068,7 +1068,7 @@ namespace RiseToGlory.Core
                 if (run.winner == S.clubId && run.playerClubEntered && S.status == CareerStatus.Professional)
                 {
                     var def = Db.Cup(run.cupId);
-                    AwardTrophy(run.name, def != null && def.country == "Europe" ? "continental" : "cup");
+                    AwardTrophy(run.name, def != null && def.country == "Europe" ? "continental" : "cup", def?.trophy);
                 }
             }
         }
@@ -1084,9 +1084,20 @@ namespace RiseToGlory.Core
             }
         }
 
-        void AwardTrophy(string name, string kind)
+        void AwardTrophy(string name, string kind, string icon)
         {
-            S.trophies.Add(new TrophyRecord { name = name, kind = kind, clubId = S.clubId, seasonYear = S.seasonYear });
+            S.trophies.Add(new TrophyRecord { name = name, kind = kind, icon = string.IsNullOrEmpty(icon) ? "Medal" : icon, clubId = S.clubId, seasonYear = S.seasonYear });
+        }
+
+        /// <summary>Every trophy that can be won with the current data: top-division titles and cups. Name and icon.</summary>
+        public List<KeyValuePair<string, string>> WinnableTrophies()
+        {
+            var list = new List<KeyValuePair<string, string>>();
+            foreach (var l in Db.Leagues.Select(f => f.league).Where(l => l.tier == 1))
+                list.Add(new KeyValuePair<string, string>(l.name, string.IsNullOrEmpty(l.trophy) ? "Medal" : l.trophy));
+            foreach (var c in Db.Cups)
+                list.Add(new KeyValuePair<string, string>(c.name, string.IsNullOrEmpty(c.trophy) ? "Medal" : c.trophy));
+            return list;
         }
 
         void BuildFixtures()

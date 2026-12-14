@@ -12,6 +12,7 @@ namespace RiseToGlory.Core
         public string name;
         public string country;
         public string flag;            // flag image code in Resources/Flags
+        public string trophy;          // trophy icon in Resources/Trophies (empty = medal)
         public bool academyPathway;    // new players start in this league's academies
         public int tier;               // 1 = top division within its country
         public string season;
@@ -55,6 +56,7 @@ namespace RiseToGlory.Core
         public string id;
         public string name;
         public string country;
+        public string trophy;                // trophy icon in Resources/Trophies
         public List<string> leagueIds = new List<string>();
         public List<CupQualifier> qualifiers = new List<CupQualifier>();
         public float startFraction = 0.1f;   // where in the league season the first round falls (0-1)

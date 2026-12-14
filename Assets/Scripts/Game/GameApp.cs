@@ -16,6 +16,10 @@ namespace RiseToGlory.Game
         public virtual bool OnContinue() => false;
         /// <summary>Number keys 1-9. Return true if it did something.</summary>
         public virtual bool OnNumber(int n) => false;
+        /// <summary>Esc. Return true if it did something.</summary>
+        public virtual bool OnBack() => false;
+        /// <summary>T. Return true if it did something.</summary>
+        public virtual bool OnTrophies() => false;
     }
 
     /// <summary>
@@ -93,6 +97,16 @@ namespace RiseToGlory.Game
                 if (current.OnContinue()) Sfx.Play(Sound.Click);
                 return;
             }
+            if (kb.escapeKey.wasPressedThisFrame)
+            {
+                if (current.OnBack()) Sfx.Play(Sound.Back);
+                return;
+            }
+            if (kb.tKey.wasPressedThisFrame)
+            {
+                if (current.OnTrophies()) Sfx.Play(Sound.Click);
+                return;
+            }
             for (int i = 1; i <= 9; i++)
             {
                 if (kb[(Key)((int)Key.Digit1 + i - 1)].wasPressedThisFrame || kb[(Key)((int)Key.Numpad1 + i - 1)].wasPressedThisFrame)
@@ -120,6 +134,11 @@ namespace RiseToGlory.Game
         }
 
         public void ShowMainMenu() => Show(new MainMenuScreen());
+
+        public void ShowTrophies()
+        {
+            if (Career != null) Show(new TrophyCabinetScreen());
+        }
 
         public void StartCareer(Career career)
         {

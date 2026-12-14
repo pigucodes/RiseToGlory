@@ -4,6 +4,7 @@
     "name": "La Liga",
     "country": "Spain",
     "flag": "es",
+    "trophy": "LaLiga",
     "tier": 1,
     "season": "2026-27",
     "promotionSpots": 0,

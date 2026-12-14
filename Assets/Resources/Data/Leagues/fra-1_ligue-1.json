@@ -4,6 +4,7 @@
     "name": "Ligue 1",
     "country": "France",
     "flag": "fr",
+    "trophy": "Ligue1",
     "tier": 1,
     "season": "2026-27",
     "promotionSpots": 0,

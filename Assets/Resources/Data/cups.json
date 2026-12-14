@@ -1,37 +1,37 @@
 {
   "cups": [
     {
-      "id": "fa-cup", "name": "FA Cup", "country": "England",
+      "id": "fa-cup", "trophy": "FACup", "name": "FA Cup", "country": "England",
       "leagueIds": [ "eng-1", "eng-2", "eng-3", "eng-4" ],
       "startFraction": 0.25, "endFraction": 0.92, "prestige": 1.1
     },
     {
-      "id": "efl-cup", "name": "EFL Cup", "country": "England",
+      "id": "efl-cup", "trophy": "SuperCup", "name": "EFL Cup", "country": "England",
       "leagueIds": [ "eng-1", "eng-2", "eng-3", "eng-4" ],
       "startFraction": 0.03, "endFraction": 0.62, "prestige": 0.8
     },
     {
-      "id": "copa-del-rey", "name": "Copa del Rey", "country": "Spain",
+      "id": "copa-del-rey", "trophy": "SuperCup", "name": "Copa del Rey", "country": "Spain",
       "leagueIds": [ "esp-1" ],
       "startFraction": 0.3, "endFraction": 0.9, "prestige": 1.0
     },
     {
-      "id": "dfb-pokal", "name": "DFB-Pokal", "country": "Germany",
+      "id": "dfb-pokal", "trophy": "SuperCup", "name": "DFB-Pokal", "country": "Germany",
       "leagueIds": [ "ger-1" ],
       "startFraction": 0.05, "endFraction": 0.9, "prestige": 1.0
     },
     {
-      "id": "coppa-italia", "name": "Coppa Italia", "country": "Italy",
+      "id": "coppa-italia", "trophy": "SuperCup", "name": "Coppa Italia", "country": "Italy",
       "leagueIds": [ "ita-1" ],
       "startFraction": 0.2, "endFraction": 0.9, "prestige": 0.9
     },
     {
-      "id": "coupe-de-france", "name": "Coupe de France", "country": "France",
+      "id": "coupe-de-france", "trophy": "SuperCup", "name": "Coupe de France", "country": "France",
       "leagueIds": [ "fra-1" ],
       "startFraction": 0.35, "endFraction": 0.9, "prestige": 0.9
     },
     {
-      "id": "ucl", "name": "Champions League", "country": "Europe",
+      "id": "ucl", "trophy": "UCL", "name": "Champions League", "country": "Europe",
       "leagueIds": [],
       "qualifiers": [
         { "leagueId": "eng-1", "spots": 4 },

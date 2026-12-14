@@ -4,6 +4,7 @@
     "name": "Serie A",
     "country": "Italy",
     "flag": "it",
+    "trophy": "SerieA",
     "tier": 1,
     "season": "2026-27",
     "promotionSpots": 0,

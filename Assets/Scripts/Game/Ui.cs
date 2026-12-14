@@ -273,18 +273,40 @@ namespace RiseToGlory.Game
         static readonly Dictionary<string, Sprite> flagCache = new Dictionary<string, Sprite>();
 
         /// <summary>Flag sprite from Resources/Flags/&lt;code&gt;, or null.</summary>
-        public static Sprite FlagSprite(string code)
+        public static Sprite FlagSprite(string code) => LoadSprite("Flags/" + code, code);
+
+        /// <summary>Trophy icon from Resources/Trophies (rendered from the Blender models). Falls back to the medal.</summary>
+        public static Sprite TrophySprite(string icon)
         {
-            if (string.IsNullOrEmpty(code)) return null;
-            if (flagCache.TryGetValue(code, out var s)) return s;
-            s = Resources.Load<Sprite>("Flags/" + code);
+            if (string.IsNullOrEmpty(icon)) icon = "Medal";
+            return LoadSprite("Trophies/" + icon, icon) ?? (icon != "Medal" ? LoadSprite("Trophies/Medal", "Medal") : null);
+        }
+
+        /// <summary>Loads a sprite from Resources, creating one from the texture if it was imported as a plain texture. Cached.</summary>
+        static Sprite LoadSprite(string path, string key)
+        {
+            if (string.IsNullOrEmpty(key)) return null;
+            if (flagCache.TryGetValue(path, out var s)) return s;
+            s = Resources.Load<Sprite>(path);
             if (s == null)
             {
-                var tex = Resources.Load<Texture2D>("Flags/" + code);
+                var tex = Resources.Load<Texture2D>(path);
                 if (tex != null) s = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
             }
-            flagCache[code] = s;
+            flagCache[path] = s;
             return s;
+        }
+
+        /// <summary>A square image (trophy icon etc.), aspect preserved.</summary>
+        public static Image Icon(Transform parent, Sprite sprite, float size, Color? tint = null)
+        {
+            var img = Box(parent, tint ?? Color.white, "Icon");
+            img.sprite = sprite;
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            if (sprite == null) img.color = new Color(0, 0, 0, 0);
+            Size(img, size, size);
+            return img;
         }
 
         /// <summary>A flag image of the given height, laid out at roughly 3:2.</summary>

@@ -51,7 +51,15 @@ namespace RiseToGlory.Game
                 : $"{C.SeasonLabel}  ·  Week {S.week + 1} of {S.rounds}";
             Ui.Size(Ui.Label(bar.transform, $"{when}\n<size=18><color={Ui.ColourTag(Ui.Muted)}>{S.competitionName}</color></size>", 24), -1, -1, 1);
 
+            string cabinet = S.trophies.Count > 0 ? $"Trophies ({S.trophies.Count})" : "Trophies";
+            Ui.Size(Ui.Button(bar.transform, cabinet, App.ShowTrophies, Ui.ButtonColor, 50, 20, "Open your trophy cabinet  (T)", Sound.Select), 190);
             Ui.Size(Ui.Button(bar.transform, "Save & Menu", () => { App.SaveNow(); App.ShowMainMenu(); }, Ui.ButtonColor, 50, 20, null, Sound.Back), 200);
+        }
+
+        public override bool OnTrophies()
+        {
+            App.ShowTrophies();
+            return true;
         }
 
         // ------------------------------------------------------------------ player card
@@ -335,6 +343,7 @@ namespace RiseToGlory.Game
             var senior = S.trophies.Where(t => t.kind != "youth").ToList();
             Ui.Label(main, senior.Count == 0 ? "No senior trophies." : "Trophies: " + string.Join(", ", senior.GroupBy(t => t.name).Select(g => g.Count() > 1 ? $"{g.Key} x{g.Count()}" : g.Key)), 20, Ui.Text);
             HistoryTable(main);
+            Ui.Button(main, "Trophy cabinet  (T)", App.ShowTrophies, Ui.ButtonColor, 56, 22, null, Sound.Select);
             Ui.Button(main, "Main menu", App.ShowMainMenu, Ui.ButtonColor, 56, 22, null, Sound.Back);
         }
 

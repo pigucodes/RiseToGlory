@@ -145,6 +145,7 @@ namespace RiseToGlory.Core
     {
         public string name;
         public string kind;      // "league", "cup", "continental", "youth"
+        public string icon;      // trophy icon name in Resources/Trophies
         public string clubId;
         public int seasonYear;
     }

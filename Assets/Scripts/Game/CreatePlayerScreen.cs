@@ -32,7 +32,7 @@ namespace RiseToGlory.Game
             Ui.Row(header, 20);
             var title = Ui.Label(header, "New Career", 44, Ui.Accent, FontStyles.Bold);
             Ui.Size(title, -1, -1, 1);
-            Ui.Size(Ui.Button(header, "Back", App.ShowMainMenu, Ui.ButtonColor, 50, 20), 160);
+            Ui.Size(Ui.Button(header, "Back", App.ShowMainMenu, Ui.ButtonColor, 50, 20, null, Sound.Back), 160);
 
             var body = Ui.Rect(page, "Body");
             Ui.Row(body, 24, 0, TextAnchor.UpperLeft).childControlHeight = true;
@@ -61,9 +61,9 @@ namespace RiseToGlory.Game
             var nationCol = Ui.Rect(twoCol, "Nation");
             Ui.Column(nationCol, 6);
             Ui.Label(nationCol, "Nationality", 18, Ui.Muted);
-            var nation = Ui.Dropdown(nationCol, App.Db.Nations);
+            var nation = Ui.Dropdown(nationCol, App.Db.Nations, 50, App.Db.Nations.Select(n => Ui.FlagSprite(App.Db.FlagCode(n))).ToList());
             nation.value = nationIndex;
-            nation.onValueChanged.AddListener(i => nationIndex = i);
+            nation.onValueChanged.AddListener(i => { nationIndex = i; App.Show(this); });
 
             var posCol = Ui.Rect(twoCol, "Position");
             Ui.Column(posCol, 6);
@@ -78,7 +78,7 @@ namespace RiseToGlory.Game
             foreach (var a in new[] { 16, 17 })
             {
                 int value = a;
-                Ui.Button(ageRow, $"{a}", () => { age = value; Roll(); App.Show(this); }, age == a ? Ui.Accent : Ui.ButtonColor, 48);
+                Ui.Button(ageRow, $"{a}", () => { age = value; Roll(); App.Show(this); }, age == a ? Ui.Accent : Ui.ButtonColor, 48, 22, null, Sound.Select);
             }
 
             // Preview card
@@ -87,6 +87,7 @@ namespace RiseToGlory.Game
             Ui.Row(top, 20);
             var ovr = Ui.Label(top, $"<size=64><b>{Ratings.Overall(preview.attributes, position)}</b></size>\n<size=20>{position}</size>", 20, Ui.Accent, FontStyles.Normal, TextAlignmentOptions.Center);
             Ui.Size(ovr, 140);
+            Ui.Flag(top, Ui.FlagSprite(App.Db.FlagCode(App.Db.Nations.Count > 0 ? App.Db.Nations[Mathf.Clamp(nationIndex, 0, App.Db.Nations.Count - 1)] : null)), 40);
             var info = Ui.Label(top,
                 $"<b>{(string.IsNullOrWhiteSpace(playerName) ? "Your player" : playerName)}</b>\n" +
                 $"<color={Ui.ColourTag(Ui.Muted)}>{Ratings.PositionName(position)} · age {age}</color>\n" +
@@ -141,6 +142,7 @@ namespace RiseToGlory.Game
                 Ui.Size(row, -1, 54);
                 var btn = row.gameObject.AddComponent<Button>();
                 btn.targetGraphic = row;
+                Ui.AddSounds(btn, Sound.Select);
                 btn.onClick.AddListener(() => { academyId = club.id; App.Show(this); });
                 int u18 = Mathf.RoundToInt(44f + c.academy * 0.14f);
                 row.gameObject.AddComponent<Tooltip>().text =
@@ -176,6 +178,11 @@ namespace RiseToGlory.Game
             return season != null && season.Length >= 4 && int.TryParse(season.Substring(0, 4), out var y) ? y : 2026;
         }
 
-        public override void OnContinue() => StartCareer();
+        public override bool OnContinue()
+        {
+            if (string.IsNullOrWhiteSpace(playerName) || academyId == null) return false;
+            StartCareer();
+            return true;
+        }
     }
 }

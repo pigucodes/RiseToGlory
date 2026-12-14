@@ -138,8 +138,9 @@ namespace RiseToGlory.Game
             return t;
         }
 
-        public static Button Button(Transform parent, string label, Action onClick, Color? colour = null, float height = 50, float fontSize = 22, string tooltip = null)
+        public static Button Button(Transform parent, string label, Action onClick, Color? colour = null, float height = 50, float fontSize = 22, string tooltip = null, Sound? sound = null)
         {
+            var clickSound = sound ?? (colour.HasValue && colour.Value == ButtonPrimary ? Sound.Confirm : Sound.Click);
             var img = Box(parent, colour ?? Ui.ButtonColor, "Button");
             var btn = img.gameObject.AddComponent<Button>();
             btn.targetGraphic = img;
@@ -150,6 +151,7 @@ namespace RiseToGlory.Game
             cb.selectedColor = Color.white;
             cb.disabledColor = new Color(0.45f, 0.45f, 0.45f, 0.7f);
             btn.colors = cb;
+            AddSounds(btn, clickSound);
             if (onClick != null) btn.onClick.AddListener(() => onClick());
             Size(img, -1, height);
 
@@ -157,6 +159,14 @@ namespace RiseToGlory.Game
             Fill(t.rectTransform, 6);
             if (!string.IsNullOrEmpty(tooltip)) img.gameObject.AddComponent<Tooltip>().text = tooltip;
             return btn;
+        }
+
+        /// <summary>Hover tick and a click sound for any selectable (buttons, rows, dropdowns).</summary>
+        public static void AddSounds(Selectable sel, Sound click)
+        {
+            sel.gameObject.AddComponent<HoverSound>().target = sel;
+            if (sel is Button b) b.onClick.AddListener(() => Sfx.Play(click));
+            else if (sel is TMP_Dropdown d) d.onValueChanged.AddListener(_ => Sfx.Play(click));
         }
 
         public static void Bar(Transform parent, float value01, Color colour, float height = 10)
@@ -189,23 +199,57 @@ namespace RiseToGlory.Game
             return input;
         }
 
-        public static TMP_Dropdown Dropdown(Transform parent, List<string> options, float height = 50)
+        /// <summary>Dropdown; pass sprites (same length as options, entries may be null) to show an icon per option.</summary>
+        public static TMP_Dropdown Dropdown(Transform parent, List<string> options, float height = 50, List<Sprite> sprites = null)
         {
             var go = TMP_DefaultControls.CreateDropdown(new TMP_DefaultControls.Resources());
             go.transform.SetParent(parent, false);
             go.GetComponent<Image>().color = Panel2;
             var dd = go.GetComponent<TMP_Dropdown>();
+            var template = (RectTransform)go.transform.Find("Template");
+            var item = (RectTransform)template.Find("Viewport/Content/Item");
+
+            if (sprites != null)
+            {
+                // Caption icon on the left of the closed dropdown
+                var cap = Box(go.transform, Color.white, "Caption Image");
+                cap.preserveAspect = true;
+                cap.raycastTarget = false;
+                var crt = cap.rectTransform;
+                crt.anchorMin = new Vector2(0, 0.5f);
+                crt.anchorMax = new Vector2(0, 0.5f);
+                crt.pivot = new Vector2(0, 0.5f);
+                crt.anchoredPosition = new Vector2(12, 0);
+                crt.sizeDelta = new Vector2(42, 28);
+                dd.captionImage = cap;
+                dd.captionText.rectTransform.offsetMin = new Vector2(64, dd.captionText.rectTransform.offsetMin.y);
+
+                // Item icon in each list entry
+                var icon = Box(item, Color.white, "Item Image");
+                icon.preserveAspect = true;
+                icon.raycastTarget = false;
+                var irt = icon.rectTransform;
+                irt.anchorMin = new Vector2(0, 0.5f);
+                irt.anchorMax = new Vector2(0, 0.5f);
+                irt.pivot = new Vector2(0, 0.5f);
+                irt.anchoredPosition = new Vector2(26, 0);
+                irt.sizeDelta = new Vector2(36, 24);
+                dd.itemImage = icon;
+                dd.itemText.rectTransform.offsetMin = new Vector2(72, dd.itemText.rectTransform.offsetMin.y);
+            }
+
             dd.ClearOptions();
-            dd.AddOptions(options);
+            var data = new List<TMP_Dropdown.OptionData>();
+            for (int i = 0; i < options.Count; i++)
+                data.Add(new TMP_Dropdown.OptionData(options[i], sprites != null && i < sprites.Count ? sprites[i] : null, Color.white));
+            dd.AddOptions(data);
             dd.captionText.fontSize = 22;
             dd.captionText.color = Text;
             dd.itemText.fontSize = 20;
             dd.itemText.color = Text;
 
-            var template = (RectTransform)go.transform.Find("Template");
             template.sizeDelta = new Vector2(template.sizeDelta.x, 420);
             template.GetComponent<Image>().color = PanelColor;
-            var item = (RectTransform)template.Find("Viewport/Content/Item");
             item.sizeDelta = new Vector2(item.sizeDelta.x, 36);
             var content = (RectTransform)template.Find("Viewport/Content");
             content.sizeDelta = new Vector2(content.sizeDelta.x, 36);
@@ -221,8 +265,37 @@ namespace RiseToGlory.Game
             var arrow = go.transform.Find("Arrow")?.GetComponent<Image>();
             if (arrow != null) arrow.color = Muted;
 
+            AddSounds(dd, Sound.Select);
             Size(go.GetComponent<RectTransform>(), -1, height);
             return dd;
+        }
+
+        static readonly Dictionary<string, Sprite> flagCache = new Dictionary<string, Sprite>();
+
+        /// <summary>Flag sprite from Resources/Flags/&lt;code&gt;, or null.</summary>
+        public static Sprite FlagSprite(string code)
+        {
+            if (string.IsNullOrEmpty(code)) return null;
+            if (flagCache.TryGetValue(code, out var s)) return s;
+            s = Resources.Load<Sprite>("Flags/" + code);
+            if (s == null)
+            {
+                var tex = Resources.Load<Texture2D>("Flags/" + code);
+                if (tex != null) s = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+            }
+            flagCache[code] = s;
+            return s;
+        }
+
+        /// <summary>A flag image of the given height, laid out at roughly 3:2.</summary>
+        public static Image Flag(Transform parent, Sprite sprite, float height = 28)
+        {
+            var img = Box(parent, sprite != null ? Color.white : Panel3, "Flag");
+            img.sprite = sprite;
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            Size(img, height * 1.5f, height);
+            return img;
         }
 
         /// <summary>Vertical scroll view; returns the content transform (has a vertical layout).</summary>
@@ -255,6 +328,20 @@ namespace RiseToGlory.Game
 
             Size(go.GetComponent<RectTransform>(), -1, -1, 1, 1);
             return content;
+        }
+    }
+
+    public class HoverSound : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler
+    {
+        public Selectable target;
+        public void OnPointerEnter(PointerEventData e)
+        {
+            if (target == null || target.interactable) Sfx.Play(Sound.Hover);
+        }
+        public void OnPointerClick(PointerEventData e)
+        {
+            // Dropdowns open on click; give them the same tactile feedback as buttons
+            if (target is TMP_Dropdown && target.interactable) Sfx.Play(Sound.Select);
         }
     }
 

@@ -51,7 +51,7 @@ namespace RiseToGlory.Game
                 : $"{C.SeasonLabel}  ·  Week {S.week + 1} of {S.rounds}";
             Ui.Size(Ui.Label(bar.transform, $"{when}\n<size=18><color={Ui.ColourTag(Ui.Muted)}>{S.competitionName}</color></size>", 24), -1, -1, 1);
 
-            Ui.Size(Ui.Button(bar.transform, "Save & Menu", () => { App.SaveNow(); App.ShowMainMenu(); }, Ui.ButtonColor, 50, 20), 200);
+            Ui.Size(Ui.Button(bar.transform, "Save & Menu", () => { App.SaveNow(); App.ShowMainMenu(); }, Ui.ButtonColor, 50, 20, null, Sound.Back), 200);
         }
 
         // ------------------------------------------------------------------ player card
@@ -71,12 +71,16 @@ namespace RiseToGlory.Game
             Ui.Label(ovrBox.transform, p.position.ToString(), 20, Ui.Muted, FontStyles.Bold, TextAlignmentOptions.Center);
             ovrBox.gameObject.AddComponent<Tooltip>().text = "Overall rating. Calculated from your attributes, weighted by position.";
 
-            var info = Ui.Label(top,
-                $"<size=28><b>{p.name}</b></size>\n" +
-                $"{Ratings.PositionName(p.position)}\n" +
-                $"<color={Ui.ColourTag(Ui.Muted)}>Age {p.age}  ·  {p.nation}</color>\n" +
-                $"Potential <color={Ui.ColourTag(Ui.Accent)}>{p.potentialLow}-{p.potentialHigh}</color>", 20);
-            Ui.Size(info, -1, -1, 1);
+            var infoCol = Ui.Rect(top, "Info");
+            Ui.Column(infoCol, 2);
+            Ui.Size(infoCol, -1, -1, 1);
+            Ui.Label(infoCol, $"<b>{p.name}</b>", 28);
+            Ui.Label(infoCol, Ratings.PositionName(p.position), 20);
+            var nationRow = Ui.Rect(infoCol, "Nation");
+            Ui.Row(nationRow, 8);
+            Ui.Flag(nationRow, Ui.FlagSprite(App.Db.FlagCode(p.nation)), 20);
+            Ui.Size(Ui.Label(nationRow, $"<color={Ui.ColourTag(Ui.Muted)}>{p.nation}  ·  Age {p.age}</color>", 20), -1, -1, 1);
+            Ui.Label(infoCol, $"Potential <color={Ui.ColourTag(Ui.Accent)}>{p.potentialLow}-{p.potentialHigh}</color>", 20);
 
             Section(card.transform, "Attributes");
             foreach (var s in Ratings.FaceStats(p.position))
@@ -202,7 +206,7 @@ namespace RiseToGlory.Game
                 string tip = $"<b>{o.name}</b>\n{o.description}" + (stats.Length > 0 ? $"\nImproves: {stats}" : "") + (o.fitnessCost > 0 ? $"\nFitness cost: {o.fitnessCost}" : "");
                 var colour = o.rest || o.rehab ? Ui.Panel3 : Ui.ButtonColor;
                 Ui.Button(grid, $"<size=16><color={Ui.ColourTag(Ui.Muted)}>[{i + 1}]</color></size>  {o.name}" + (stats.Length > 0 && stats.Length < 40 ? $"\n<size=16><color={Ui.ColourTag(Ui.Muted)}>{stats}</color></size>" : ""),
-                    () => { C.Train(o.id); App.Refresh(); }, colour, 74, 21, tip);
+                    () => DoTrain(o.id), colour, 74, 21, tip);
             }
 
             if (S.player.fitness < 45)
@@ -223,7 +227,7 @@ namespace RiseToGlory.Game
             for (int i = 0; i < e.choices.Count; i++)
             {
                 int idx = i;
-                Ui.Button(box.transform, $"[{i + 1}]  {e.choices[i].label}", () => { C.ResolveEvent(idx); App.Refresh(); }, Ui.ButtonColor, 54, 21);
+                Ui.Button(box.transform, $"[{i + 1}]  {e.choices[i].label}", () => DoEvent(idx), Ui.ButtonColor, 54, 21);
             }
             Ui.Size(Ui.Rect(main, "Spacer"), -1, -1, 0, 1);
         }
@@ -241,7 +245,7 @@ namespace RiseToGlory.Game
             var fx = C.NextFixture();
             Ui.Size(Ui.Rect(main, "Spacer"), -1, -1, 0, 1);
             string label = fx == null ? "Continue  (Space)" : $"Play match vs {C.TeamName(fx.home == S.clubId ? fx.away : fx.home)}  (Space)";
-            Ui.Button(main, label, () => { C.PlayMatch(); App.Refresh(); }, Ui.ButtonPrimary, 70, 26);
+            Ui.Button(main, label, DoMatch, Ui.ButtonPrimary, 70, 26);
         }
 
         void TrainingSummary(Transform main)
@@ -299,11 +303,11 @@ namespace RiseToGlory.Game
                 if (club != null) Ui.Size(Ui.Box(row.transform, Ui.Hex(club.primaryColour), "Swatch"), 10, 60);
                 Ui.Size(Ui.Label(row.transform, $"<b>{o.headline}</b>\n<size=18><color={Ui.ColourTag(Ui.Muted)}>{o.detail}</color></size>", 21), -1, -1, 1);
                 var colour = o.type == OfferType.Retire ? Ui.Bad : Ui.ButtonPrimary;
-                Ui.Size(Ui.Button(row.transform, $"[{i + 1}] {(o.type == OfferType.Retire ? "Retire" : "Accept")}", () => { C.AcceptOffer(idx); App.Refresh(); }, colour, 52, 20), 180);
+                Ui.Size(Ui.Button(row.transform, $"[{i + 1}] {(o.type == OfferType.Retire ? "Retire" : "Accept")}", () => DoOffer(idx), colour, 52, 20, null, o.type == OfferType.Retire ? Sound.Back : Sound.Confirm), 180);
             }
 
             if (!S.mustChooseOffer)
-                Ui.Button(main, $"Stay at {C.ClubName(S.clubId)} and start next season  (Space)", () => { if (C.StayPut()) App.Refresh(); }, Ui.ButtonColor, 62, 22);
+                Ui.Button(main, $"Stay at {C.ClubName(S.clubId)} and start next season  (Space)", () => DoStay(), Ui.ButtonColor, 62, 22, null, Sound.Confirm);
             else
                 Ui.Label(main, "You need to choose one of the options above.", 19, Ui.Warn);
         }
@@ -316,7 +320,7 @@ namespace RiseToGlory.Game
             int peak = S.history.Count > 0 ? S.history.Max(h => h.overallEnd) : C.Overall;
             Ui.Label(main, $"{apps} appearances  ·  {goals} goals  ·  {assists} assists  ·  peak overall {peak}", 24, Ui.Accent, FontStyles.Bold);
             HistoryTable(main);
-            Ui.Button(main, "Main menu", App.ShowMainMenu, Ui.ButtonColor, 56, 22);
+            Ui.Button(main, "Main menu", App.ShowMainMenu, Ui.ButtonColor, 56, 22, null, Sound.Back);
         }
 
         void HistoryTable(Transform parent)
@@ -377,33 +381,97 @@ namespace RiseToGlory.Game
             Ui.Size(Ui.Label(row, pts, size, colour, FontStyles.Bold, TextAlignmentOptions.Center), 50);
         }
 
+        // ------------------------------------------------------------------ actions (mouse and keyboard)
+
+        void DoTrain(string id)
+        {
+            int before = C.Overall;
+            C.Train(id);
+            var t = S.lastTraining;
+            if (t.overallAfter > before) Sfx.Play(Sound.OverallUp, 0.06f);
+            else if (t.lines.Any(l => l.StartsWith("+"))) Sfx.Play(Sound.StatUp, 0.06f);
+            if (S.phase == Phase.Event) Sfx.Play(Sound.Event, 0.35f);
+            App.Refresh();
+        }
+
+        void DoEvent(int i)
+        {
+            int injuredBefore = S.player.injuryWeeks;
+            int ovrBefore = C.Overall;
+            C.ResolveEvent(i);
+            if (S.player.injuryWeeks > injuredBefore) Sfx.Play(Sound.Bad, 0.05f);
+            else if (C.Overall > ovrBefore) Sfx.Play(Sound.OverallUp, 0.05f);
+            else if (S.lastEventResult != null && S.lastEventResult.Contains("+")) Sfx.Play(Sound.StatUp, 0.05f, 0.7f);
+            App.Refresh();
+        }
+
+        void DoMatch()
+        {
+            int injuredBefore = S.player.injuryWeeks;
+            C.PlayMatch();
+            var m = S.lastMatch;
+            if (m.valid && m.selection != Selection.NoFixture)
+            {
+                int forGoals = m.playerIsHome ? m.homeGoals : m.awayGoals;
+                int against = m.playerIsHome ? m.awayGoals : m.homeGoals;
+                Sfx.Play(Sound.FullTime);
+                if (m.goals > 0) Sfx.Play(Sound.Goal, 0.75f, 1f);
+                else if (forGoals > against) Sfx.Play(Sound.Goal, 0.75f, 0.5f);
+                else if (forGoals < against) Sfx.Play(Sound.Bad, 0.8f, 0.5f);
+                if (m.manOfTheMatch) Sfx.Play(Sound.StatUp, 1.6f);
+                if (S.player.injuryWeeks > 0 && injuredBefore == 0) Sfx.Play(Sound.Bad, 1.2f);
+            }
+            if (S.phase == Phase.SeasonReview) Sfx.Play(Sound.Fanfare, 1.9f);
+            App.Refresh();
+        }
+
+        void DoOffer(int i)
+        {
+            C.AcceptOffer(i);
+            if (S.phase == Phase.Retired) Sfx.Play(Sound.Fanfare, 0.3f);
+            App.Refresh();
+        }
+
+        bool DoStay()
+        {
+            if (!C.StayPut()) return false;
+            App.Refresh();
+            return true;
+        }
+
         // ------------------------------------------------------------------ keyboard
 
-        public override void OnContinue()
+        public override bool OnContinue()
         {
             switch (S.phase)
             {
-                case Phase.Match: C.PlayMatch(); App.Refresh(); break;
-                case Phase.SeasonReview: if (C.StayPut()) App.Refresh(); break;
+                case Phase.Match: DoMatch(); return true;
+                case Phase.SeasonReview: return DoStay();
+                default: return false;
             }
         }
 
-        public override void OnNumber(int n)
+        public override bool OnNumber(int n)
         {
             int i = n - 1;
             switch (S.phase)
             {
                 case Phase.Training:
                     var opts = C.TrainingOptions();
-                    if (i < opts.Count) { C.Train(opts[i].id); App.Refresh(); }
-                    break;
+                    if (i >= opts.Count) return false;
+                    DoTrain(opts[i].id);
+                    return true;
                 case Phase.Event:
                     var e = C.PendingEvent();
-                    if (e != null && i < e.choices.Count) { C.ResolveEvent(i); App.Refresh(); }
-                    break;
+                    if (e == null || i >= e.choices.Count) return false;
+                    DoEvent(i);
+                    return true;
                 case Phase.SeasonReview:
-                    if (i < S.offers.Count) { C.AcceptOffer(i); App.Refresh(); }
-                    break;
+                    if (i >= S.offers.Count) return false;
+                    DoOffer(i);
+                    return true;
+                default:
+                    return false;
             }
         }
     }

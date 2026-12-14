@@ -35,14 +35,20 @@ namespace RiseToGlory.Game
                 App.Show(new CreatePlayerScreen());
             }, save == null ? Ui.ButtonPrimary : (confirmNew ? Ui.Warn : Ui.ButtonColor), 64, 26);
 
-            Ui.Button(holder, "Quit", App.Quit, Ui.ButtonColor, 56, 22);
+            int pct = Mathf.RoundToInt(Sfx.Volume * 100);
+            Ui.Button(holder, $"Sound: {(pct == 0 ? "Off" : pct + "%")}", () =>
+            {
+                float[] steps = { 0f, 0.25f, 0.5f, 0.7f, 1f };
+                int i = System.Array.FindIndex(steps, s => Mathf.Abs(s - Sfx.Volume) < 0.01f);
+                Sfx.Volume = steps[(i + 1) % steps.Length];
+                Sfx.Play(Sound.Confirm);
+                App.Show(this);
+            }, Ui.ButtonColor, 56, 22, "Sound effects volume", Sound.Select);
+            Ui.Button(holder, "Quit", App.Quit, Ui.ButtonColor, 56, 22, null, Sound.Back);
             Ui.Size(Ui.Rect(holder, "Gap"), -1, 20);
             Ui.Label(holder, "Space / Enter = continue   ·   1-9 = pick an option", 18, Ui.Muted, FontStyles.Normal, TextAlignmentOptions.Center);
         }
 
-        public override void OnContinue()
-        {
-            if (SaveSystem.HasSave()) App.LoadCareer();
-        }
+        public override bool OnContinue() => SaveSystem.HasSave() && App.LoadCareer();
     }
 }

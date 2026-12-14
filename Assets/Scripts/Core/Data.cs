@@ -40,9 +40,16 @@ namespace RiseToGlory.Core
     }
 
     [Serializable]
+    public class NationData
+    {
+        public string name;
+        public string code;   // flag file name in Resources/Flags (ISO 3166 / flagcdn code, e.g. "gb-eng")
+    }
+
+    [Serializable]
     public class NationsFile
     {
-        public List<string> nations = new List<string>();
+        public List<NationData> nations = new List<NationData>();
     }
 
     [Serializable]
@@ -102,6 +109,10 @@ namespace RiseToGlory.Core
 
         readonly Dictionary<string, ClubData> clubs = new Dictionary<string, ClubData>();
         readonly Dictionary<string, string> clubHomeLeague = new Dictionary<string, string>();
+        readonly Dictionary<string, string> flagCodes = new Dictionary<string, string>();
+
+        /// <summary>Flag code for a nation name, or null if none.</summary>
+        public string FlagCode(string nation) => nation != null && flagCodes.TryGetValue(nation, out var c) ? c : null;
 
         public GameDatabase(IEnumerable<LeagueFile> leagues, NationsFile nations, EventsFile events)
         {
@@ -115,7 +126,14 @@ namespace RiseToGlory.Core
                 }
             }
             Leagues.Sort((a, b) => a.league.tier.CompareTo(b.league.tier));
-            if (nations != null) Nations.AddRange(nations.nations);
+            if (nations != null)
+            {
+                foreach (var n in nations.nations)
+                {
+                    Nations.Add(n.name);
+                    flagCodes[n.name] = n.code;
+                }
+            }
             if (events != null) Events.AddRange(events.events);
         }
 

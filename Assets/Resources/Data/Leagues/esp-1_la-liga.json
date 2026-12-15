@@ -14,7 +14,7 @@
   },
   "clubs": [
     { "id": "ALA", "name": "Deportivo Alavés", "shortName": "Alavés", "strength": 73, "reputation": 62, "academy": 64, "primaryColour": "#0761AF", "secondaryColour": "#FFFFFF", "crest": "ALA" },
-    { "id": "ATH", "name": "Athletic Club", "shortName": "Athletic", "strength": 80, "reputation": 78, "academy": 86, "primaryColour": "#EE2523", "secondaryColour": "#FFFFFF" },
+    { "id": "ATH", "name": "Athletic Club", "shortName": "Athletic", "strength": 80, "reputation": 78, "academy": 86, "primaryColour": "#EE2523", "secondaryColour": "#FFFFFF", "crest": "ATH" },
     { "id": "ATM", "name": "Atlético Madrid", "shortName": "Atlético", "strength": 84, "reputation": 88, "academy": 82, "primaryColour": "#CB3524", "secondaryColour": "#272E61", "crest": "ATM" },
     { "id": "BCN", "name": "FC Barcelona", "shortName": "Barcelona", "strength": 87, "reputation": 95, "academy": 94, "primaryColour": "#A50044", "secondaryColour": "#004D98", "crest": "BCN" },
     { "id": "CEL", "name": "Celta Vigo", "shortName": "Celta", "strength": 76, "reputation": 66, "academy": 78, "primaryColour": "#8AC3EE", "secondaryColour": "#E5254E", "crest": "CEL" },

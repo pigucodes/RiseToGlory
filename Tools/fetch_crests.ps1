@@ -1,8 +1,9 @@
 param([string]$LeagueDir, [string]$OutDir, [string]$Report)
+# Clubs that already have a "crest" in the league data are skipped, so the script can be re-run to fill gaps.
 # Looks up every club on TheSportsDB (free key) and downloads its 250px badge.
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force $OutDir | Out-Null
-$country = @{ 'eng' = 'England'; 'esp' = 'Spain'; 'ger' = 'Germany'; 'ita' = 'Italy'; 'fra' = 'France' }
+$country = @{ 'eng' = 'England|Wales'; 'esp' = 'Spain'; 'ger' = 'Germany'; 'ita' = 'Italy'; 'fra' = 'France' }
 $rows = @()
 
 function Search-Team([string]$q) {
@@ -24,11 +25,12 @@ foreach ($file in Get-ChildItem "$LeagueDir\*.json") {
     $json = [IO.File]::ReadAllText($file.FullName) | ConvertFrom-Json
     $want = $country[$json.league.id.Split('-')[0]]
     foreach ($club in $json.clubs) {
+        if ($club.crest) { continue }
         $terms = @($club.name, $club.shortName, ($club.name -replace '^(FC|AFC|AC|AS|SC|SV|RC|OGC|RCD|CA|TSG|VfB|1\. FC|1\. FSV|FSV) ', '') -replace ' (FC|AFC|CF)$', '') | Select-Object -Unique
         $best = $null; $used = ''
         foreach ($t in $terms) {
             $cands = Search-Team $t
-            $inCountry = @($cands | Where-Object { $_.strCountry -eq $want })
+            $inCountry = @($cands | Where-Object { $_.strCountry -match "^($want)$" })
             if ($inCountry.Count -gt 0) {
                 $exact = $inCountry | Where-Object { (Norm $_.strTeam) -eq (Norm $club.name) -or (Norm $_.strTeam) -eq (Norm $club.shortName) } | Select-Object -First 1
                 $best = if ($exact) { $exact } else { $inCountry[0] }

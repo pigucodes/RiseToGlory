@@ -17,12 +17,12 @@
     { "id": "BOL", "name": "Bolton Wanderers", "shortName": "Bolton", "strength": 66, "reputation": 55, "academy": 58, "primaryColour": "#263C7E", "secondaryColour": "#FFFFFF", "crest": "BOL" },
     { "id": "BRC", "name": "Bristol City", "shortName": "Bristol City", "strength": 69, "reputation": 56, "academy": 62, "primaryColour": "#E21A23", "secondaryColour": "#FFFFFF", "crest": "BRC" },
     { "id": "BUR", "name": "Burnley", "shortName": "Burnley", "strength": 73, "reputation": 62, "academy": 62, "primaryColour": "#6C1D45", "secondaryColour": "#99D6EA", "crest": "BUR" },
-    { "id": "CAR", "name": "Cardiff City", "shortName": "Cardiff", "strength": 67, "reputation": 58, "academy": 60, "primaryColour": "#0070B5", "secondaryColour": "#FFFFFF" },
+    { "id": "CAR", "name": "Cardiff City", "shortName": "Cardiff", "strength": 67, "reputation": 58, "academy": 60, "primaryColour": "#0070B5", "secondaryColour": "#FFFFFF", "crest": "CAR" },
     { "id": "CHA", "name": "Charlton Athletic", "shortName": "Charlton", "strength": 66, "reputation": 55, "academy": 62, "primaryColour": "#D4021D", "secondaryColour": "#FFFFFF", "crest": "CHA" },
     { "id": "DER", "name": "Derby County", "shortName": "Derby", "strength": 68, "reputation": 60, "academy": 66, "primaryColour": "#1A1A1A", "secondaryColour": "#FFFFFF", "crest": "DER" },
     { "id": "LIN", "name": "Lincoln City", "shortName": "Lincoln", "strength": 64, "reputation": 50, "academy": 52, "primaryColour": "#D50000", "secondaryColour": "#FFFFFF", "crest": "LIN" },
     { "id": "MID", "name": "Middlesbrough", "shortName": "Boro", "strength": 71, "reputation": 60, "academy": 66, "primaryColour": "#E11B22", "secondaryColour": "#FFFFFF", "crest": "MID" },
-    { "id": "MIL", "name": "Millwall", "shortName": "Millwall", "strength": 69, "reputation": 56, "academy": 60, "primaryColour": "#001D5E", "secondaryColour": "#FFFFFF" },
+    { "id": "MIL", "name": "Millwall", "shortName": "Millwall", "strength": 69, "reputation": 56, "academy": 60, "primaryColour": "#001D5E", "secondaryColour": "#FFFFFF", "crest": "MIL" },
     { "id": "NOR", "name": "Norwich City", "shortName": "Norwich", "strength": 69, "reputation": 60, "academy": 70, "primaryColour": "#00A650", "secondaryColour": "#FFF200", "crest": "NOR" },
     { "id": "POR", "name": "Portsmouth", "shortName": "Pompey", "strength": 67, "reputation": 58, "academy": 58, "primaryColour": "#001489", "secondaryColour": "#FFFFFF", "crest": "POR" },
     { "id": "PNE", "name": "Preston North End", "shortName": "Preston", "strength": 68, "reputation": 55, "academy": 56, "primaryColour": "#0B1F48", "secondaryColour": "#FFFFFF", "crest": "PNE" },
@@ -30,11 +30,11 @@
     { "id": "SHU", "name": "Sheffield United", "shortName": "Sheff Utd", "strength": 71, "reputation": 62, "academy": 66, "primaryColour": "#EE2737", "secondaryColour": "#000000", "crest": "SHU" },
     { "id": "SOU", "name": "Southampton", "shortName": "Southampton", "strength": 73, "reputation": 66, "academy": 80, "primaryColour": "#D71920", "secondaryColour": "#FFFFFF", "crest": "SOU" },
     { "id": "STK", "name": "Stoke City", "shortName": "Stoke", "strength": 68, "reputation": 60, "academy": 64, "primaryColour": "#E03A3E", "secondaryColour": "#FFFFFF", "crest": "STK" },
-    { "id": "SWA", "name": "Swansea City", "shortName": "Swansea", "strength": 68, "reputation": 58, "academy": 66, "primaryColour": "#1A1A1A", "secondaryColour": "#FFFFFF" },
+    { "id": "SWA", "name": "Swansea City", "shortName": "Swansea", "strength": 68, "reputation": 58, "academy": 66, "primaryColour": "#1A1A1A", "secondaryColour": "#FFFFFF", "crest": "SWA" },
     { "id": "WAT", "name": "Watford", "shortName": "Watford", "strength": 69, "reputation": 58, "academy": 64, "primaryColour": "#FBEE23", "secondaryColour": "#ED2127", "crest": "WAT" },
     { "id": "WBA", "name": "West Bromwich Albion", "shortName": "West Brom", "strength": 70, "reputation": 60, "academy": 68, "primaryColour": "#122F67", "secondaryColour": "#FFFFFF", "crest": "WBA" },
     { "id": "WHU", "name": "West Ham United", "shortName": "West Ham", "strength": 75, "reputation": 72, "academy": 76, "primaryColour": "#7A263A", "secondaryColour": "#1BB1E7", "crest": "WHU" },
     { "id": "WOL", "name": "Wolverhampton Wanderers", "shortName": "Wolves", "strength": 74, "reputation": 66, "academy": 72, "primaryColour": "#FDB913", "secondaryColour": "#231F20", "crest": "WOL" },
-    { "id": "WRE", "name": "Wrexham", "shortName": "Wrexham", "strength": 70, "reputation": 60, "academy": 54, "primaryColour": "#D71920", "secondaryColour": "#FFFFFF" }
+    { "id": "WRE", "name": "Wrexham", "shortName": "Wrexham", "strength": 70, "reputation": 60, "academy": 54, "primaryColour": "#D71920", "secondaryColour": "#FFFFFF", "crest": "WRE" }
   ]
 }

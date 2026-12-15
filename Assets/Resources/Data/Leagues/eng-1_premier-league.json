@@ -26,12 +26,12 @@
     { "id": "FUL", "name": "Fulham", "shortName": "Fulham", "strength": 77, "reputation": 68, "academy": 78, "primaryColour": "#1A1A1A", "secondaryColour": "#FFFFFF", "crest": "FUL" },
     { "id": "HUL", "name": "Hull City", "shortName": "Hull", "strength": 72, "reputation": 60, "academy": 60, "primaryColour": "#F5A12D", "secondaryColour": "#000000", "crest": "HUL" },
     { "id": "IPS", "name": "Ipswich Town", "shortName": "Ipswich", "strength": 73, "reputation": 62, "academy": 64, "primaryColour": "#0044AA", "secondaryColour": "#FFFFFF", "crest": "IPS" },
-    { "id": "LEE", "name": "Leeds United", "shortName": "Leeds", "strength": 75, "reputation": 72, "academy": 72, "primaryColour": "#1D428A", "secondaryColour": "#FFCD00" },
+    { "id": "LEE", "name": "Leeds United", "shortName": "Leeds", "strength": 75, "reputation": 72, "academy": 72, "primaryColour": "#1D428A", "secondaryColour": "#FFCD00", "crest": "LEE" },
     { "id": "LIV", "name": "Liverpool", "shortName": "Liverpool", "strength": 87, "reputation": 92, "academy": 85, "primaryColour": "#C8102E", "secondaryColour": "#F6EB61", "crest": "LIV" },
     { "id": "MCI", "name": "Manchester City", "shortName": "Man City", "strength": 87, "reputation": 92, "academy": 92, "primaryColour": "#6CABDD", "secondaryColour": "#1C2C5B", "crest": "MCI" },
     { "id": "MUN", "name": "Manchester United", "shortName": "Man Utd", "strength": 82, "reputation": 90, "academy": 86, "primaryColour": "#DA291C", "secondaryColour": "#FBE122", "crest": "MUN" },
     { "id": "NEW", "name": "Newcastle United", "shortName": "Newcastle", "strength": 82, "reputation": 80, "academy": 70, "primaryColour": "#241F20", "secondaryColour": "#FFFFFF", "crest": "NEW" },
-    { "id": "NFO", "name": "Nottingham Forest", "shortName": "Forest", "strength": 77, "reputation": 70, "academy": 70, "primaryColour": "#DD0000", "secondaryColour": "#FFFFFF" },
+    { "id": "NFO", "name": "Nottingham Forest", "shortName": "Forest", "strength": 77, "reputation": 70, "academy": 70, "primaryColour": "#DD0000", "secondaryColour": "#FFFFFF", "crest": "NFO" },
     { "id": "SUN", "name": "Sunderland", "shortName": "Sunderland", "strength": 74, "reputation": 68, "academy": 72, "primaryColour": "#EB172B", "secondaryColour": "#FFFFFF", "crest": "SUN" },
     { "id": "TOT", "name": "Tottenham Hotspur", "shortName": "Spurs", "strength": 81, "reputation": 84, "academy": 82, "primaryColour": "#132257", "secondaryColour": "#FFFFFF", "crest": "TOT" }
   ]

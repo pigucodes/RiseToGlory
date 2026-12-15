@@ -30,7 +30,7 @@
     { "id": "OXF", "name": "Oxford United", "shortName": "Oxford", "strength": 64, "reputation": 50, "academy": 56, "primaryColour": "#FFD200", "secondaryColour": "#001D5E", "crest": "OXF" },
     { "id": "PET", "name": "Peterborough United", "shortName": "Peterborough", "strength": 61, "reputation": 46, "academy": 62, "primaryColour": "#005BAC", "secondaryColour": "#FFFFFF", "crest": "PET" },
     { "id": "PLY", "name": "Plymouth Argyle", "shortName": "Plymouth", "strength": 63, "reputation": 50, "academy": 56, "primaryColour": "#00563F", "secondaryColour": "#FFFFFF", "crest": "PLY" },
-    { "id": "REA", "name": "Reading", "shortName": "Reading", "strength": 63, "reputation": 52, "academy": 66, "primaryColour": "#004494", "secondaryColour": "#FFFFFF" },
+    { "id": "REA", "name": "Reading", "shortName": "Reading", "strength": 63, "reputation": 52, "academy": 66, "primaryColour": "#004494", "secondaryColour": "#FFFFFF", "crest": "REA" },
     { "id": "SHW", "name": "Sheffield Wednesday", "shortName": "Sheff Wed", "strength": 64, "reputation": 58, "academy": 60, "primaryColour": "#0E4C92", "secondaryColour": "#FFFFFF", "crest": "SHW" },
     { "id": "STE", "name": "Stevenage", "shortName": "Stevenage", "strength": 60, "reputation": 40, "academy": 48, "primaryColour": "#D4021D", "secondaryColour": "#FFFFFF", "crest": "STE" },
     { "id": "STO", "name": "Stockport County", "shortName": "Stockport", "strength": 63, "reputation": 46, "academy": 50, "primaryColour": "#0047AB", "secondaryColour": "#FFFFFF", "crest": "STO" },

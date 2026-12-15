@@ -2,6 +2,7 @@
   "nations": [
     { "name": "England", "code": "gb-eng" },
     { "name": "Scotland", "code": "gb-sct" },
+    { "name": "Saudi Arabia", "code": "sa" },
     { "name": "Wales", "code": "gb-wls" },
     { "name": "Northern Ireland", "code": "gb-nir" },
     { "name": "Republic of Ireland", "code": "ie" },

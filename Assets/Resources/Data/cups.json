@@ -31,6 +31,16 @@
       "startFraction": 0.35, "endFraction": 0.9, "prestige": 0.9
     },
     {
+      "id": "us-open-cup", "trophy": "SuperCup", "name": "U.S. Open Cup", "country": "United States",
+      "leagueIds": [ "usa-1" ],
+      "startFraction": 0.3, "endFraction": 0.85, "prestige": 0.8
+    },
+    {
+      "id": "kings-cup", "trophy": "SuperCup", "name": "King's Cup", "country": "Saudi Arabia",
+      "leagueIds": [ "sau-1" ],
+      "startFraction": 0.3, "endFraction": 0.9, "prestige": 0.85
+    },
+    {
       "id": "ucl", "trophy": "UCL", "name": "Champions League", "country": "Europe",
       "leagueIds": [],
       "qualifiers": [

@@ -1,0 +1,37 @@
+{
+  "league": {
+    "id": "sau-1",
+    "name": "Saudi Pro League",
+    "country": "Saudi Arabia",
+    "flag": "sa",
+    "trophy": "",
+    "tier": 1,
+    "season": "2026-27",
+    "academyPathway": true,
+    "promotionSpots": 0,
+    "relegationSpots": 0,
+    "maxRounds": 0,
+    "youthLeagueName": "Saudi U19 League",
+    "reserveLeagueName": "Saudi U21 League"
+  },
+  "clubs": [
+    {"id": "HIL", "name": "Al-Hilal", "shortName": "Al-Hilal", "strength": 79, "reputation": 72, "academy": 66, "primaryColour": "#0050A0", "secondaryColour": "#FFFFFF", "crest": "HIL"},
+    {"id": "NAS", "name": "Al-Nassr", "shortName": "Al-Nassr", "strength": 78, "reputation": 74, "academy": 62, "primaryColour": "#FFD200", "secondaryColour": "#1C2C5B", "crest": "NAS"},
+    {"id": "ITT", "name": "Al-Ittihad", "shortName": "Al-Ittihad", "strength": 77, "reputation": 68, "academy": 62, "primaryColour": "#000000", "secondaryColour": "#F6D20B", "crest": "ITT"},
+    {"id": "AHL", "name": "Al-Ahli", "shortName": "Al-Ahli", "strength": 77, "reputation": 66, "academy": 60, "primaryColour": "#00843D", "secondaryColour": "#FFFFFF", "crest": "AHL"},
+    {"id": "QAD", "name": "Al-Qadsiah", "shortName": "Al-Qadsiah", "strength": 73, "reputation": 58, "academy": 54, "primaryColour": "#E31E24", "secondaryColour": "#F2C230", "crest": ""},
+    {"id": "ETT", "name": "Al-Ettifaq", "shortName": "Al-Ettifaq", "strength": 70, "reputation": 55, "academy": 56, "primaryColour": "#00843D", "secondaryColour": "#E31E24", "crest": "ETT"},
+    {"id": "SHB", "name": "Al-Shabab", "shortName": "Al-Shabab", "strength": 70, "reputation": 56, "academy": 62, "primaryColour": "#FFFFFF", "secondaryColour": "#000000", "crest": ""},
+    {"id": "TAA", "name": "Al-Taawoun", "shortName": "Al-Taawoun", "strength": 69, "reputation": 50, "academy": 52, "primaryColour": "#F8B800", "secondaryColour": "#0A2240", "crest": "TAA"},
+    {"id": "FAT", "name": "Al-Fateh", "shortName": "Al-Fateh", "strength": 66, "reputation": 46, "academy": 52, "primaryColour": "#005BAC", "secondaryColour": "#FFFFFF", "crest": "FAT"},
+    {"id": "KHA", "name": "Al-Khaleej", "shortName": "Al-Khaleej", "strength": 66, "reputation": 44, "academy": 48, "primaryColour": "#F2C230", "secondaryColour": "#00843D", "crest": ""},
+    {"id": "FAY", "name": "Al-Fayha", "shortName": "Al-Fayha", "strength": 65, "reputation": 44, "academy": 48, "primaryColour": "#F37021", "secondaryColour": "#1B1B1B", "crest": "FAY"},
+    {"id": "RIY", "name": "Al-Riyadh", "shortName": "Al-Riyadh", "strength": 64, "reputation": 42, "academy": 46, "primaryColour": "#E31E24", "secondaryColour": "#000000", "crest": "RIY"},
+    {"id": "KHO", "name": "Al-Kholood", "shortName": "Al-Kholood", "strength": 64, "reputation": 40, "academy": 44, "primaryColour": "#F2C230", "secondaryColour": "#0A0A0A", "crest": "KHO"},
+    {"id": "OKH", "name": "Al-Okhdood", "shortName": "Al-Okhdood", "strength": 63, "reputation": 40, "academy": 44, "primaryColour": "#8B0000", "secondaryColour": "#FFFFFF", "crest": ""},
+    {"id": "DAM", "name": "Damac", "shortName": "Damac", "strength": 64, "reputation": 42, "academy": 46, "primaryColour": "#8B0000", "secondaryColour": "#F5C400", "crest": "DAM"},
+    {"id": "HAZ", "name": "Al-Hazem", "shortName": "Al-Hazem", "strength": 62, "reputation": 40, "academy": 44, "primaryColour": "#E31E24", "secondaryColour": "#FFFFFF", "crest": "HAZ"},
+    {"id": "NAJ", "name": "Al-Najma", "shortName": "Al-Najma", "strength": 62, "reputation": 40, "academy": 44, "primaryColour": "#FFD200", "secondaryColour": "#0A2240", "crest": ""},
+    {"id": "NEO", "name": "NEOM SC", "shortName": "NEOM", "strength": 65, "reputation": 44, "academy": 46, "primaryColour": "#0A2240", "secondaryColour": "#00B2A9", "crest": "NEO"}
+  ]
+}

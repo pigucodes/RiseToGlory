@@ -6,11 +6,12 @@
     "flag": "es",
     "trophy": "LaLiga",
     "tier": 1,
+    "academyPathway": true,
     "season": "2026-27",
     "promotionSpots": 0,
     "relegationSpots": 3,
-    "youthLeagueName": "",
-    "reserveLeagueName": ""
+    "youthLeagueName": "División de Honor Juvenil",
+    "reserveLeagueName": "Primera Federación"
   },
   "clubs": [
     { "id": "ALA", "name": "Deportivo Alavés", "shortName": "Alavés", "strength": 73, "reputation": 62, "academy": 64, "primaryColour": "#0761AF", "secondaryColour": "#FFFFFF", "crest": "ALA" },

@@ -28,12 +28,12 @@ namespace RiseToGlory.Game
             Ui.Size(Ui.Display(header, "Settings", 56, Ui.Accent, TextAlignmentOptions.Left, true, true), -1, -1, 1);
             Ui.Size(Ui.Button(header, "Back  (Esc)", Back, Ui.ButtonColor, 50, 20, null, Sound.Back), 200);
 
-            var tabs = Ui.Rect(page, "Tabs");
+            var tabs = Ui.Rect(Holder(page, false), "Tabs");
             Ui.Size(tabs, 720);
             Ui.Column(tabs, 0);
             Ui.Choice(tabs, Tabs.Select((t, i) => $"{i + 1}  {t}").ToArray(), tab, i => { tab = i; App.Show(this); }, 52, 21);
 
-            var panel = Ui.Panel(page, "Content", null, 14, 28);
+            var panel = Ui.Panel(Holder(page, true), "Content", null, 14, 28);
             Ui.Size(panel, 1100, -1, 0, 1);
             switch (tab)
             {
@@ -41,6 +41,16 @@ namespace RiseToGlory.Game
                 case 1: Gameplay(panel.transform); break;
                 default: Display(panel.transform); break;
             }
+        }
+
+        /// <summary>A row wrapper so a child keeps its own width (a parent column would stretch it).</summary>
+        static Transform Holder(Transform page, bool fillHeight)
+        {
+            var h = Ui.Rect(page, "Holder");
+            var r = Ui.Row(h, 0, 0, TextAnchor.UpperLeft);
+            r.childForceExpandHeight = fillHeight;
+            if (fillHeight) Ui.Size(h, -1, -1, 1, 1);
+            return h;
         }
 
         // ------------------------------------------------------------------ tabs

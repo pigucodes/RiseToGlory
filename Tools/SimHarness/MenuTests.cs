@@ -18,6 +18,7 @@ static class MenuTests
         KonamiWrongKeyResets();
         SecretPotentialAtLeastOverall();
         SecretStatsClamped();
+        LatestSkipsUnreadable();
         Console.WriteLine(failures == 0 ? "MenuTests: all passed" : $"MenuTests: {failures} failure(s)");
         return failures == 0 ? 0 : 1;
     }
@@ -106,6 +107,15 @@ static class MenuTests
         int ovr = Ratings.Overall(p.attributes, p.position);
         Check(p.potential >= ovr, $"potential {p.potential} >= overall {ovr}");
         Check(p.potentialLow <= p.potential && p.potentialHigh >= p.potential, "scouted range brackets potential");
+    }
+
+    static void LatestSkipsUnreadable()
+    {
+        // slot 2 is newest but damaged; slot 0 is the newest readable one
+        var when = new[] { new DateTime(2026, 1, 2), new DateTime(2026, 1, 1), new DateTime(2026, 1, 3), DateTime.MinValue, DateTime.MinValue };
+        var ok = new[] { true, true, false, false, false };
+        Check(SaveSlots.Latest(5, i => when[i], i => ok[i]) == 0, "latest skips the damaged newest slot");
+        Check(SaveSlots.Latest(5, i => DateTime.MinValue, i => false) == -1, "no saves gives -1");
     }
 
     static void SecretStatsClamped()

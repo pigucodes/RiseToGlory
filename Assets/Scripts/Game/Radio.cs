@@ -25,6 +25,7 @@ namespace RiseToGlory.Game
         bool paused;
         bool loading;
         bool ducked;
+        bool started;   // the current clip has been heard playing; only then does "not playing" mean "finished"
         string nowPlaying = "";
         readonly System.Random rnd = new System.Random();
 
@@ -133,7 +134,9 @@ namespace RiseToGlory.Game
             var type = AudioTypeOf(path);
             using (var req = UnityWebRequestMultimedia.GetAudioClip(new Uri(path).AbsoluteUri, type))
             {
-                ((DownloadHandlerAudioClip)req.downloadHandler).streamAudio = true;
+                var handler = (DownloadHandlerAudioClip)req.downloadHandler;
+                handler.streamAudio = false;   // local files: load whole, so the clip doesn't depend on the disposed request
+                handler.compressed = true;     // keep songs compressed in memory
                 yield return req.SendWebRequest();
                 loading = false;
                 AudioClip clip = null;
@@ -154,6 +157,7 @@ namespace RiseToGlory.Game
                 }
                 var old = source.clip;
                 source.clip = clip;
+                started = false;
                 nowPlaying = Path.GetFileNameWithoutExtension(path).Replace('_', ' ');
                 if (!paused) source.Play();
                 if (old != null) Destroy(old);
@@ -173,8 +177,12 @@ namespace RiseToGlory.Game
         void Update()
         {
             // Song finished: next one.
-            if (!paused && !loading && source.clip != null && !source.isPlaying && Application.isFocused)
+            if (source.isPlaying) { started = true; return; }
+            if (started && !paused && !loading && source.clip != null && Application.isFocused)
+            {
+                started = false;
                 Next();
+            }
         }
     }
 }

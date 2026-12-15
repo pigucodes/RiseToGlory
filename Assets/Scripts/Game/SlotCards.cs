@@ -19,6 +19,7 @@ namespace RiseToGlory.Game
             {
                 int slot = firstSlot + i;
                 var save = SaveSystem.Peek(slot);
+                bool damaged = save == null && SaveSystem.HasSave(slot);   // file there but unreadable
                 var card = Ui.Box(parent, save != null ? Ui.Panel2 : new Color(1, 1, 1, 0.03f), $"Slot{slot}");
                 Ui.Row(card, 18, 0, TextAnchor.MiddleLeft).padding = new RectOffset(26, 16, 10, 10);
                 Ui.Size(card, -1, 112);
@@ -34,6 +35,17 @@ namespace RiseToGlory.Game
                 Ui.Pin(stripe.rectTransform, left: true, thickness: 5);
 
                 Ui.Size(Ui.Display(card.transform, $"{i + 1}", 40, Ui.Muted, TextAlignmentOptions.Center, true, true), 36);
+
+                if (damaged)
+                {
+                    var bad = Ui.Rect(card.transform, "Damaged");
+                    Ui.Column(bad, 0, 0, TextAnchor.MiddleLeft);
+                    Ui.Size(bad, -1, -1, 1);
+                    Ui.Display(bad, "Damaged save", 30, Ui.Bad);
+                    Ui.Label(bad, "This file couldn't be read. Delete it to use the slot again.", 17, Ui.Muted);
+                    DeleteButton(card.transform, slot, pendingDelete, onDelete);
+                    continue;
+                }
 
                 if (save == null)
                 {
@@ -62,11 +74,16 @@ namespace RiseToGlory.Game
                 Ui.Display(ovrCol, $"{ovr}", 48, Ui.Text, TextAlignmentOptions.Center, true, true);
                 Ui.Display(ovrCol, "OVR", 15, Ui.Muted, TextAlignmentOptions.Center);
 
-                bool confirming = pendingDelete == slot;
-                var del = Ui.Button(card.transform, confirming ? "Sure?" : "Delete", () => onDelete(slot),
-                    confirming ? Ui.Bad : Ui.ButtonColor, 40, 16, confirming ? "Click again to delete this career for good." : "Delete this career", Sound.Back);
-                Ui.Size(del, 100, 40);
+                DeleteButton(card.transform, slot, pendingDelete, onDelete);
             }
+        }
+
+        static void DeleteButton(Transform card, int slot, int pendingDelete, Action<int> onDelete)
+        {
+            bool confirming = pendingDelete == slot;
+            var del = Ui.Button(card, confirming ? "Sure?" : "Delete", () => onDelete(slot),
+                confirming ? Ui.Bad : Ui.ButtonColor, 40, 16, confirming ? "Click again to delete this career for good." : "Delete this career", Sound.Back);
+            Ui.Size(del, 100, 40);
         }
     }
 }

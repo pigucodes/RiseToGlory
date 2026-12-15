@@ -50,13 +50,13 @@ namespace RiseToGlory.Game
             var stripe = Ui.KitStripe(bar.transform, club, 5);
             Ui.Pin(stripe.rectTransform, bottom: true, thickness: 5);
 
-            Ui.Size(Ui.Display(bar.transform, "Rise to Glory", 34, Ui.Accent, TextAlignmentOptions.Left, true, true), 230);
+            Ui.Size(Ui.Display(bar.transform, "Rise to Glory", 34, Ui.Accent, TextAlignmentOptions.Left, true, true), 230).minWidth = 150;
             Ui.Size(Ui.Box(bar.transform, new Color(Ui.Text.r, Ui.Text.g, Ui.Text.b, 0.18f), "Divider"), 1, 46);
 
             if (club != null) Ui.Crest(bar.transform, club, 54);
             var clubCol = Ui.Rect(bar.transform, "Club");
             Ui.Column(clubCol, 0, 0, TextAnchor.MiddleLeft);
-            Ui.Size(clubCol, 340);
+            Ui.Size(clubCol, 340).minWidth = 180;   // shrinks on narrower screens instead of overflowing
             Ui.Display(clubCol, C.TeamName(S.clubId), 32, Ui.Text, TextAlignmentOptions.Left, true, true);
             Ui.Label(clubCol, string.IsNullOrEmpty(S.parentClubId) ? S.competitionName : $"On loan from {C.ClubName(S.parentClubId)}", 17, Ui.Muted);
 
@@ -65,7 +65,7 @@ namespace RiseToGlory.Game
                 : $"Week {S.week + 1} <color={Ui.ColourTag(Ui.Muted)}>of {S.rounds}</color>";
             var whenCol = Ui.Rect(bar.transform, "When");
             Ui.Column(whenCol, 0, 0, TextAnchor.MiddleRight);
-            Ui.Size(whenCol, -1, -1, 1);
+            Ui.Size(whenCol, -1, -1, 1).minWidth = 150;
             Ui.Display(whenCol, when, 30, Ui.Text, TextAlignmentOptions.Right);
             Ui.Label(whenCol, $"Season {C.SeasonLabel}", 17, Ui.Muted, FontStyles.Normal, TextAlignmentOptions.Right);
 
@@ -81,7 +81,7 @@ namespace RiseToGlory.Game
         {
             var strip = Ui.Rect(bar, "Radio");
             Ui.Row(strip, 6, 0, TextAnchor.MiddleLeft);
-            Ui.Size(strip, 330, 50);
+            Ui.Size(strip, 330, 50).minWidth = 200;
             if (!Radio.HasSongs)
             {
                 var b = Ui.Button(strip, "Radio: add songs", () => App.ShowSettings(() => App.Show(new HubScreen())), Ui.ButtonColor, 44, 16,
@@ -440,7 +440,7 @@ namespace RiseToGlory.Game
             Ui.Label(main, senior.Count == 0 ? "No senior trophies." : "Trophies: " + string.Join(", ", senior.GroupBy(t => t.name).Select(g => g.Count() > 1 ? $"{g.Key} x{g.Count()}" : g.Key)), 20, Ui.Text);
             HistoryTable(main);
             Ui.Button(main, "Trophy cabinet  (T)", App.ShowTrophies, Ui.ButtonColor, 56, 22, null, Sound.Select);
-            Ui.Button(main, "Main menu", App.ShowMainMenu, Ui.ButtonColor, 56, 22, null, Sound.Back);
+            Ui.Button(main, "Main menu", () => { App.SaveNow(); App.ShowMainMenu(); }, Ui.ButtonColor, 56, 22, null, Sound.Back);
         }
 
         void HistoryTable(Transform parent)

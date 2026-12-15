@@ -55,3 +55,8 @@ desktop.ini
 /Tools/**/bin/
 /Tools/**/obj/
 !/Tools/**/*.csproj
+
+# Radio songs are the player's own files: never commit them
+/Assets/StreamingAssets/Radio/*
+!/Assets/StreamingAssets/Radio/README.txt
+!/Assets/StreamingAssets/Radio/README.txt.meta

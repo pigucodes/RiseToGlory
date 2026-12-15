@@ -45,7 +45,7 @@ namespace RiseToGlory.Game
         void Open(int slot)
         {
             pendingDelete = -1;
-            if (SaveSystem.HasSave(slot)) App.LoadCareer(slot);
+            if (SaveSystem.HasSave(slot)) { if (!App.LoadCareer(slot)) Sfx.Play(Sound.Bad); }
             else App.Show(new CreatePlayerScreen(slot));
         }
 
@@ -63,8 +63,7 @@ namespace RiseToGlory.Game
         /// <summary>The normal slot saved most recently, or -1.</summary>
         static int Latest()
         {
-            var best = Enumerable.Range(0, SaveSystem.NormalSlots).OrderByDescending(SaveSystem.LastSaved).First();
-            return SaveSystem.HasSave(best) ? best : -1;
+            return SaveSlots.Latest(SaveSystem.NormalSlots, SaveSystem.LastSaved, s => SaveSystem.Peek(s) != null);
         }
 
         public override bool OnContinue()

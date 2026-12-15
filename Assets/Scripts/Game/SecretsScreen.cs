@@ -29,7 +29,9 @@ namespace RiseToGlory.Game
             Ui.Size(Ui.Button(header, "Back  (Esc)", App.ShowMainMenu, Ui.ButtonColor, 50, 20, null, Sound.Back), 200);
 
             Ui.Header(page, "Secret careers", "Choose your starting stats. These careers only live here.", Colour, 22);
-            var cards = Ui.Rect(page, "Cards");
+            var holder = Ui.Rect(page, "Holder");
+            Ui.Row(holder, 0, 0, TextAnchor.UpperLeft);
+            var cards = Ui.Rect(holder, "Cards");
             Ui.Column(cards, 12);
             Ui.Size(cards, 1100);
             SlotCards.Build(cards, SaveSystem.FirstSecretSlot, SaveSystem.SecretSlots, pendingDelete, Colour, Open, Delete);
@@ -38,7 +40,7 @@ namespace RiseToGlory.Game
         void Open(int slot)
         {
             pendingDelete = -1;
-            if (SaveSystem.HasSave(slot)) App.LoadCareer(slot);
+            if (SaveSystem.HasSave(slot)) { if (!App.LoadCareer(slot)) Sfx.Play(Sound.Bad); }
             else App.Show(new CreatePlayerScreen(slot, true));
         }
 

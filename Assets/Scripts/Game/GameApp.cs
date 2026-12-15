@@ -133,9 +133,12 @@ namespace RiseToGlory.Game
         public void Show(ScreenBase screen)
         {
             TooltipLayer.Hide();
+            bool newScreen = current == null || current.GetType() != screen.GetType();
             Ui.Clear(screenRoot);
+            int first = screenRoot.childCount;   // old children are only destroyed at the end of the frame
             current = screen;
             screen.Build(screenRoot);
+            if (newScreen) Motion.EnterScreen(screenRoot, first);   // a screen rebuilding itself doesn't fade again
         }
 
         public void ShowMainMenu() => Show(new MainMenuScreen());

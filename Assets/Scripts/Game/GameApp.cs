@@ -16,6 +16,8 @@ namespace RiseToGlory.Game
         public virtual bool OnContinue() => false;
         /// <summary>Number keys 1-9. Return true if it did something.</summary>
         public virtual bool OnNumber(int n) => false;
+        /// <summary>Arrow keys, B and A as "up", "down", "left", "right", "b", "a" (for the Konami code).</summary>
+        public virtual void OnRawKey(string key) { }
         /// <summary>Esc. Return true if it did something.</summary>
         public virtual bool OnBack() => false;
         /// <summary>T. Return true if it did something.</summary>
@@ -54,6 +56,10 @@ namespace RiseToGlory.Game
                 Debug.LogError("TextMeshPro essentials are missing. Use Window > TextMeshPro > Import TMP Essential Resources, then press Play again.");
 
             Db = GameData.Load();
+            Prefs.Load();
+#if !UNITY_EDITOR
+            Prefs.ApplyDisplay();
+#endif
             Sfx.Create(gameObject);
             if (tmpReady) Fonts.Load();
             BuildCanvas();
@@ -97,6 +103,13 @@ namespace RiseToGlory.Game
         {
             var kb = Keyboard.current;
             if (kb == null || current == null || TypingInField()) return;
+            if (kb.upArrowKey.wasPressedThisFrame) current.OnRawKey("up");
+            else if (kb.downArrowKey.wasPressedThisFrame) current.OnRawKey("down");
+            else if (kb.leftArrowKey.wasPressedThisFrame) current.OnRawKey("left");
+            else if (kb.rightArrowKey.wasPressedThisFrame) current.OnRawKey("right");
+            else if (kb.bKey.wasPressedThisFrame) current.OnRawKey("b");
+            else if (kb.aKey.wasPressedThisFrame) current.OnRawKey("a");
+            if (current == null) return;
             if (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
             {
                 if (current.OnContinue()) Sfx.Play(Sound.Click);
@@ -148,31 +161,44 @@ namespace RiseToGlory.Game
             if (Career != null) Show(new TrophyCabinetScreen());
         }
 
-        public void StartCareer(Career career)
+        /// <summary>The save slot of the career being played (0-4 normal, 5-7 secret).</summary>
+        public int Slot { get; private set; }
+
+        public void StartCareer(Career career, int slot)
         {
             Career = career;
+            Slot = slot;
             SaveNow();
             Show(new HubScreen());
         }
 
-        public bool LoadCareer()
+        public bool LoadCareer(int slot)
         {
-            var state = SaveSystem.Load();
+            var state = SaveSystem.Load(slot);
             if (state == null) return false;
             Career = new Career(Db, state);
+            Slot = slot;
             Show(new HubScreen());
             return true;
         }
 
+        /// <summary>Save if autosave is on (it is by default).</summary>
+        public void AutoSave()
+        {
+            if (Prefs.Current.autosave) SaveNow();
+        }
+
+        public void ShowSettings(System.Action back) => Show(new SettingsScreen(back));
+
         public void SaveNow()
         {
-            if (Career != null) SaveSystem.Save(Career.S);
+            if (Career != null) SaveSystem.Save(Career.S, Slot);
         }
 
         /// <summary>Call after any change to career state: autosaves and redraws the hub.</summary>
         public void Refresh()
         {
-            SaveNow();
+            AutoSave();
             Show(new HubScreen());
         }
 

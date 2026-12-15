@@ -1,0 +1,72 @@
+using System;
+using RiseToGlory.Core;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace RiseToGlory.Game
+{
+    /// <summary>Save-slot cards for the main menu and the secrets menu: crest, player, overall, club and season,
+    /// or "New career" for an empty slot. Delete asks for a second click.</summary>
+    public static class SlotCards
+    {
+        /// <param name="pendingDelete">The slot waiting for its delete confirmation, or -1.</param>
+        public static void Build(Transform parent, int firstSlot, int count, int pendingDelete, Color edge,
+            Action<int> onOpen, Action<int> onDelete)
+        {
+            var db = GameApp.Instance.Db;
+            for (int i = 0; i < count; i++)
+            {
+                int slot = firstSlot + i;
+                var save = SaveSystem.Peek(slot);
+                var card = Ui.Box(parent, save != null ? Ui.Panel2 : new Color(1, 1, 1, 0.03f), $"Slot{slot}");
+                Ui.Row(card, 18, 0, TextAnchor.MiddleLeft).padding = new RectOffset(26, 16, 10, 10);
+                Ui.Size(card, -1, 112);
+                var btn = card.gameObject.AddComponent<Button>();
+                btn.targetGraphic = card;
+                var cb = btn.colors;
+                cb.highlightedColor = new Color(1.25f, 1.25f, 1.25f);
+                btn.colors = cb;
+                Ui.AddSounds(btn, save != null ? Sound.Confirm : Sound.Select);
+                btn.onClick.AddListener(() => onOpen(slot));
+                var stripe = Ui.Box(card.transform, save != null ? edge : new Color(edge.r, edge.g, edge.b, 0.25f), "Edge");
+                stripe.raycastTarget = false;
+                Ui.Pin(stripe.rectTransform, left: true, thickness: 5);
+
+                Ui.Size(Ui.Display(card.transform, $"{i + 1}", 40, Ui.Muted, TextAlignmentOptions.Center, true, true), 36);
+
+                if (save == null)
+                {
+                    var empty = Ui.Rect(card.transform, "Empty");
+                    Ui.Column(empty, 0, 0, TextAnchor.MiddleLeft);
+                    Ui.Size(empty, -1, -1, 1);
+                    Ui.Display(empty, "New career", 30, Ui.Text);
+                    Ui.Label(empty, "Empty slot", 17, Ui.Muted);
+                    continue;
+                }
+
+                var club = db.Club(save.clubId);
+                if (club != null) Ui.Crest(card.transform, club, 72);
+                var info = Ui.Rect(card.transform, "Info");
+                Ui.Column(info, 2, 0, TextAnchor.MiddleLeft);
+                Ui.Size(info, -1, -1, 1);
+                Ui.Display(info, save.player.name, 30, Ui.Text, TextAlignmentOptions.Left, true, true);
+                string status = save.status == CareerStatus.Retired ? "Retired" : $"Age {save.player.age}  ·  {save.player.position}";
+                Ui.Label(info, status, 18, Ui.Muted);
+                Ui.Label(info, $"{club?.name ?? save.clubId}  ·  {save.seasonYear}/{(save.seasonYear + 1) % 100:00}", 18, Ui.Muted);
+
+                int ovr = Ratings.Overall(save.player.attributes, save.player.position);
+                var ovrCol = Ui.Rect(card.transform, "Ovr");
+                Ui.Column(ovrCol, 0, 0, TextAnchor.MiddleCenter);
+                Ui.Size(ovrCol, 90);
+                Ui.Display(ovrCol, $"{ovr}", 48, Ui.Text, TextAlignmentOptions.Center, true, true);
+                Ui.Display(ovrCol, "OVR", 15, Ui.Muted, TextAlignmentOptions.Center);
+
+                bool confirming = pendingDelete == slot;
+                var del = Ui.Button(card.transform, confirming ? "Sure?" : "Delete", () => onDelete(slot),
+                    confirming ? Ui.Bad : Ui.ButtonColor, 40, 16, confirming ? "Click again to delete this career for good." : "Delete this career", Sound.Back);
+                Ui.Size(del, 100, 40);
+            }
+        }
+    }
+}

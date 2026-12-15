@@ -57,6 +57,27 @@ namespace RiseToGlory.Game
             }
         }
 
+        public const int NormalSlots = 5;          // slots 0-4
+        public const int FirstSecretSlot = 5;      // slots 5-7, only reachable from the secrets menu
+        public const int SecretSlots = 3;
+
+        /// <summary>When the slot was last saved, or DateTime.MinValue if empty.</summary>
+        public static System.DateTime LastSaved(int slot) =>
+            File.Exists(PathFor(slot)) ? File.GetLastWriteTimeUtc(PathFor(slot)) : System.DateTime.MinValue;
+
+        static readonly Dictionary<int, (System.DateTime when, CareerState state)> peekCache = new Dictionary<int, (System.DateTime, CareerState)>();
+
+        /// <summary>The saved career in a slot for showing on a card (cached until the file changes).</summary>
+        public static CareerState Peek(int slot)
+        {
+            var when = LastSaved(slot);
+            if (when == System.DateTime.MinValue) { peekCache.Remove(slot); return null; }
+            if (peekCache.TryGetValue(slot, out var c) && c.when == when) return c.state;
+            var state = Load(slot);
+            peekCache[slot] = (when, state);
+            return state;
+        }
+
         public static void Delete(int slot = 0)
         {
             var path = PathFor(slot);

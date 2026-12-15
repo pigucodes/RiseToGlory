@@ -338,6 +338,60 @@ namespace RiseToGlory.Game
 
         public static void Bar(Transform parent, float value01, Color colour, float height = 10) => Meter(parent, value01, colour, 20, height);
 
+        /// <summary>A horizontal slider in the floodlit style (track, yellow fill, chalk handle) that fills its width.</summary>
+        public static Slider Slider(Transform parent, float value, float min, float max, bool whole, Action<float> onChange, float height = 30)
+        {
+            var go = DefaultControls.CreateSlider(new DefaultControls.Resources());
+            go.transform.SetParent(parent, false);
+            var slider = go.GetComponent<Slider>();
+            slider.minValue = min;
+            slider.maxValue = max;
+            slider.wholeNumbers = whole;
+            slider.value = value;
+            var bg = go.transform.Find("Background")?.GetComponent<Image>();
+            if (bg != null) { bg.color = Panel3; bg.sprite = null; }
+            var fill = go.transform.Find("Fill Area/Fill")?.GetComponent<Image>();
+            if (fill != null) { fill.color = Accent; fill.sprite = null; }
+            var handle = go.transform.Find("Handle Slide Area/Handle")?.GetComponent<Image>();
+            if (handle != null)
+            {
+                handle.color = Text;
+                handle.sprite = null;
+                handle.rectTransform.sizeDelta = new Vector2(12, 8);
+            }
+            var cb = slider.colors;
+            cb.highlightedColor = new Color(0.85f, 0.85f, 0.85f);
+            slider.colors = cb;
+            if (onChange != null) slider.onValueChanged.AddListener(v => onChange(v));
+            Size(go.GetComponent<RectTransform>(), -1, height, 1);
+            return slider;
+        }
+
+        /// <summary>A row of options; the chosen one is marked with a raised fill and a chalk underline
+        /// (not the yellow, which is kept for actions).</summary>
+        public static void Choice(Transform parent, string[] options, int selected, Action<int> onPick, float height = 46, float fontSize = 19)
+        {
+            var row = Rect(parent, "Choice");
+            Row(row, 8).childForceExpandWidth = true;
+            Size(row, -1, height);
+            for (int i = 0; i < options.Length; i++)
+            {
+                int idx = i;
+                var b = Button(row, options[i], () => onPick(idx), i == selected ? Panel3 : ButtonColor, height, fontSize, null, Sound.Select);
+                Size(b, 0, height, 1);
+                if (i == selected)
+                {
+                    var mark = Box(b.transform, Text, "Chosen");
+                    mark.raycastTarget = false;
+                    Pin(mark.rectTransform, bottom: true, thickness: 3);
+                }
+            }
+        }
+
+        /// <summary>An On/Off switch built from <see cref="Choice"/>.</summary>
+        public static void Switch(Transform parent, bool on, Action<bool> onChange, float height = 46) =>
+            Choice(parent, new[] { "Off", "On" }, on ? 1 : 0, i => onChange(i == 1), height);
+
         public static TMP_InputField Input(Transform parent, string placeholder, float height = 50)
         {
             var go = TMP_DefaultControls.CreateInputField(new TMP_DefaultControls.Resources());
@@ -557,7 +611,7 @@ namespace RiseToGlory.Game
 
         void Update()
         {
-            bool on = over && button != null && button.interactable;
+            bool on = over && button != null && button.interactable && Prefs.Current.hoverEffects;
             float target = on ? 1 : 0;
             if (Mathf.Approximately(t, target)) return;
             t = Mathf.MoveTowards(t, target, Time.unscaledDeltaTime / 0.12f);

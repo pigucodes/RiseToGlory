@@ -19,6 +19,18 @@ namespace RiseToGlory.Game
         uint seed = (uint)Environment.TickCount;
         PlayerState preview;
 
+        // Which save slot this career goes into; secret careers (slots 5-7) get a stat editor.
+        readonly int slot;
+        readonly bool secret;
+        Attributes custom;        // edited stats (secret mode), copied from the roll
+        int customPotential;
+
+        public CreatePlayerScreen(int slot = 0, bool secret = false)
+        {
+            this.slot = slot;
+            this.secret = secret;
+        }
+
         static readonly Position[] Positions = (Position[])Enum.GetValues(typeof(Position));
 
         public override void Build(RectTransform root)
@@ -30,9 +42,9 @@ namespace RiseToGlory.Game
 
             var header = Ui.Rect(page, "Header");
             Ui.Row(header, 20);
-            var title = Ui.Display(header, "New Career", 56, Ui.Accent, TextAlignmentOptions.Left, true, true);
+            var title = Ui.Display(header, secret ? "Secret Career" : "New Career", 56, secret ? SecretsScreen.Colour : Ui.Accent, TextAlignmentOptions.Left, true, true);
             Ui.Size(title, -1, -1, 1);
-            Ui.Size(Ui.Button(header, "Back", App.ShowMainMenu, Ui.ButtonColor, 50, 20, null, Sound.Back), 160);
+            Ui.Size(Ui.Button(header, "Back  (Esc)", Back, Ui.ButtonColor, 50, 20, null, Sound.Back), 200);
 
             var body = Ui.Rect(page, "Body");
             Ui.Row(body, 24, 0, TextAnchor.UpperLeft).childControlHeight = true;
@@ -74,12 +86,8 @@ namespace RiseToGlory.Game
 
             Ui.Label(form.transform, "Age", 18, Ui.Muted);
             var ageRow = Ui.Rect(form.transform, "Age");
-            Ui.Row(ageRow, 12).childForceExpandWidth = true;
-            foreach (var a in new[] { 16, 17 })
-            {
-                int value = a;
-                Ui.Button(ageRow, $"{a}", () => { age = value; Roll(); App.Show(this); }, age == a ? Ui.Accent : Ui.ButtonColor, 48, 22, null, Sound.Select);
-            }
+            Ui.Column(ageRow, 0);
+            Ui.Choice(ageRow, new[] { "16", "17" }, age == 16 ? 0 : 1, i => { age = 16 + i; Roll(); App.Show(this); }, 48, 22);
 
             // Preview card
             var card = Ui.Panel(form.transform, "Preview", Ui.Panel2, 10, 20);
@@ -92,15 +100,24 @@ namespace RiseToGlory.Game
             var ovrCol = Ui.Rect(top, "Ovr");
             Ui.Column(ovrCol, 0, 0, TextAnchor.MiddleCenter);
             Ui.Size(ovrCol, 140);
-            var ovr = Ui.Display(ovrCol, $"{Ratings.Overall(preview.attributes, position)}", 84, Ui.Accent, TextAlignmentOptions.Center, true, true);
+            var shown = secret ? custom : preview.attributes;
+            var ovr = Ui.Display(ovrCol, $"{Ratings.Overall(shown, position)}", 84, Ui.Accent, TextAlignmentOptions.Center, true, true);
             ovr.characterSpacing = -2;
             Ui.Display(ovrCol, position.ToString(), 22, Ui.Text, TextAlignmentOptions.Center, true, true);
             Ui.Flag(top, Ui.FlagSprite(App.Db.FlagCode(App.Db.Nations.Count > 0 ? App.Db.Nations[Mathf.Clamp(nationIndex, 0, App.Db.Nations.Count - 1)] : null)), 40);
             var info = Ui.Label(top,
                 $"<b>{(string.IsNullOrWhiteSpace(playerName) ? "Your player" : playerName)}</b>\n" +
                 $"<color={Ui.ColourTag(Ui.Muted)}>{Ratings.PositionName(position)} · age {age}</color>\n" +
-                $"Scouted potential: <color={Ui.ColourTag(Ui.Accent)}>{preview.potentialLow}-{preview.potentialHigh}</color>", 22);
+                (secret ? $"Potential: <b>{customPotential}</b>" : $"Scouted potential: <b>{preview.potentialLow}-{preview.potentialHigh}</b>"), 22);
             Ui.Size(info, -1, -1, 1);
+
+            if (secret)
+            {
+                StatEditor(card.transform, ovr);
+                Ui.Size(Ui.Rect(form.transform, "Spacer"), -1, -1, 0, 1);
+                StartButton(form.transform);
+                return;
+            }
 
             var stats = Ui.Rect(card.transform, "Stats");
             var grid = stats.gameObject.AddComponent<GridLayoutGroup>();
@@ -119,11 +136,70 @@ namespace RiseToGlory.Game
                 "Generate a different version of this player. Potential is hidden. Scouts only give a range.");
 
             Ui.Size(Ui.Rect(form.transform, "Spacer"), -1, -1, 0, 1);
+            StartButton(form.transform);
+        }
 
+        void StartButton(Transform parent)
+        {
             bool ready = !string.IsNullOrWhiteSpace(playerName) && academyId != null;
-            var start = Ui.Button(form.transform, ready ? "Start Career  (Space)" : "Enter a name and pick an academy", StartCareer, ready ? Ui.ButtonPrimary : Ui.ButtonColor, 64, 24);
+            var start = Ui.Button(parent, ready ? "Start Career  (Space)" : "Enter a name and pick an academy", StartCareer, ready ? Ui.ButtonPrimary : Ui.ButtonColor, 64, 24);
             start.interactable = ready;
         }
+
+        /// <summary>Secret mode: a slider (1-99) for each attribute that counts for the position, plus potential.
+        /// The overall above updates as you drag.</summary>
+        void StatEditor(Transform card, TextMeshProUGUI ovr)
+        {
+            var grid = Ui.Rect(card, "Editor");
+            Ui.Column(grid, 6);
+            var faces = Ratings.FaceStats(position).ToList();
+            for (int i = 0; i < faces.Count; i += 2)
+            {
+                var line = Ui.Rect(grid, "Line");
+                Ui.Row(line, 18).childForceExpandWidth = true;
+                Ui.Size(line, -1, 34);
+                for (int j = i; j < Math.Min(i + 2, faces.Count); j++)
+                {
+                    var stat = faces[j];   // copy: the loop variable is shared by every closure
+                    EditRow(line, Ratings.Name(stat, position), custom.Get(stat), 1, 99, v =>
+                    {
+                        custom.Set(stat, v);
+                        ovr.text = $"{Ratings.Overall(custom, position)}";
+                    }, stat);
+                }
+            }
+            var potLine = Ui.Rect(grid, "Potential");
+            Ui.Row(potLine, 18).childForceExpandWidth = true;
+            Ui.Size(potLine, -1, 34);
+            EditRow(potLine, "Potential", customPotential, 40, 99, v => customPotential = v, null);
+            Ui.Size(Ui.Rect(potLine, "Pad"), 0, 34, 1);
+            Ui.Label(card, "Potential is raised to at least your overall when the career starts, so you can still grow.", 16, Ui.Muted);
+        }
+
+        static void EditRow(Transform parent, string name, int value, int min, int max, Action<int> set, Stat? stat)
+        {
+            var row = Ui.Rect(parent, name);
+            Ui.Row(row, 8);
+            Ui.Size(row, 0, 34, 1);
+            Ui.Size(Ui.Label(row, name, 18), 110);
+            var num = Ui.Display(row, $"{value}", 22, stat.HasValue ? Ui.StatColour(value) : Ui.Text, TextAlignmentOptions.Right, true, true);
+            Ui.Size(num, 40);
+            Ui.Slider(row, value, min, max, true, v =>
+            {
+                int iv = Mathf.RoundToInt(v);
+                set(iv);
+                num.text = $"{iv}";
+                if (stat.HasValue) num.color = Ui.StatColour(iv);
+            }, 26);
+        }
+
+        void Back()
+        {
+            if (secret) App.Show(new SecretsScreen());
+            else App.ShowMainMenu();
+        }
+
+        public override bool OnBack() { Back(); return true; }
 
         void BuildAcademies(Transform parent)
         {
@@ -170,19 +246,26 @@ namespace RiseToGlory.Game
             }
         }
 
-        void Roll()
+        void Roll(bool resetCustom = true)
         {
             string nation = App.Db.Nations.Count > 0 ? App.Db.Nations[Mathf.Clamp(nationIndex, 0, App.Db.Nations.Count - 1)] : "England";
             preview = Career.RollPlayer(playerName, nation, position, age, seed);
+            if (resetCustom || custom == null)
+            {
+                custom = new Attributes();
+                for (int i = 0; i < Ratings.StatCount; i++) custom.Set((Stat)i, preview.attributes.Get((Stat)i));
+                customPotential = preview.potential;
+            }
         }
 
         void StartCareer()
         {
             if (string.IsNullOrWhiteSpace(playerName) || academyId == null) return;
-            Roll(); // pick up final name and nation with the same seed: same attributes
+            Roll(false); // pick up final name and nation with the same seed: same attributes
             preview.name = playerName.Trim();
+            if (secret) Career.ApplyCustomStats(preview, custom, customPotential);
             var career = Career.StartNew(App.Db, preview, academyId, StartYear(), seed ^ (uint)Environment.TickCount);
-            App.StartCareer(career);
+            App.StartCareer(career, slot);
         }
 
         int StartYear()

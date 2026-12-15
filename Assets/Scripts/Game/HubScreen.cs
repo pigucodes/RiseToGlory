@@ -71,6 +71,7 @@ namespace RiseToGlory.Game
 
             string cabinet = S.trophies.Count > 0 ? $"Trophies ({S.trophies.Count})" : "Trophies";
             Ui.Size(Ui.Button(bar.transform, cabinet, App.ShowTrophies, Ui.ButtonColor, 50, 20, "Open your trophy cabinet  (T)", Sound.Select), 190);
+            Ui.Size(Ui.Button(bar.transform, "Settings", () => App.ShowSettings(() => App.Show(new HubScreen())), Ui.ButtonColor, 50, 20, null, Sound.Select), 150);
             Ui.Size(Ui.Button(bar.transform, "Save & Menu", () => { App.SaveNow(); App.ShowMainMenu(); }, Ui.ButtonColor, 50, 20, null, Sound.Back), 200);
         }
 
@@ -532,9 +533,10 @@ namespace RiseToGlory.Game
             var m = S.lastMatch;
 
             // Matches with a ticker play out live; the ticker handles sounds and returns to the hub
-            if (m.valid && m.selection != Selection.NoFixture && m.ticks != null && m.ticks.Count > 0)
+            bool skip = Prefs.Current.skipTicker;
+            if (!skip && m.valid && m.selection != Selection.NoFixture && m.ticks != null && m.ticks.Count > 0)
             {
-                App.SaveNow();
+                App.AutoSave();
                 App.Show(new MatchTickerScreen(S.phase == Phase.SeasonReview, S.trophies.Count > trophiesBefore));
                 return;
             }
@@ -544,9 +546,9 @@ namespace RiseToGlory.Game
                 int against = m.playerIsHome ? m.awayGoals : m.homeGoals;
                 bool won = forGoals > against || (m.penalties && m.penaltiesWon);
                 bool lost = forGoals < against || (m.penalties && !m.penaltiesWon);
-                Sfx.Play(Sound.FullTime);
-                if (m.goals > 0) Sfx.Play(Sound.Goal, 0.75f, 1f);
-                else if (won) Sfx.Play(Sound.Goal, 0.75f, 0.5f);
+                Sfx.Play(Sound.FullTime, 0f, 1f, skip);
+                if (m.goals > 0) Sfx.Play(Sound.Goal, 0.75f, 1f, skip);
+                else if (won) Sfx.Play(Sound.Goal, 0.75f, 0.5f, skip);
                 else if (lost) Sfx.Play(Sound.Bad, 0.8f, 0.5f);
                 if (S.trophies.Count > trophiesBefore) Sfx.Play(Sound.Fanfare, 1.4f);
                 if (m.manOfTheMatch) Sfx.Play(Sound.StatUp, 1.6f);

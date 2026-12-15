@@ -1,61 +1,98 @@
+using System.Linq;
+using RiseToGlory.Core;
 using TMPro;
 using UnityEngine;
 
 namespace RiseToGlory.Game
 {
+    /// <summary>Title lockup on the left, five career cards on the right. Space continues the latest career,
+    /// 1-5 open a slot. Somewhere in here, a famous old cheat code still works.</summary>
     public class MainMenuScreen : ScreenBase
     {
-        bool confirmNew;
+        int pendingDelete = -1;
+        readonly KonamiDetector konami = new KonamiDetector();
 
         public override void Build(RectTransform root)
         {
-            // A big left-aligned lockup over the pitch markings, menu stacked underneath like a broadcast title card.
-            var holder = Ui.Rect(root, "Menu");
-            holder.anchorMin = holder.anchorMax = new Vector2(0, 0.5f);
-            holder.pivot = new Vector2(0, 0.5f);
-            holder.anchoredPosition = new Vector2(160, 0);
-            holder.sizeDelta = new Vector2(760, 760);
-            Ui.Column(holder, 14, 0, TextAnchor.MiddleLeft).childForceExpandWidth = false;
+            var page = Ui.Fill(Ui.Rect(root, "Menu"), 0);
+            var row = Ui.Row(page, 80, 0, TextAnchor.MiddleLeft);
+            row.padding = new RectOffset(150, 150, 90, 90);
+            row.childForceExpandHeight = true;
 
-            Ui.Size(Ui.Display(holder, "Football career", 26, Ui.Muted), -1, 30);
-            var title = Ui.Display(holder, "Rise to", 150, Ui.Text, TextAlignmentOptions.Left, true, true);
-            title.lineSpacing = -30;
-            Ui.Size(title, -1, 140);
-            Ui.Size(Ui.Display(holder, "Glory", 150, Ui.Accent, TextAlignmentOptions.Left, true, true), -1, 140);
-            Ui.Size(Ui.Rule(holder, 0.35f, 2), 520, 2);
-            Ui.Size(Ui.Rect(holder, "Gap"), -1, 18);
+            // Left: the lockup and the small stuff.
+            var left = Ui.Rect(page, "Title");
+            var col = Ui.Column(left, 14, 0, TextAnchor.MiddleLeft);
+            col.childForceExpandWidth = false;
+            Ui.Size(left, 640, -1, 0, 1);
+            Ui.Size(Ui.Display(left, "Football career", 26, Ui.Muted), -1, 30);
+            Ui.Size(Ui.Display(left, "Rise to", 150, Ui.Text, TextAlignmentOptions.Left, true, true), -1, 180);
+            Ui.Size(Ui.Display(left, "Glory", 150, Ui.Accent, TextAlignmentOptions.Left, true, true), -1, 180);
+            Ui.Size(Ui.Rule(left, 0.35f, 2), 480, 2);
+            Ui.Size(Ui.Rect(left, "Gap"), -1, 12);
+            Ui.Size(Ui.Button(left, "Settings", () => App.ShowSettings(App.ShowMainMenu), Ui.ButtonColor, 56, 22, null, Sound.Select), 480);
+            Ui.Size(Ui.Button(left, "Quit", App.Quit, Ui.ButtonColor, 56, 22, null, Sound.Back), 480);
+            Ui.Size(Ui.Rect(left, "Gap"), -1, 12);
+            Ui.Label(left, "Space  continue latest      1-5  open a slot", 17, Ui.Muted);
 
-            var save = SaveSystem.HasSave() ? SaveSystem.Load() : null;
-            if (save != null)
-            {
-                var club = App.Db.Club(save.clubId);
-                string sub = save.status == RiseToGlory.Core.CareerStatus.Retired
-                    ? $"{save.player.name} (retired)"
-                    : $"{save.player.name}, {save.player.age}, {club?.shortName}";
-                Ui.Size(Ui.Button(holder, $"Continue  <size=18><alpha=#99>{sub}</size>", () => App.LoadCareer(), Ui.ButtonPrimary, 64, 26), 520);
-            }
-
-            string newLabel = confirmNew ? "Overwrite current save?  Click again to confirm" : "New Career";
-            Ui.Size(Ui.Button(holder, newLabel, () =>
-            {
-                if (save != null && !confirmNew) { confirmNew = true; App.Show(this); return; }
-                App.Show(new CreatePlayerScreen());
-            }, save == null ? Ui.ButtonPrimary : (confirmNew ? Ui.Warn : Ui.ButtonColor), 64, 26), 520);
-
-            int pct = Mathf.RoundToInt(Sfx.Volume * 100);
-            Ui.Size(Ui.Button(holder, $"Sound: {(pct == 0 ? "Off" : pct + "%")}", () =>
-            {
-                float[] steps = { 0f, 0.25f, 0.5f, 0.7f, 1f };
-                int i = System.Array.FindIndex(steps, s => Mathf.Abs(s - Sfx.Volume) < 0.01f);
-                Sfx.Volume = steps[(i + 1) % steps.Length];
-                Sfx.Play(Sound.Confirm);
-                App.Show(this);
-            }, Ui.ButtonColor, 56, 22, "Sound effects volume", Sound.Select), 520);
-            Ui.Size(Ui.Button(holder, "Quit", App.Quit, Ui.ButtonColor, 56, 22, null, Sound.Back), 520);
-            Ui.Size(Ui.Rect(holder, "Gap"), -1, 20);
-            Ui.Label(holder, "Space / Enter  continue      1-9  pick an option      Esc  back", 17, Ui.Muted);
+            // Right: the careers.
+            var right = Ui.Rect(page, "Careers");
+            Ui.Column(right, 12, 0, TextAnchor.MiddleLeft);
+            Ui.Size(right, -1, -1, 1);
+            Ui.Header(right, "Careers", Latest() >= 0 ? "Pick up where you left off, or start a new one." : "Pick a slot to start your first career.", Ui.Text, 22);
+            SlotCards.Build(right, 0, SaveSystem.NormalSlots, pendingDelete, Ui.Accent, Open, Delete);
         }
 
-        public override bool OnContinue() => SaveSystem.HasSave() && App.LoadCareer();
+        void Open(int slot)
+        {
+            pendingDelete = -1;
+            if (SaveSystem.HasSave(slot)) App.LoadCareer(slot);
+            else App.Show(new CreatePlayerScreen(slot));
+        }
+
+        void Delete(int slot)
+        {
+            if (pendingDelete == slot)
+            {
+                SaveSystem.Delete(slot);
+                pendingDelete = -1;
+            }
+            else pendingDelete = slot;
+            App.Show(this);
+        }
+
+        /// <summary>The normal slot saved most recently, or -1.</summary>
+        static int Latest()
+        {
+            var best = Enumerable.Range(0, SaveSystem.NormalSlots).OrderByDescending(SaveSystem.LastSaved).First();
+            return SaveSystem.HasSave(best) ? best : -1;
+        }
+
+        public override bool OnContinue()
+        {
+            int s = Latest();
+            return s >= 0 && App.LoadCareer(s);
+        }
+
+        public override bool OnNumber(int n)
+        {
+            if (n < 1 || n > SaveSystem.NormalSlots) return false;
+            Open(n - 1);
+            return true;
+        }
+
+        public override bool OnBack()
+        {
+            if (pendingDelete < 0) return false;
+            pendingDelete = -1;
+            App.Show(this);
+            return true;
+        }
+
+        public override void OnRawKey(string key)
+        {
+            if (!konami.Push(key)) return;
+            Sfx.Play(Sound.Fanfare);
+            App.Show(new SecretsScreen());
+        }
     }
 }

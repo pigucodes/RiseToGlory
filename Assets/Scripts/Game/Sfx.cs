@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RiseToGlory.Core;
 using UnityEngine;
 
 namespace RiseToGlory.Game
@@ -30,7 +31,6 @@ namespace RiseToGlory.Game
     public class Sfx : MonoBehaviour
     {
         const int SR = 44100;
-        const string VolumeKey = "sfxVolume";
 
         static Sfx instance;
         readonly Dictionary<Sound, List<AudioClip>> clips = new Dictionary<Sound, List<AudioClip>>();
@@ -40,10 +40,16 @@ namespace RiseToGlory.Game
         int nextSource;
         System.Random rnd = new System.Random();
 
-        public static float Volume
+        /// <summary>Which volume slider a sound follows.</summary>
+        public static SoundCategory CategoryOf(Sound s)
         {
-            get => PlayerPrefs.GetFloat(VolumeKey, 0.7f);
-            set { PlayerPrefs.SetFloat(VolumeKey, Mathf.Clamp01(value)); PlayerPrefs.Save(); }
+            switch (s)
+            {
+                case Sound.Whistle: case Sound.FullTime: return SoundCategory.Whistle;
+                case Sound.Goal: case Sound.Chance: return SoundCategory.Crowd;
+                case Sound.StatUp: case Sound.OverallUp: case Sound.Event: case Sound.Bad: case Sound.Fanfare: return SoundCategory.Moments;
+                default: return SoundCategory.UI;
+            }
         }
 
         public static void Create(GameObject host)
@@ -63,15 +69,17 @@ namespace RiseToGlory.Game
         }
 
         /// <summary>Play a sound, optionally after a delay in seconds.</summary>
-        public static void Play(Sound s, float delay = 0f, float volumeScale = 1f)
+        /// <param name="skipping">True when the player is skipping a match: whistles and crowd stay quiet if the
+        /// "quiet when skipping" setting is on.</param>
+        public static void Play(Sound s, float delay = 0f, float volumeScale = 1f, bool skipping = false)
         {
             if (instance == null) return;
-            instance.PlayInternal(s, delay, volumeScale);
+            instance.PlayInternal(s, delay, volumeScale, skipping);
         }
 
-        void PlayInternal(Sound s, float delay, float volumeScale)
+        void PlayInternal(Sound s, float delay, float volumeScale, bool skipping)
         {
-            float vol = Volume;
+            float vol = Prefs.Current.Volume(CategoryOf(s), skipping);
             if (vol <= 0.001f || !clips.TryGetValue(s, out var list) || list.Count == 0) return;
 
             // Rapid repeats (sweeping the mouse across buttons) are thinned out
@@ -102,7 +110,7 @@ namespace RiseToGlory.Game
                 case Sound.Select: return 0.5f;
                 case Sound.Back: return 0.5f;
                 case Sound.Goal: return 0.75f;
-                case Sound.Whistle: case Sound.FullTime: return 0.45f;
+                case Sound.Whistle: case Sound.FullTime: return 0.3f;
                 case Sound.Chance: return 0.38f;
                 default: return 0.65f;
             }
@@ -126,8 +134,9 @@ namespace RiseToGlory.Game
             foreach (var f in new[] { 659.25f, 698.46f, 783.99f }) Add(Sound.OverallUp, Arpeggio(f, 5, 0.075f, 1.3f, r, shimmer: true));
             for (int i = 0; i < 3; i++) Add(Sound.Event, Notify(620f + i * 60f, r));
             for (int i = 0; i < 4; i++) Add(Sound.Goal, Crowd(2.6f + i * 0.3f, r));
-            for (int i = 0; i < 3; i++) Add(Sound.Whistle, Whistle(new[] { 0.42f }, 2850f + i * 120f, r));
-            for (int i = 0; i < 2; i++) Add(Sound.FullTime, Whistle(new[] { 0.22f, 0.22f, 0.85f }, 2850f + i * 150f, r));
+            // Softer, lower, shorter whistles: the old ones were shrill when heard every week.
+            for (int i = 0; i < 3; i++) Add(Sound.Whistle, Whistle(new[] { 0.3f }, 2300f + i * 90f, r));
+            for (int i = 0; i < 2; i++) Add(Sound.FullTime, Whistle(new[] { 0.16f, 0.16f, 0.5f }, 2300f + i * 110f, r));
             for (int i = 0; i < 3; i++) Add(Sound.Bad, Thud(95f + i * 15f, r));
             for (int i = 0; i < 2; i++) Add(Sound.Fanfare, Fanfare(i == 0 ? 523.25f : 587.33f, r));
             for (int i = 0; i < 4; i++) Add(Sound.Chance, Crowd(1.0f + i * 0.18f, r));
@@ -287,10 +296,10 @@ namespace RiseToGlory.Game
                 for (int i = s0; i < s1; i++)
                 {
                     float t = (i - s0) / (float)SR;
-                    float trill = Mathf.Sin(2 * Mathf.PI * 32f * t) * 70f;
+                    float trill = Mathf.Sin(2 * Mathf.PI * 30f * t) * 45f;
                     phase += 2 * Mathf.PI * (f + trill) / SR;
-                    float env = Mathf.Clamp01(t / 0.012f) * Mathf.Clamp01((len - t) / 0.03f);
-                    d[i] += (Mathf.Sin(phase) + 0.25f * Mathf.Sin(phase * 2f) + Noise(r) * 0.12f) * env;
+                    float env = Mathf.Clamp01(t / 0.03f) * Mathf.Clamp01((len - t) / 0.06f);   // softer attack and tail
+                    d[i] += (Mathf.Sin(phase) + 0.08f * Mathf.Sin(phase * 2f) + Noise(r) * 0.07f) * env;
                 }
                 start += len + gap;
             }

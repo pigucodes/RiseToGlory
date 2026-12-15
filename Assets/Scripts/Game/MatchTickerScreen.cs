@@ -23,7 +23,6 @@ namespace RiseToGlory.Game
     public class MatchTickerScreen : ScreenBase
     {
         static readonly float[] MinutesPerSecond = { 6f, 15f, 45f };   // ~15s, ~6s, ~2s for 90 minutes
-        const string SpeedKey = "tickerSpeed";
 
         readonly bool seasonEnded;
         readonly bool trophyWon;
@@ -60,7 +59,7 @@ namespace RiseToGlory.Game
         {
             this.seasonEnded = seasonEnded;
             this.trophyWon = trophyWon;
-            speed = Mathf.Clamp(PlayerPrefs.GetInt(SpeedKey, 0), 0, MinutesPerSecond.Length - 1);
+            speed = Mathf.Clamp(Prefs.Current.tickerSpeed, 0, MinutesPerSecond.Length - 1);
         }
 
         // ------------------------------------------------------------------ layout
@@ -414,8 +413,8 @@ namespace RiseToGlory.Game
 
             if (skipped)
             {
-                Sfx.Play(Sound.FullTime);
-                if (goals > 0) Sfx.Play(Sound.Goal, 0.5f);
+                Sfx.Play(Sound.FullTime, 0f, 1f, true);
+                if (goals > 0) Sfx.Play(Sound.Goal, 0.5f, 1f, true);
             }
             if (M.manOfTheMatch) Sfx.Play(Sound.StatUp, skipped ? 1.0f : 0.4f);
 
@@ -439,7 +438,7 @@ namespace RiseToGlory.Game
         void SetSpeed(int s, bool save = true)
         {
             speed = Mathf.Clamp(s, 0, MinutesPerSecond.Length - 1);
-            if (save) { PlayerPrefs.SetInt(SpeedKey, speed); PlayerPrefs.Save(); }
+            if (save) { Prefs.Current.tickerSpeed = speed; Prefs.Save(); }
             for (int i = 0; i < speedButtons.Count; i++)
                 Ui.SetPrimary(speedButtons[i], i == speed);
         }

@@ -241,6 +241,7 @@ namespace RiseToGlory.Core
         public string lastEventResult;
 
         public TrainingReport lastTraining = new TrainingReport();
+        public string lastFocusId;             // last training focus that wasn't rest or rehab (season sim repeats it)
         public MatchReport lastMatch = new MatchReport();
 
         public List<Offer> offers = new List<Offer>();

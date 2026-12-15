@@ -10,6 +10,7 @@ namespace RiseToGlory.Game
     {
         Career C => App.Career;
         CareerState S => C.S;
+        bool confirmSim;   // "Sim season" waits for a second click
 
         public override void Build(RectTransform root)
         {
@@ -241,6 +242,35 @@ namespace RiseToGlory.Game
                 case Phase.SeasonReview: BuildReview(main.transform); break;
                 case Phase.Retired: BuildRetired(main.transform); break;
             }
+            if (S.phase == Phase.Training || S.phase == Phase.Event || S.phase == Phase.Match)
+                SimSeasonButton(main.transform);
+        }
+
+        /// <summary>Plays out the rest of the season in one go and stops at the season review.</summary>
+        void SimSeasonButton(Transform main)
+        {
+            string tip = "Play out every remaining week: training repeats your last focus (resting when tired), " +
+                         "events take the first choice and matches skip the ticker. Stops at the season review, so offers stay your call.";
+            var b = Ui.Button(main, confirmSim ? "Sure? Click again to sim the rest of the season" : "Sim to end of season",
+                () =>
+                {
+                    if (!confirmSim) { confirmSim = true; App.Show(this); return; }
+                    int trophiesBefore = S.trophies.Count;
+                    C.SimulateRestOfSeason();
+                    Sfx.Play(Sound.FullTime, 0f, 1f, true);
+                    if (S.trophies.Count > trophiesBefore || S.phase == Phase.SeasonReview) Sfx.Play(Sound.Fanfare, 0.4f);
+                    App.Refresh();
+                },
+                confirmSim ? Ui.Bad : Ui.ButtonColor, 46, 18, tip, Sound.Select);
+            Ui.Size(b, -1, 46);
+        }
+
+        public override bool OnBack()
+        {
+            if (!confirmSim) return false;
+            confirmSim = false;
+            App.Show(this);
+            return true;
         }
 
         void BuildSeasonStrip(Transform parent)

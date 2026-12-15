@@ -2,6 +2,15 @@
   "stage": "Pre-alpha testing",
   "versions": [
     {
+      "version": "0.6.0",
+      "date": "2026-12-15",
+      "title": "Sim season",
+      "changes": [
+        "New \"Sim to end of season\" button on the hub: plays out every remaining week in one go and stops at the season review.",
+        "Simulated weeks repeat your last training focus, rest when you're tired and take the first choice in events."
+      ]
+    },
+    {
       "version": "0.5.0",
       "date": "2026-12-15",
       "title": "More academies, more leagues",

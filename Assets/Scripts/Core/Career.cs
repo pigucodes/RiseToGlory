@@ -288,6 +288,7 @@ namespace RiseToGlory.Core
             var p = S.player;
             int before = Overall;
             var rep = new TrainingReport { valid = true, focus = opt.name, overallBefore = before };
+            if (!opt.rest && !opt.rehab) S.lastFocusId = opt.id;
 
             if (opt.rest)
             {
@@ -326,6 +327,45 @@ namespace RiseToGlory.Core
                 S.phase = Phase.Event;
             }
             else S.phase = Phase.Match;
+        }
+
+        /// <summary>
+        /// Plays out every remaining week of the season without stopping: training repeats the player's last
+        /// focus (resting when tired, rehab when injured), events take their first choice, matches play
+        /// without a ticker. Stops at the season review so offers and contracts stay the player's decision.
+        /// Returns the number of weeks simulated.
+        /// </summary>
+        public int SimulateRestOfSeason()
+        {
+            int weeks = 0, guard = 0;
+            while (guard++ < 1000)
+            {
+                switch (S.phase)
+                {
+                    case Phase.Training:
+                        Train(AutoTrainingChoice());
+                        break;
+                    case Phase.Event:
+                        ResolveEvent(0);
+                        break;
+                    case Phase.Match:
+                        PlayMatch();
+                        weeks++;
+                        break;
+                    default:
+                        return weeks;   // season review or retired
+                }
+            }
+            return weeks;
+        }
+
+        string AutoTrainingChoice()
+        {
+            var options = TrainingOptions();
+            if (options.Count == 1) return options[0].id;                     // injured: rehab
+            if (S.player.fitness < 45) return "rest";
+            var last = options.FirstOrDefault(o => !o.rest && !o.rehab && o.id == S.lastFocusId);
+            return last?.id ?? "drills";
         }
 
         public void ResolveEvent(int choiceIndex)

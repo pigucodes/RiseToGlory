@@ -18,6 +18,10 @@ namespace RiseToGlory.Core
         public const string Card = "#E5484D";       // bad
         public const string Amber = "#E8A33D";      // warning
         public const string Ghost = "#17271F";      // secondary button fill
+
+        /// <summary>Attribute colour tiers. Deliberately never the signal colour, which is kept for actions.</summary>
+        public static string StatColour(int v) =>
+            v >= 80 ? Grass : v >= 70 ? "#A6D96A" : v >= 60 ? "#C9CFA0" : v >= 50 ? Amber : Card;
     }
 
     /// <summary>Colour maths that doesn't need the engine, so it can be tested headlessly.</summary>

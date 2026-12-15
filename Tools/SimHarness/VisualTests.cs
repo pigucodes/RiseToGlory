@@ -15,6 +15,7 @@ static class VisualTests
         PaletteContrast();
         ContrastKnownValues();
         StripeColourStaysVisible(dataDir);
+        StatColoursNeverUseSignal();
         Console.WriteLine(failures == 0 ? "VisualTests: all passed" : $"VisualTests: {failures} failure(s)");
         return failures == 0 ? 0 : 1;
     }
@@ -46,6 +47,17 @@ static class VisualTests
     {
         Check(Math.Abs(ColourMath.Contrast("#000000", "#FFFFFF") - 21) < 0.01, "black/white should be 21");
         Check(Math.Abs(ColourMath.Contrast("#777777", "#777777") - 1) < 0.01, "same colour should be 1");
+    }
+
+    // The signal yellow means "actionable / yours"; attribute tiers must never borrow it.
+    static void StatColoursNeverUseSignal()
+    {
+        for (int v = 1; v <= 99; v++)
+        {
+            var c = Palette.StatColour(v);
+            Check(!string.Equals(c, Palette.Signal, StringComparison.OrdinalIgnoreCase), $"stat {v} uses the signal colour");
+            Check(ColourMath.Contrast(c, Palette.Night) >= 4.5, $"stat {v} colour {c} unreadable on Night");
+        }
     }
 
     static void StripeColourStaysVisible(string dataDir)

@@ -155,7 +155,7 @@ namespace RiseToGlory.Game
                 "Low fitness hurts training, selection and match performance, and raises injury risk. Rest to recover.");
             Meter(card.transform, "Morale", p.morale, p.morale < 40 ? Ui.Bad : p.morale < 65 ? Ui.Warn : Ui.Good,
                 "Happy players develop faster. Playing time and good performances lift morale.");
-            Meter(card.transform, "Reputation", p.reputation, Ui.Accent,
+            Meter(card.transform, "Reputation", p.reputation, Ui.Text,
                 "How well known you are. Bigger clubs only come in for players with a reputation.");
             Ui.Label(card.transform, $"Form  <b><color={Ui.ColourTag(FormColour(p.form))}>{p.form:0.0}</color></b>" +
                 (p.injuryWeeks > 0 ? $"     <color={Ui.ColourTag(Ui.Bad)}>Injured: {p.injuryWeeks} wk</color>" : ""), 20);

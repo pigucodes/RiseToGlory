@@ -40,11 +40,7 @@ namespace RiseToGlory.Game
 
         public static Color StatColour(int v)
         {
-            if (v >= 80) return Good;
-            if (v >= 70) return Hex("#A6D96A");
-            if (v >= 60) return Accent;
-            if (v >= 50) return Warn;
-            return Bad;
+            return Hex(Palette.StatColour(v));
         }
 
         public static string ColourTag(Color c) => "#" + ColorUtility.ToHtmlStringRGB(c);
@@ -229,7 +225,8 @@ namespace RiseToGlory.Game
         /// <summary>Stretch a rect along one edge of its parent, outside the layout.</summary>
         public static void Pin(RectTransform rt, bool bottom = false, bool top = false, bool left = false, bool right = false, float thickness = 2)
         {
-            var le = rt.gameObject.AddComponent<LayoutElement>();
+            // Reuse any LayoutElement (e.g. from Size): a second one without ignoreLayout would keep it in the layout.
+            if (!rt.TryGetComponent<LayoutElement>(out var le)) le = rt.gameObject.AddComponent<LayoutElement>();
             le.ignoreLayout = true;
             if (top || bottom)
             {

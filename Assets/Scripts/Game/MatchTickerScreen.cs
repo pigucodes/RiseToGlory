@@ -150,6 +150,7 @@ namespace RiseToGlory.Game
             Ui.Size(mid, 280, 190);
             scoreLabel = Ui.Display(mid, "0 - 0", 110, Ui.Text, TextAlignmentOptions.Center, true, true);
             scoreLabel.enableAutoSizing = false;
+            scoreLabel.overflowMode = TextOverflowModes.Overflow;   // a fixed number must never be clipped away
             Ui.Size(scoreLabel, 280, 116);
             minuteLabel = Ui.Display(mid, "0'", 32, Ui.Accent, TextAlignmentOptions.Center, true, true);
             Ui.Size(minuteLabel, 280, 40);
@@ -193,6 +194,7 @@ namespace RiseToGlory.Game
             Ui.Size(Ui.Display(line, "Rating", 20, Ui.Muted), 90);
             ratingLabel = Ui.Display(line, "-", 72, Ui.Text, TextAlignmentOptions.Left, true, true);
             ratingLabel.enableAutoSizing = false;
+            ratingLabel.overflowMode = TextOverflowModes.Overflow;
             Ui.Size(ratingLabel, 160, 80);
             involvementLabel = Ui.Label(line, "", 22, Ui.Accent, FontStyles.Bold);
             Ui.Size(involvementLabel, -1, 80, 1);

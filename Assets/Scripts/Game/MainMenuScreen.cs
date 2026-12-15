@@ -32,7 +32,7 @@ namespace RiseToGlory.Game
                 string sub = save.status == RiseToGlory.Core.CareerStatus.Retired
                     ? $"{save.player.name} (retired)"
                     : $"{save.player.name}, {save.player.age}, {club?.shortName}";
-                Ui.Size(Ui.Button(holder, $"Continue  <size=18><alpha=#99>{sub}</alpha></size>", () => App.LoadCareer(), Ui.ButtonPrimary, 64, 26), 520);
+                Ui.Size(Ui.Button(holder, $"Continue  <size=18><alpha=#99>{sub}</size>", () => App.LoadCareer(), Ui.ButtonPrimary, 64, 26), 520);
             }
 
             string newLabel = confirmNew ? "Overwrite current save?  Click again to confirm" : "New Career";

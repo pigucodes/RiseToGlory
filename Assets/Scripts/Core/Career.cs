@@ -79,6 +79,18 @@ namespace RiseToGlory.Core
             return p;
         }
 
+        /// <summary>Secret careers: replace the rolled attributes with hand-picked ones (1-99). Potential is raised to at
+        /// least the new overall so the player can still develop, and the scouted range brackets it.</summary>
+        public static void ApplyCustomStats(PlayerState p, Attributes stats, int potential)
+        {
+            for (int i = 0; i < Ratings.StatCount; i++)
+                p.attributes.Set((Stat)i, Clamp(stats.Get((Stat)i), 1, 99));
+            int overall = Ratings.Overall(p.attributes, p.position);
+            p.potential = Clamp(Math.Max(potential, overall), 40, 99);
+            p.potentialLow = Clamp(p.potential - 3, 40, 99);
+            p.potentialHigh = Clamp(p.potential + 3, 40, 99);
+        }
+
         public static Career StartNew(GameDatabase db, PlayerState player, string academyClubId, int seasonYear, uint seed)
         {
             var s = new CareerState

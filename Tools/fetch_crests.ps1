@@ -40,7 +40,8 @@ foreach ($file in Get-ChildItem "$LeagueDir\*.json") {
         }
         $status = 'missing'; $bytes = 0
         if ($best -and $best.strBadge) {
-            $path = Join-Path $OutDir ($club.id + '.png')
+            $file = if ($club.id -match '^(CON|PRN|AUX|NUL|COM\d|LPT\d)$') { $club.id + '_' } else { $club.id }  # reserved Windows device names
+            $path = Join-Path $OutDir ($file + '.png')
             for ($try = 0; $try -lt 3; $try++) {
                 try { Invoke-WebRequest ($best.strBadge + '/small') -OutFile $path -UseBasicParsing -TimeoutSec 60; break } catch { Start-Sleep -Seconds 5 }
             }

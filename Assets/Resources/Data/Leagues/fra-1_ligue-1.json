@@ -14,7 +14,7 @@
   },
   "clubs": [
     { "id": "ANG", "name": "Angers SCO", "shortName": "Angers", "strength": 71, "reputation": 56, "academy": 66, "primaryColour": "#1A1A1A", "secondaryColour": "#FFFFFF", "crest": "ANG" },
-    { "id": "AUX", "name": "AJ Auxerre", "shortName": "Auxerre", "strength": 72, "reputation": 58, "academy": 76, "primaryColour": "#0E5FB4", "secondaryColour": "#FFFFFF", "crest": "AUX" },
+    { "id": "AUX", "name": "AJ Auxerre", "shortName": "Auxerre", "strength": 72, "reputation": 58, "academy": 76, "primaryColour": "#0E5FB4", "secondaryColour": "#FFFFFF", "crest": "AJA" },
     { "id": "BRS", "name": "Stade Brestois", "shortName": "Brest", "strength": 74, "reputation": 62, "academy": 64, "primaryColour": "#E30613", "secondaryColour": "#FFFFFF", "crest": "BRS" },
     { "id": "HAC", "name": "Le Havre AC", "shortName": "Le Havre", "strength": 71, "reputation": 56, "academy": 76, "primaryColour": "#1F3B73", "secondaryColour": "#8CC5EB", "crest": "HAC" },
     { "id": "RCL", "name": "RC Lens", "shortName": "Lens", "strength": 79, "reputation": 70, "academy": 80, "primaryColour": "#FFD200", "secondaryColour": "#D71920", "crest": "RCL" },

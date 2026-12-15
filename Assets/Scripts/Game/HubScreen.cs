@@ -16,6 +16,17 @@ namespace RiseToGlory.Game
             var page = Ui.Fill(Ui.Rect(root, "Hub"), 16);
             Ui.Column(page, 14);
 
+            // The current club's crest as a huge, barely-there watermark behind everything.
+            var crest = Ui.CrestSprite(C.Club);
+            if (crest != null)
+            {
+                var mark = Ui.Icon(page, crest, 620, new Color(1, 1, 1, 0.04f));
+                mark.GetComponent<UnityEngine.UI.LayoutElement>().ignoreLayout = true;
+                var mrt = mark.rectTransform;
+                mrt.anchorMin = mrt.anchorMax = new Vector2(0.47f, 0.46f);
+                mrt.sizeDelta = new Vector2(620, 620);
+            }
+
             BuildTopBar(page);
 
             var body = Ui.Rect(page, "Body");
@@ -33,24 +44,30 @@ namespace RiseToGlory.Game
         void BuildTopBar(Transform parent)
         {
             var club = C.Club;
-            var bar = Ui.Box(parent, Ui.PanelColor, "TopBar");
-            Ui.Row(bar, 18, 12);
-            Ui.Size(bar, -1, 74);
+            var bar = Ui.Box(parent, new Color(Ui.Bg.r, Ui.Bg.g, Ui.Bg.b, 0.85f), "TopBar");
+            Ui.Row(bar, 22, 12).padding = new RectOffset(18, 12, 10, 14);
+            Ui.Size(bar, -1, 84);
+            var stripe = Ui.KitStripe(bar.transform, club, 5);
+            Ui.Pin(stripe.rectTransform, bottom: true, thickness: 5);
 
-            Ui.Size(Ui.Label(bar.transform, "RISE TO GLORY", 28, Ui.Accent, FontStyles.Bold), 280);
+            Ui.Size(Ui.Display(bar.transform, "Rise to Glory", 34, Ui.Accent, TextAlignmentOptions.Left, true, true), 230);
+            Ui.Size(Ui.Box(bar.transform, new Color(Ui.Text.r, Ui.Text.g, Ui.Text.b, 0.18f), "Divider"), 1, 46);
 
-            var clubBox = Ui.Box(bar.transform, club != null ? Ui.Hex(club.primaryColour) : Ui.Panel2, "Club");
-            Ui.Row(clubBox, 0, 8, TextAnchor.MiddleCenter);
-            Ui.Size(clubBox, 420, 50);
-            var clubColour = club != null ? Ui.Hex(club.primaryColour) : Ui.Panel2;
-            string loan = string.IsNullOrEmpty(S.parentClubId) ? "" : $"  <size=16>(loan from {C.ClubName(S.parentClubId)})</size>";
-            if (club != null) Ui.Crest(clubBox.transform, club, 42);
-            Ui.Size(Ui.Label(clubBox.transform, $"<b>{C.TeamName(S.clubId)}</b>{loan}", 24, Ui.ReadableOn(clubColour), FontStyles.Normal, TextAlignmentOptions.Center), -1, -1, 1);
+            if (club != null) Ui.Crest(bar.transform, club, 54);
+            var clubCol = Ui.Rect(bar.transform, "Club");
+            Ui.Column(clubCol, 0, 0, TextAnchor.MiddleLeft);
+            Ui.Size(clubCol, 420);
+            Ui.Display(clubCol, C.TeamName(S.clubId), 32, Ui.Text, TextAlignmentOptions.Left, true, true);
+            Ui.Label(clubCol, string.IsNullOrEmpty(S.parentClubId) ? S.competitionName : $"On loan from {C.ClubName(S.parentClubId)}", 17, Ui.Muted);
 
             string when = S.phase == Phase.Retired ? "Retired"
-                : S.phase == Phase.SeasonReview ? $"{C.SeasonLabel}  ·  End of season"
-                : $"{C.SeasonLabel}  ·  Week {S.week + 1} of {S.rounds}";
-            Ui.Size(Ui.Label(bar.transform, $"{when}\n<size=18><color={Ui.ColourTag(Ui.Muted)}>{S.competitionName}</color></size>", 24), -1, -1, 1);
+                : S.phase == Phase.SeasonReview ? "End of season"
+                : $"Week {S.week + 1} <color={Ui.ColourTag(Ui.Muted)}>of {S.rounds}</color>";
+            var whenCol = Ui.Rect(bar.transform, "When");
+            Ui.Column(whenCol, 0, 0, TextAnchor.MiddleRight);
+            Ui.Size(whenCol, -1, -1, 1);
+            Ui.Display(whenCol, when, 30, Ui.Text, TextAlignmentOptions.Right);
+            Ui.Label(whenCol, $"Season {C.SeasonLabel}", 17, Ui.Muted, FontStyles.Normal, TextAlignmentOptions.Right);
 
             string cabinet = S.trophies.Count > 0 ? $"Trophies ({S.trophies.Count})" : "Trophies";
             Ui.Size(Ui.Button(bar.transform, cabinet, App.ShowTrophies, Ui.ButtonColor, 50, 20, "Open your trophy cabinet  (T)", Sound.Select), 190);
@@ -69,27 +86,53 @@ namespace RiseToGlory.Game
         {
             var p = S.player;
             var card = Ui.Panel(parent, "PlayerCard", null, 10, 20);
+            card.GetComponent<UnityEngine.UI.VerticalLayoutGroup>().padding.left = 26;
             Ui.Size(card, 440, -1, 0, 1);
+            var stripe = Ui.KitStripe(card.transform, C.Club, 6, true);
+            Ui.Pin(stripe.rectTransform, left: true, thickness: 6);
 
             var top = Ui.Rect(card.transform, "Top");
-            Ui.Row(top, 16);
-            var ovrBox = Ui.Box(top, Ui.Panel2, "Ovr");
-            Ui.Column(ovrBox, 0, 8, TextAnchor.MiddleCenter);
-            Ui.Size(ovrBox, 120, 120);
-            Ui.Label(ovrBox.transform, $"{C.Overall}", 60, Ui.Accent, FontStyles.Bold, TextAlignmentOptions.Center);
-            Ui.Label(ovrBox.transform, p.position.ToString(), 20, Ui.Muted, FontStyles.Bold, TextAlignmentOptions.Center);
+            Ui.Row(top, 18);
+
+            // The big overall, with the position on an angled tab in the corner.
+            var ovrBox = Ui.Box(top, new Color(Ui.Bg.r, Ui.Bg.g, Ui.Bg.b, 0.9f), "Ovr");
+            Ui.Column(ovrBox, 0, 0, TextAnchor.MiddleCenter);
+            Ui.Size(ovrBox, 132, 132);
+            var ovrEdge = Ui.Box(ovrBox.transform, new Color(Ui.Text.r, Ui.Text.g, Ui.Text.b, 0.25f), "Edge");
+            ovrEdge.raycastTarget = false;
+            Ui.Pin(ovrEdge.rectTransform, bottom: true, thickness: 2);
+            var ovr = Ui.Display(ovrBox.transform, $"{C.Overall}", 92, Ui.Accent, TextAlignmentOptions.Center, true, true);
+            ovr.characterSpacing = -2;
+            if (lastStateShown == S && lastOverallShown > 0 && C.Overall != lastOverallShown)
+            {
+                var up = ovr.gameObject.AddComponent<CountUp>();
+                up.label = ovr; up.from = lastOverallShown; up.to = C.Overall;
+            }
+            lastOverallShown = C.Overall;
+            lastStateShown = S;
+            var posTab = Ui.Box(ovrBox.transform, Ui.Text, "Position");
+            posTab.sprite = Art.CutBoth();
+            posTab.type = UnityEngine.UI.Image.Type.Sliced;
+            posTab.raycastTarget = false;
+            posTab.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().ignoreLayout = true;
+            var prt = posTab.rectTransform;
+            prt.anchorMin = prt.anchorMax = prt.pivot = new Vector2(1, 1);
+            prt.sizeDelta = new Vector2(66, 26);
+            prt.anchoredPosition = new Vector2(10, 10);
+            var posLabel = Ui.Display(posTab.transform, p.position.ToString(), 18, Ui.Ink, TextAlignmentOptions.Center, true, true);
+            Ui.Fill(posLabel.rectTransform);
             ovrBox.gameObject.AddComponent<Tooltip>().text = "Overall rating. Calculated from your attributes, weighted by position.";
 
             var infoCol = Ui.Rect(top, "Info");
-            Ui.Column(infoCol, 2);
-            Ui.Size(infoCol, -1, -1, 1);
-            Ui.Label(infoCol, $"<b>{p.name}</b>", 28);
-            Ui.Label(infoCol, Ratings.PositionName(p.position), 20);
+            Ui.Column(infoCol, 2, 0, TextAnchor.MiddleLeft);
+            Ui.Size(infoCol, -1, 132, 1);
+            Ui.Display(infoCol, p.name, 34, Ui.Text, TextAlignmentOptions.Left, true, true);
+            Ui.Label(infoCol, Ratings.PositionName(p.position), 19, Ui.Muted);
             var nationRow = Ui.Rect(infoCol, "Nation");
             Ui.Row(nationRow, 8);
             Ui.Flag(nationRow, Ui.FlagSprite(App.Db.FlagCode(p.nation)), 20);
-            Ui.Size(Ui.Label(nationRow, $"<color={Ui.ColourTag(Ui.Muted)}>{p.nation}  ·  Age {p.age}</color>", 20), -1, -1, 1);
-            Ui.Label(infoCol, $"Potential <color={Ui.ColourTag(Ui.Accent)}>{p.potentialLow}-{p.potentialHigh}</color>", 20);
+            Ui.Size(Ui.Label(nationRow, $"{p.nation}  <color={Ui.ColourTag(Ui.Muted)}>·  Age {p.age}</color>", 19), -1, -1, 1);
+            Ui.Label(infoCol, $"<color={Ui.ColourTag(Ui.Muted)}>Potential</color>  <b>{p.potentialLow}-{p.potentialHigh}</b>", 19);
 
             Section(card.transform, "Attributes");
             foreach (var s in Ratings.FaceStats(p.position))
@@ -124,10 +167,14 @@ namespace RiseToGlory.Game
                 $"<color={Ui.ColourTag(Ui.Muted)}>{k.role}  ·  £{k.wage:N0}/wk  ·  until {k.endYear + 1}</color>", 19);
         }
 
+        // So the overall counts up when it has changed since the hub was last shown (same career only).
+        static int lastOverallShown;
+        static CareerState lastStateShown;
+
         static void Section(Transform parent, string title)
         {
-            var t = Ui.Label(parent, title.ToUpperInvariant(), 16, Ui.Muted, FontStyles.Bold);
-            t.margin = new Vector4(0, 8, 0, 0);
+            var h = Ui.Header(parent, title, null, Ui.Text, 17);
+            h.GetComponent<UnityEngine.UI.VerticalLayoutGroup>().padding.top = 8;
         }
 
         static void Meter(Transform parent, string name, int value, Color colour, string tip)
@@ -169,7 +216,10 @@ namespace RiseToGlory.Game
         void BuildSeasonStrip(Transform parent)
         {
             var st = S.season;
-            var strip = Ui.Box(parent, Ui.PanelColor, "SeasonStats");
+            var strip = Ui.Box(parent, new Color(Ui.Bg.r, Ui.Bg.g, Ui.Bg.b, 0.85f), "SeasonStats");
+            var rule = Ui.Box(strip.transform, new Color(Ui.Text.r, Ui.Text.g, Ui.Text.b, 0.22f), "Rule");
+            rule.raycastTarget = false;
+            Ui.Pin(rule.rectTransform, bottom: true, thickness: 1);
             var row = Ui.Row(strip, 0, 10);
             row.childForceExpandWidth = true;
             Ui.Size(strip, -1, 84);
@@ -186,8 +236,8 @@ namespace RiseToGlory.Game
         {
             var col = Ui.Rect(parent, name);
             Ui.Column(col, 0, 0, TextAnchor.MiddleCenter);
-            Ui.Label(col, value, 30, Ui.Text, FontStyles.Bold, TextAlignmentOptions.Center);
-            Ui.Label(col, name, 16, Ui.Muted, FontStyles.Normal, TextAlignmentOptions.Center);
+            Ui.Display(col, value, 40, Ui.Text, TextAlignmentOptions.Center, true, true);
+            Ui.Display(col, name, 15, Ui.Muted, TextAlignmentOptions.Center);
         }
 
         void BuildTraining(Transform main)
@@ -199,7 +249,7 @@ namespace RiseToGlory.Game
 
             if (S.lastMatch.valid) MatchCard(main, S.lastMatch);
 
-            Ui.Label(main, "Choose this week's training", 22, Ui.Text, FontStyles.Bold);
+            Ui.Header(main, "Training", "Choose this week's session", Ui.Text, 20);
             var opts = C.TrainingOptions();
             var grid = Ui.Rect(main, "Options");
             var g = grid.gameObject.AddComponent<UnityEngine.UI.GridLayoutGroup>();
@@ -214,7 +264,7 @@ namespace RiseToGlory.Game
                 string stats = o.stats.Length > 0 ? string.Join(", ", o.stats.Select(s => Ratings.Name(s, S.player.position))) : "";
                 string tip = $"<b>{o.name}</b>\n{o.description}" + (stats.Length > 0 ? $"\nImproves: {stats}" : "") + (o.fitnessCost > 0 ? $"\nFitness cost: {o.fitnessCost}" : "");
                 var colour = o.rest || o.rehab ? Ui.Panel3 : Ui.ButtonColor;
-                Ui.Button(grid, $"<size=16><color={Ui.ColourTag(Ui.Muted)}>[{i + 1}]</color></size>  {o.name}" + (stats.Length > 0 && stats.Length < 40 ? $"\n<size=16><color={Ui.ColourTag(Ui.Muted)}>{stats}</color></size>" : ""),
+                Ui.Button(grid, $"<size=17><b><color={Ui.ColourTag(Ui.Accent)}>{i + 1}</color></b></size>   {o.name}" + (stats.Length > 0 && stats.Length < 40 ? $"\n<size=16><color={Ui.ColourTag(Ui.Muted)}>{stats}</color></size>" : ""),
                     () => DoTrain(o.id), colour, 74, 21, tip);
             }
 
@@ -231,7 +281,7 @@ namespace RiseToGlory.Game
             if (e == null) { C.ResolveEvent(0); App.Refresh(); return; }
 
             var box = Ui.Panel(main, "Event", Ui.Panel2, 12, 22);
-            Ui.Label(box.transform, e.title, 30, Ui.Accent, FontStyles.Bold);
+            Ui.Display(box.transform, e.title, 36, Ui.Text, TextAlignmentOptions.Left, true, true);
             Ui.Label(box.transform, e.text, 22);
             for (int i = 0; i < e.choices.Count; i++)
             {
@@ -256,7 +306,7 @@ namespace RiseToGlory.Game
             string label = nm == null ? "Continue  (Space)"
                 : nm.cup ? $"Play {nm.competition} {nm.round} vs {C.TeamName(nm.home == S.clubId ? nm.away : nm.home)}  (Space)"
                 : $"Play match vs {C.TeamName(nm.home == S.clubId ? nm.away : nm.home)}  (Space)";
-            Ui.Button(main, label, DoMatch, nm != null && nm.cup ? Ui.Hex("#8957E5") : Ui.ButtonPrimary, 70, 26);
+            Ui.Button(main, label, DoMatch, Ui.ButtonPrimary, 74, 28);
         }
 
         static string CompetitionTag(Career.UpcomingMatch nm)
@@ -369,7 +419,7 @@ namespace RiseToGlory.Game
 
         static void Heading(Transform parent, string title, string sub)
         {
-            Ui.Label(parent, title, 32, Ui.Text, FontStyles.Bold);
+            Ui.Display(parent, title, 40, Ui.Text, TextAlignmentOptions.Left, true, true);
             if (!string.IsNullOrEmpty(sub)) Ui.Label(parent, sub, 20, Ui.Muted);
         }
 
@@ -379,7 +429,7 @@ namespace RiseToGlory.Game
         {
             var panel = Ui.Panel(parent, "Table", null, 4, 18);
             Ui.Size(panel, 500, -1, 0, 1);
-            Ui.Label(panel.transform, S.competitionName, 24, Ui.Text, FontStyles.Bold);
+            Ui.Header(panel.transform, S.competitionName, null, Ui.Text, 20);
 
             var header = Ui.Rect(panel.transform, "Header");
             TableRowLayout(header, "#", "Team", "P", "GD", "Pts", Ui.Muted, 17, false, null, true);
@@ -390,7 +440,13 @@ namespace RiseToGlory.Game
             {
                 var r = table[i];
                 bool me = r.clubId == S.clubId;
-                var rowBox = Ui.Box(list, me ? Ui.Panel3 : (i % 2 == 0 ? Ui.PanelColor : Ui.Panel2), r.clubId);
+                var rowBox = Ui.Box(list, me ? Ui.Panel2 : new Color(1, 1, 1, i % 2 == 0 ? 0.025f : 0f), r.clubId);
+                if (me)
+                {
+                    var edge = Ui.Box(rowBox.transform, Ui.Accent, "You");
+                    edge.raycastTarget = false;
+                    Ui.Pin(edge.rectTransform, left: true, thickness: 4);
+                }
                 TableRowLayout(rowBox.transform, $"{i + 1}", C.ClubName(r.clubId), $"{r.played}", $"{r.goalsFor - r.goalsAgainst:+0;-0;0}", $"{r.points}", me ? Ui.Accent : Ui.Text, 19, me, App.Db.Club(r.clubId), true);
             }
 
@@ -421,16 +477,20 @@ namespace RiseToGlory.Game
             var g = Ui.Row(row.GetComponent<RectTransform>(), 6, 4);
             g.padding = new RectOffset(8, 8, 4, 4);
             var style = bold ? FontStyles.Bold : FontStyles.Normal;
-            Ui.Size(Ui.Label(row, pos, size, colour, style, TextAlignmentOptions.Center), 34);
+            float num = size * 1.15f;   // scoreboard numbers in the condensed face
+            Ui.Size(Ui.Display(row, pos, num, bold ? colour : Ui.Muted, TextAlignmentOptions.Center), 34);
             if (crestColumn)
             {
                 if (club != null) Ui.Crest(row, club, 24);
                 else Ui.Size(Ui.Rect(row, "NoCrest"), 24, 24);
             }
-            Ui.Size(Ui.Label(row, team, size, colour, style), -1, -1, 1);
-            Ui.Size(Ui.Label(row, p, size, colour, style, TextAlignmentOptions.Center), 40);
-            Ui.Size(Ui.Label(row, gd, size, colour, style, TextAlignmentOptions.Center), 50);
-            Ui.Size(Ui.Label(row, pts, size, colour, FontStyles.Bold, TextAlignmentOptions.Center), 50);
+            var name = Ui.Label(row, team, size, colour, style);
+            name.textWrappingMode = TextWrappingModes.NoWrap;
+            name.overflowMode = TextOverflowModes.Ellipsis;
+            Ui.Size(name, -1, -1, 1);
+            Ui.Size(Ui.Display(row, p, num, colour, TextAlignmentOptions.Center), 40);
+            Ui.Size(Ui.Display(row, gd, num, colour, TextAlignmentOptions.Center), 50);
+            Ui.Size(Ui.Display(row, pts, num, colour, TextAlignmentOptions.Center, true, true), 50);
         }
 
         // ------------------------------------------------------------------ actions (mouse and keyboard)

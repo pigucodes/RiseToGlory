@@ -779,9 +779,7 @@ namespace RiseToGlory.Core
             int wanted = expiring ? 3 : (rec.averageRating >= 7.0f ? 2 : rec.averageRating >= 6.6f ? 1 : 0) + (startShare < 0.3f ? 1 : 0);
             if (wanted > 0)
             {
-                var targets = Db.AllClubs
-                    .Where(c => c.id != club.id && c.strength >= ovr - 5 && c.strength <= ovr + 3 && c.reputation <= p.reputation + 45)
-                    .ToList();
+                var targets = TransferTargets(Db.AllClubs, club.id, ovr, p.reputation).ToList();
                 rng.Shuffle(targets);
                 foreach (var t in targets.Take(wanted))
                 {
@@ -815,6 +813,18 @@ namespace RiseToGlory.Core
             }
 
             if (p.age >= 32) S.offers.Add(new Offer { type = OfferType.Retire, headline = "Retire", detail = "End your career on your own terms." });
+        }
+
+        /// <summary>Clubs that would bid for a professional: roughly your level, and not too famous for you.</summary>
+        public static IEnumerable<ClubData> TransferTargets(IEnumerable<ClubData> clubs, string currentClubId, int ovr, int reputation)
+        {
+            var list = clubs as IList<ClubData> ?? clubs.ToList();
+            int best = list.Count > 0 ? list.Max(c => c.strength) : 0;
+            // Once you're better than the clubs, the strongest ones are your level: never ask for a club that doesn't exist.
+            int lower = Math.Min(ovr - 5, best - 6);
+            // Ability speaks for itself: an elite player is known to the big clubs even before the headlines catch up.
+            int standing = Math.Max(reputation, (ovr - 60) * 2);
+            return list.Where(c => c.id != currentClubId && c.strength >= lower && c.strength <= ovr + 3 && c.reputation <= standing + 45);
         }
 
         void Release(string reason)

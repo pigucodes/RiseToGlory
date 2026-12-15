@@ -17,7 +17,8 @@ static class Program
         {
             int visual = VisualTests.Run(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Assets", "Resources", "Data")));
             int menu = MenuTests.Run();
-            return visual | menu;
+            int offers = OfferTests.Run(LoadDb(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Assets", "Resources", "Data"))));
+            return visual | menu | offers;
         }
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;
@@ -159,7 +160,7 @@ static class Program
         career = new Career(db, copy);
     }
 
-    static GameDatabase LoadDb(string dir)
+    internal static GameDatabase LoadDb(string dir)
     {
         var leagues = Directory.GetFiles(Path.Combine(dir, "Leagues"), "*.json")
             .Select(f => JsonSerializer.Deserialize<LeagueFile>(File.ReadAllText(f), Json)).ToList();

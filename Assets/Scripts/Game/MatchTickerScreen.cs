@@ -73,12 +73,20 @@ namespace RiseToGlory.Game
             page.gameObject.AddComponent<ScreenTicker>().onTick = Tick;
 
             // Header: competition and speed controls
-            var bar = Ui.Box(page, Ui.PanelColor, "TopBar");
-            Ui.Row(bar, 14, 12);
+            var bar = Ui.Box(page, new Color(Ui.Bg.r, Ui.Bg.g, Ui.Bg.b, 0.85f), "TopBar");
+            Ui.Row(bar, 14, 12).padding = new RectOffset(18, 12, 12, 12);
             Ui.Size(bar, -1, 74);
-            string comp = m.cup ? $"{m.competition}  ·  {m.cupRound}" : $"{m.competition}  ·  Matchday {m.leagueRound + 1}";
-            Ui.Size(Ui.Label(bar.transform, $"<color={Ui.ColourTag(Ui.Accent)}><b>LIVE</b></color>   {comp}", 26), -1, -1, 1);
-            Ui.Size(Ui.Label(bar.transform, "Speed", 18, Ui.Muted), 70);
+            var rule = Ui.Box(bar.transform, new Color(Ui.Text.r, Ui.Text.g, Ui.Text.b, 0.22f), "Rule");
+            rule.raycastTarget = false;
+            Ui.Pin(rule.rectTransform, bottom: true, thickness: 1);
+            var live = Ui.Box(bar.transform, Ui.Bad, "Live");
+            live.sprite = Art.CutBoth();
+            live.type = Image.Type.Sliced;
+            Ui.Size(live, 86, 34);
+            Ui.Fill(Ui.Display(live.transform, "Live", 22, Ui.Text, TextAlignmentOptions.Center, true, true).rectTransform);
+            string comp = m.cup ? $"{m.competition}  <color={Ui.ColourTag(Ui.Muted)}>{m.cupRound}</color>" : $"{m.competition}  <color={Ui.ColourTag(Ui.Muted)}>Matchday {m.leagueRound + 1}</color>";
+            Ui.Size(Ui.Display(bar.transform, comp, 30, Ui.Text), -1, -1, 1);
+            Ui.Size(Ui.Display(bar.transform, "Speed", 18, Ui.Muted, TextAlignmentOptions.Right), 70);
             string[] names = { "Normal", "Fast", "Very fast" };
             for (int i = 0; i < names.Length; i++)
             {
@@ -99,7 +107,7 @@ namespace RiseToGlory.Game
 
             var feedPanel = Ui.Panel(body, "Feed", null, 8, 18);
             Ui.Size(feedPanel, -1, -1, 1, 1);
-            Ui.Label(feedPanel.transform, "Match feed", 22, Ui.Text, FontStyles.Bold);
+            Ui.Header(feedPanel.transform, "Match feed", null, Ui.Text, 20);
             feed = Ui.Scroll(feedPanel.transform, 6);
             Ui.Size(feed.parent.parent, -1, -1, 1, 1);
 
@@ -118,22 +126,32 @@ namespace RiseToGlory.Game
 
         void BuildScoreboard(Transform parent, MatchReport m)
         {
-            var board = Ui.Box(parent, Ui.Panel2, "Scoreboard");
+            // A stadium scoreboard: dark board, chalk frame (which flashes on goals), condensed numbers.
+            var board = Ui.Box(parent, new Color(0.02f, 0.035f, 0.028f, 0.96f), "Scoreboard");
             var r = Ui.Row(board, 24, 16, TextAnchor.MiddleCenter);
             r.childForceExpandWidth = false;
             Ui.Size(board, -1, 220);
+            boardFrame.Clear();
+            foreach (var side in new[] { 0, 1, 2, 3 })
+            {
+                var f = Ui.Box(board.transform, FrameColour, "Frame");
+                f.raycastTarget = false;
+                Ui.Pin(f.rectTransform, top: side == 0, bottom: side == 1, left: side == 2, right: side == 3, thickness: 2);
+                boardFrame.Add(f);
+            }
 
             var home = App.Db.Club(m.homeId);
             var away = App.Db.Club(m.awayId);
             Ui.Crest(board.transform, home, 130);
-            Ui.Size(Ui.Label(board.transform, $"<b>{C.TeamName(m.homeId)}</b>", 38, Ui.Text, FontStyles.Normal, TextAlignmentOptions.Right), 470, 120);
+            TeamName(board.transform, home, C.TeamName(m.homeId), TextAlignmentOptions.Right);
 
             var mid = Ui.Rect(board.transform, "Centre");
             Ui.Column(mid, 4, 0, TextAnchor.MiddleCenter);
             Ui.Size(mid, 280, 190);
-            scoreLabel = Ui.Label(mid, "0 - 0", 92, Ui.Text, FontStyles.Bold, TextAlignmentOptions.Center);
-            Ui.Size(scoreLabel, 280, 110);
-            minuteLabel = Ui.Label(mid, "0'", 30, Ui.Accent, FontStyles.Bold, TextAlignmentOptions.Center);
+            scoreLabel = Ui.Display(mid, "0 - 0", 110, Ui.Text, TextAlignmentOptions.Center, true, true);
+            scoreLabel.enableAutoSizing = false;
+            Ui.Size(scoreLabel, 280, 116);
+            minuteLabel = Ui.Display(mid, "0'", 32, Ui.Accent, TextAlignmentOptions.Center, true, true);
             Ui.Size(minuteLabel, 280, 40);
             var track = Ui.Box(mid, Ui.Panel3, "Progress");
             Ui.Size(track, 260, 8);
@@ -142,21 +160,39 @@ namespace RiseToGlory.Game
             progressFill.anchorMax = new Vector2(0, 1);
             progressFill.offsetMin = progressFill.offsetMax = Vector2.zero;
 
-            Ui.Size(Ui.Label(board.transform, $"<b>{C.TeamName(m.awayId)}</b>", 38, Ui.Text, FontStyles.Normal, TextAlignmentOptions.Left), 470, 120);
+            TeamName(board.transform, away, C.TeamName(m.awayId), TextAlignmentOptions.Left);
             Ui.Crest(board.transform, away, 130);
+        }
+
+        static readonly Color FrameColour = new Color(0.93f, 0.95f, 0.92f, 0.3f);
+        readonly List<Image> boardFrame = new List<Image>();
+        Color flashColour = Color.white;
+
+        /// <summary>Team name on the scoreboard with the club's kit stripe under it. Long names shrink to fit.</summary>
+        static void TeamName(Transform board, RiseToGlory.Core.ClubData club, string name, TextAlignmentOptions align)
+        {
+            var col = Ui.Rect(board, "Team");
+            Ui.Column(col, 8, 0, align == TextAlignmentOptions.Right ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft);
+            Ui.Size(col, 470, 120);
+            Ui.Size(Ui.Display(col, name, 44, Ui.Text, align, true, true), 470, 56);
+            var stripeRow = Ui.Rect(col, "StripeRow");
+            Ui.Row(stripeRow, 0, 0, align == TextAlignmentOptions.Right ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft);
+            Ui.Size(stripeRow, 470, 6);
+            Ui.Size(Ui.KitStripe(stripeRow, club, 6), 120, 6);
         }
 
         void BuildPlayerPanel(Transform parent, MatchReport m)
         {
             var panel = Ui.Panel(parent, "You", null, 6, 18);
             var p = C.S.player;
-            Ui.Label(panel.transform, $"<b>{p.name}</b>  <color={Ui.ColourTag(Ui.Muted)}>{Ratings.PositionName(p.position)}</color>", 22);
+            Ui.Header(panel.transform, p.name, Ratings.PositionName(p.position), Ui.Accent, 20);
             statusLabel = Ui.Label(panel.transform, StatusText(0), 19, Ui.Muted);
             var line = Ui.Rect(panel.transform, "RatingRow");
             Ui.Row(line, 12, 0);
             Ui.Size(line, -1, 80);
-            Ui.Size(Ui.Label(line, "Rating", 20, Ui.Muted), 90);
-            ratingLabel = Ui.Label(line, "-", 64, Ui.Text, FontStyles.Bold);
+            Ui.Size(Ui.Display(line, "Rating", 20, Ui.Muted), 90);
+            ratingLabel = Ui.Display(line, "-", 72, Ui.Text, TextAlignmentOptions.Left, true, true);
+            ratingLabel.enableAutoSizing = false;
             Ui.Size(ratingLabel, 160, 80);
             involvementLabel = Ui.Label(line, "", 22, Ui.Accent, FontStyles.Bold);
             Ui.Size(involvementLabel, -1, 80, 1);
@@ -166,7 +202,7 @@ namespace RiseToGlory.Game
         {
             var panel = Ui.Panel(parent, "Elsewhere", null, 6, 18);
             Ui.Size(panel, -1, -1, 1, 1);
-            Ui.Label(panel.transform, "Elsewhere", 22, Ui.Text, FontStyles.Bold);
+            Ui.Header(panel.transform, "Elsewhere", null, Ui.Text, 20);
 
             if (m.leagueRound < 0)
             {
@@ -237,11 +273,13 @@ namespace RiseToGlory.Game
                 : Ui.Muted;
             bool bold = t.kind == TickKind.Goal || t.kind == TickKind.FullTime || t.kind == TickKind.Penalties || t.mine;
             string minute = t.kind == TickKind.Penalties ? "PENS" : $"{t.minute}'";
+            string pad = new string(' ', Mathf.Max(1, 6 - minute.Length));   // fixed-width minute column
+            minute = $"<color={Ui.ColourTag(t.kind == TickKind.Goal ? colour : Ui.Muted)}>{minute}</color>";
             string score = t.kind == TickKind.Goal ? $"  <color={Ui.ColourTag(Ui.Muted)}>({t.home}-{t.away})</color>" : "";
-            var label = Ui.Label(feed, $"<mspace=0.6em>{minute,-5}</mspace> {(bold ? "<b>" : "")}{t.text}{(bold ? "</b>" : "")}{score}", t.kind == TickKind.Goal ? 22 : 19, colour);
+            var label = Ui.Label(feed, $"<mspace=0.6em>{minute}{pad}</mspace>{(bold ? "<b>" : "")}{t.text}{(bold ? "</b>" : "")}{score}", t.kind == TickKind.Goal ? 22 : 19, colour);
             label.transform.SetAsFirstSibling();
 
-            if (t.kind == TickKind.Goal) punch = 1f;
+            if (t.kind == TickKind.Goal) { punch = 1f; flashColour = t.forUs ? Ui.Good : Ui.Bad; }
             if (t.mine && t.kind == TickKind.Goal && t.forUs)
             {
                 if (t.text.Contains("YOU SCORE")) goals++; else assists++;
@@ -280,7 +318,7 @@ namespace RiseToGlory.Game
             }
         }
 
-        void UpdateScore(int h, int a) => scoreLabel.text = $"{h} - {a}";
+        void UpdateScore(int h, int a) => scoreLabel.text = $"<mspace=0.55em>{h}</mspace><color={Ui.ColourTag(Ui.Muted)}>-</color><mspace=0.55em>{a}</mspace>";
 
         void UpdateRating(float r)
         {
@@ -346,10 +384,16 @@ namespace RiseToGlory.Game
 
         void Punch(float dt)
         {
-            if (punch <= 0) { scoreLabel.transform.localScale = Vector3.one; return; }
+            if (punch <= 0) { scoreLabel.transform.localScale = Vector3.one; SetFrame(FrameColour); return; }
             punch = Mathf.Max(0, punch - dt * 2.5f);
             float s = 1f + 0.25f * Mathf.Sin(punch * Mathf.PI);
             scoreLabel.transform.localScale = new Vector3(s, s, 1);
+            SetFrame(Color.Lerp(FrameColour, flashColour, Mathf.Clamp01(punch * 1.5f)));
+        }
+
+        void SetFrame(Color c)
+        {
+            foreach (var f in boardFrame) if (f != null) f.color = c;
         }
 
         // ------------------------------------------------------------------ end of match
@@ -378,7 +422,7 @@ namespace RiseToGlory.Game
             summary.transform.SetAsFirstSibling();
 
             mainButtonLabel.text = seasonEnded ? "Continue to the season review  (Space)" : "Continue  (Space)";
-            if (mainButton.targetGraphic is Image img) img.color = Ui.ButtonPrimary;
+            Ui.SetPrimary(mainButton, true);
         }
 
         void OnMain()
@@ -395,7 +439,7 @@ namespace RiseToGlory.Game
             speed = Mathf.Clamp(s, 0, MinutesPerSecond.Length - 1);
             if (save) { PlayerPrefs.SetInt(SpeedKey, speed); PlayerPrefs.Save(); }
             for (int i = 0; i < speedButtons.Count; i++)
-                if (speedButtons[i].targetGraphic is Image img) img.color = i == speed ? Ui.ButtonPrimary : Ui.ButtonColor;
+                Ui.SetPrimary(speedButtons[i], i == speed);
         }
 
         public override bool OnContinue()

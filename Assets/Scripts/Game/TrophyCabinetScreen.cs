@@ -11,9 +11,9 @@ namespace RiseToGlory.Game
     public class TrophyCabinetScreen : ScreenBase
     {
         const int PerShelf = 6;
-        static readonly Color Wood = Ui.Hex("#5A3E2B");
-        static readonly Color WoodEdge = Ui.Hex("#3B2819");
-        static readonly Color Backboard = Ui.Hex("#11161D");
+        static readonly Color Wood = Ui.Hex("#4A3322");
+        static readonly Color WoodEdge = Ui.Hex("#2A1C12");
+        static readonly Color Backboard = Ui.Hex("#07100B");
 
         Career C => App.Career;
         CareerState S => C.S;
@@ -32,15 +32,21 @@ namespace RiseToGlory.Game
             Ui.Column(page, 14);
 
             // Top bar
-            var bar = Ui.Box(page, Ui.PanelColor, "TopBar");
-            Ui.Row(bar, 18, 12);
-            Ui.Size(bar, -1, 74);
-            Ui.Size(Ui.Label(bar.transform, "TROPHY CABINET", 28, Ui.Accent, FontStyles.Bold), 320);
+            var bar = Ui.Box(page, new Color(Ui.Bg.r, Ui.Bg.g, Ui.Bg.b, 0.85f), "TopBar");
+            Ui.Row(bar, 18, 12).padding = new RectOffset(18, 12, 12, 14);
+            Ui.Size(bar, -1, 84);
+            var stripe = Ui.KitStripe(bar.transform, C.Club, 5);
+            Ui.Pin(stripe.rectTransform, bottom: true, thickness: 5);
+            Ui.Size(Ui.Display(bar.transform, "Trophy Cabinet", 38, Ui.Accent, TextAlignmentOptions.Left, true, true), 320);
             int senior = S.trophies.Count(t => t.kind != "youth");
             int youth = S.trophies.Count - senior;
             string sub = S.trophies.Count == 0 ? "Nothing yet. Every legend starts somewhere."
                 : $"{senior} senior trophies" + (youth > 0 ? $"  ·  {youth} youth titles" : "");
-            Ui.Size(Ui.Label(bar.transform, $"{S.player.name}\n<size=18><color={Ui.ColourTag(Ui.Muted)}>{sub}</color></size>", 24), -1, -1, 1);
+            var who = Ui.Rect(bar.transform, "Who");
+            Ui.Column(who, 0, 0, TextAnchor.MiddleLeft);
+            Ui.Size(who, -1, -1, 1);
+            Ui.Display(who, S.player.name, 30, Ui.Text, TextAlignmentOptions.Left, true, true);
+            Ui.Label(who, sub, 17, Ui.Muted);
             Ui.Size(Ui.Button(bar.transform, "Back  (Esc)", Back, Ui.ButtonColor, 50, 20, null, Sound.Back), 200);
 
             var scroll = Ui.Scroll(page, 18);
@@ -76,7 +82,7 @@ namespace RiseToGlory.Game
             var missing = C.WinnableTrophies().Where(t => !won.Contains(t.Key)).ToList();
             if (missing.Count > 0)
             {
-                Ui.Label(scroll, "Still to win", 22, Ui.Muted, FontStyles.Bold);
+                Ui.Header(scroll, "Still to win", null, Ui.Text, 20);
                 var row = Ui.Rect(scroll, "Missing");
                 var grid = row.gameObject.AddComponent<GridLayoutGroup>();
                 grid.cellSize = new Vector2(170, 196);
@@ -101,6 +107,13 @@ namespace RiseToGlory.Game
             Ui.Column(shelf, 0, 0);
             Ui.Size(shelf, -1, 390);
 
+            // A floodlight pooling down onto the shelf from above.
+            var glow = Ui.Box(shelf.transform, new Color(1f, 0.97f, 0.85f, 0.10f), "Floodlight");
+            glow.sprite = Art.Glow();
+            glow.raycastTarget = false;
+            glow.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            Ui.Fill(glow.rectTransform);
+
             var row = Ui.Rect(shelf.transform, "Items");
             var h = Ui.Row(row, 16, 0, TextAnchor.LowerCenter);
             h.padding = new RectOffset(24, 24, 16, 0);
@@ -124,14 +137,14 @@ namespace RiseToGlory.Game
 
             // Count badge sits above the trophy so it never covers it
             string badge = g.wins.Count > 1 ? $"<color={Ui.ColourTag(Ui.Accent)}><b>x{g.wins.Count}</b></color>" : " ";
-            Ui.Size(Ui.Label(cell, badge, 26, Ui.Accent, FontStyles.Bold, TextAlignmentOptions.Center), 250, 32);
+            Ui.Size(Ui.Display(cell, badge, 30, Ui.Accent, TextAlignmentOptions.Center, false, true), 250, 32);
 
             float size = g.kind == "youth" ? 170 : 230;
             var icon = Ui.Icon(cell, Ui.TrophySprite(g.icon), size);
             icon.raycastTarget = true;
             icon.gameObject.AddComponent<Tooltip>().text = TooltipText(g);
 
-            Ui.Size(Ui.Label(cell, $"<b>{g.name}</b>", 19, Ui.Text, FontStyles.Normal, TextAlignmentOptions.Center), 250, 28);
+            Ui.Size(Ui.Display(cell, g.name, 22, Ui.Text, TextAlignmentOptions.Center), 250, 28);
             string seasons = string.Join(", ", g.wins.Select(t => $"{t.seasonYear % 100:00}/{(t.seasonYear + 1) % 100:00}"));
             if (seasons.Length > 34) seasons = $"{g.wins.Count} times, last {g.wins.Last().seasonYear}/{(g.wins.Last().seasonYear + 1) % 100:00}";
             Ui.Size(Ui.Label(cell, seasons, 15, Ui.Muted, FontStyles.Normal, TextAlignmentOptions.Center), 250, 24);

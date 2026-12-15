@@ -30,7 +30,7 @@ namespace RiseToGlory.Game
 
             var header = Ui.Rect(page, "Header");
             Ui.Row(header, 20);
-            var title = Ui.Label(header, "New Career", 44, Ui.Accent, FontStyles.Bold);
+            var title = Ui.Display(header, "New Career", 56, Ui.Accent, TextAlignmentOptions.Left, true, true);
             Ui.Size(title, -1, -1, 1);
             Ui.Size(Ui.Button(header, "Back", App.ShowMainMenu, Ui.ButtonColor, 50, 20, null, Sound.Back), 160);
 
@@ -47,7 +47,7 @@ namespace RiseToGlory.Game
             var form = Ui.Panel(parent, "Form", null, 12, 24);
             Ui.Size(form, 760, -1, 0, 1);
 
-            Ui.Label(form.transform, "Player", 30, Ui.Text, FontStyles.Bold);
+            Ui.Header(form.transform, "Player", null, Ui.Text, 22);
 
             Ui.Label(form.transform, "Name", 18, Ui.Muted);
             var nameInput = Ui.Input(form.transform, "e.g. Jamie Walker");
@@ -83,10 +83,18 @@ namespace RiseToGlory.Game
 
             // Preview card
             var card = Ui.Panel(form.transform, "Preview", Ui.Panel2, 10, 20);
+            card.GetComponent<VerticalLayoutGroup>().padding.left = 26;
+            var cardEdge = Ui.Box(card.transform, Ui.Accent, "Edge");
+            cardEdge.raycastTarget = false;
+            Ui.Pin(cardEdge.rectTransform, left: true, thickness: 6);
             var top = Ui.Rect(card.transform, "Top");
             Ui.Row(top, 20);
-            var ovr = Ui.Label(top, $"<size=64><b>{Ratings.Overall(preview.attributes, position)}</b></size>\n<size=20>{position}</size>", 20, Ui.Accent, FontStyles.Normal, TextAlignmentOptions.Center);
-            Ui.Size(ovr, 140);
+            var ovrCol = Ui.Rect(top, "Ovr");
+            Ui.Column(ovrCol, 0, 0, TextAnchor.MiddleCenter);
+            Ui.Size(ovrCol, 140);
+            var ovr = Ui.Display(ovrCol, $"{Ratings.Overall(preview.attributes, position)}", 84, Ui.Accent, TextAlignmentOptions.Center, true, true);
+            ovr.characterSpacing = -2;
+            Ui.Display(ovrCol, position.ToString(), 22, Ui.Text, TextAlignmentOptions.Center, true, true);
             Ui.Flag(top, Ui.FlagSprite(App.Db.FlagCode(App.Db.Nations.Count > 0 ? App.Db.Nations[Mathf.Clamp(nationIndex, 0, App.Db.Nations.Count - 1)] : null)), 40);
             var info = Ui.Label(top,
                 $"<b>{(string.IsNullOrWhiteSpace(playerName) ? "Your player" : playerName)}</b>\n" +
@@ -121,7 +129,7 @@ namespace RiseToGlory.Game
         {
             var panel = Ui.Panel(parent, "Academies", null, 10, 24);
             Ui.Size(panel, -1, -1, 1, 1);
-            Ui.Label(panel.transform, "Choose your academy", 30, Ui.Text, FontStyles.Bold);
+            Ui.Header(panel.transform, "Choose your academy", null, Ui.Text, 22);
             Ui.Label(panel.transform, "Elite academies develop you faster, but competition for places is fierce. Smaller academies mean more games. Other clubs can poach you, and if you fall short you can be released.", 19, Ui.Muted);
 
             var list = Ui.Scroll(panel.transform, 6);
@@ -137,7 +145,13 @@ namespace RiseToGlory.Game
             {
                 var club = c;
                 bool selected = academyId == c.id;
-                var row = Ui.Box(list, selected ? Ui.Panel3 : Ui.Panel2, c.id);
+                var row = Ui.Box(list, selected ? Ui.Panel2 : new Color(1, 1, 1, 0.03f), c.id);
+                if (selected)
+                {
+                    var edge = Ui.Box(row.transform, Ui.Accent, "Selected");
+                    edge.raycastTarget = false;
+                    Ui.Pin(edge.rectTransform, left: true, thickness: 4);
+                }
                 Ui.Row(row, 10, 10);
                 Ui.Size(row, -1, 54);
                 var btn = row.gameObject.AddComponent<Button>();
@@ -149,7 +163,7 @@ namespace RiseToGlory.Game
                     $"<b>{c.name}</b>\nAcademy rating {c.academy}. A typical U18 starter here is about {u18} OVR (you're {myOvr}).\nFirst-team level {c.strength}.";
 
                 Ui.Crest(row.transform, c, 36);
-                Ui.Size(Ui.Label(row.transform, (selected ? "<b>> " : "<b>") + c.name + "</b>", 22), -1, -1, 1);
+                Ui.Size(Ui.Label(row.transform, "<b>" + c.name + "</b>", 22), -1, -1, 1);
                 Ui.Size(Ui.Label(row.transform, $"{c.academy}", 22, Ui.StatColour(c.academy), FontStyles.Bold, TextAlignmentOptions.Center), 120);
                 Ui.Size(Ui.Label(row.transform, $"{u18}", 22, u18 > myOvr + 2 ? Ui.Warn : Ui.Text, FontStyles.Normal, TextAlignmentOptions.Center), 120);
                 Ui.Size(Ui.Label(row.transform, $"{c.strength}", 22, Ui.Text, FontStyles.Normal, TextAlignmentOptions.Center), 120);

@@ -30,6 +30,7 @@ namespace RiseToGlory.Game
             Ui.Size(Ui.Rule(left, 0.35f, 2), 480, 2);
             Ui.Size(Ui.Rect(left, "Gap"), -1, 12);
             Ui.Size(Ui.Button(left, "Settings", () => App.ShowSettings(App.ShowMainMenu), Ui.ButtonColor, 56, 22, null, Sound.Select), 480);
+            Ui.Size(Ui.Button(left, "What's new", App.ShowChangelog, Ui.ButtonColor, 56, 22, null, Sound.Select), 480);
             Ui.Size(Ui.Button(left, "Quit", App.Quit, Ui.ButtonColor, 56, 22, null, Sound.Back), 480);
             Ui.Size(Ui.Rect(left, "Gap"), -1, 12);
             Ui.Label(left, "Space  continue latest      1-5  open a slot", 17, Ui.Muted);

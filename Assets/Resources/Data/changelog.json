@@ -1,0 +1,63 @@
+{
+  "stage": "Pre-alpha testing",
+  "versions": [
+    {
+      "version": "0.5.0",
+      "date": "2026-12-15",
+      "title": "More academies, more leagues",
+      "changes": [
+        "Start your career in a La Liga, MLS or Saudi Pro League academy, not just the Premier League.",
+        "New leagues: MLS (30 clubs) and the Saudi Pro League (18 clubs), with the U.S. Open Cup and King's Cup.",
+        "Each country has its own youth and reserve leagues.",
+        "Before 18 you can only be poached by academies in your own country.",
+        "Saudi Arabia added as a nationality.",
+        "Fixed: elite players (rated 90+) never received transfer offers."
+      ]
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-15",
+      "title": "Menu, saves, settings and radio",
+      "changes": [
+        "New main menu with five career save slots.",
+        "Settings: volume per sound type, quiet whistles when skipping, ticker speed, autosave, fullscreen, borderless or windowed, resolution.",
+        "Softer whistle.",
+        "In-game radio: play your own songs from the Radio folder.",
+        "A secret menu, for those who know the code.",
+        "Fixed: damaged saves could lock a slot; the hub top bar overflowed on narrower screens."
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-15",
+      "title": "Floodlit look",
+      "changes": [
+        "New night-pitch colours, Barlow fonts and broadcast-style panels.",
+        "Animated screens, count-up scores and segmented meters.",
+        "Restyled hub, player card, match ticker, trophy cabinet, main menu and player creation.",
+        "Fixed: the hub's right column didn't fit on screen."
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-15",
+      "title": "Crests and the live ticker",
+      "changes": [
+        "Club crests for all 168 clubs.",
+        "Live match ticker with commentary and your rating as the game goes.",
+        "Starting goalkeepers play the full match; bench keepers usually stay unused."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "title": "First playable",
+      "changes": [
+        "Create a player and join a Premier League academy.",
+        "Weekly training, events and simulated matches, then season reviews, offers and contracts.",
+        "English top four divisions plus La Liga, Bundesliga, Serie A and Ligue 1, with domestic cups and the Champions League.",
+        "Trophy cabinet, sound effects and nation flags."
+      ]
+    }
+  ]
+}

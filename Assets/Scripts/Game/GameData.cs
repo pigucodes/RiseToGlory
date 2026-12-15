@@ -24,6 +24,14 @@ namespace RiseToGlory.Game
             var cups = cupsAsset != null ? JsonUtility.FromJson<CupsFile>(cupsAsset.text) : null;
             return new GameDatabase(leagues, nations, events, cups);
         }
+
+        /// <summary>Version history and development stage (Data/changelog.json).</summary>
+        public static ChangelogFile LoadChangelog()
+        {
+            var asset = Resources.Load<TextAsset>("Data/changelog");
+            var log = asset != null ? JsonUtility.FromJson<ChangelogFile>(asset.text) : null;
+            return log ?? new ChangelogFile { stage = "Pre-alpha testing" };
+        }
     }
 
     /// <summary>One career slot saved as JSON in the persistent data folder.</summary>

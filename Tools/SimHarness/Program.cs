@@ -19,7 +19,9 @@ static class Program
             int menu = MenuTests.Run();
             int offers = OfferTests.Run(LoadDb(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Assets", "Resources", "Data"))));
             int academies = AcademyTests.Run(LoadDb(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Assets", "Resources", "Data"))));
-            return visual | menu | offers | academies;
+            string root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", ".."));
+            int changelog = ChangelogTests.Run(Path.Combine(root, "Assets", "Resources", "Data"), Path.Combine(root, "ProjectSettings", "ProjectSettings.asset"));
+            return visual | menu | offers | academies | changelog;
         }
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;

@@ -33,6 +33,7 @@ namespace RiseToGlory.Game
 
         public GameDatabase Db { get; private set; }
         public Career Career { get; private set; }
+        public ChangelogFile Changelog { get; private set; }
 
         RectTransform screenRoot;
         ScreenBase current;
@@ -56,6 +57,7 @@ namespace RiseToGlory.Game
                 Debug.LogError("TextMeshPro essentials are missing. Use Window > TextMeshPro > Import TMP Essential Resources, then press Play again.");
 
             Db = GameData.Load();
+            Changelog = GameData.LoadChangelog();
             Prefs.Load();
 #if !UNITY_EDITOR
             Prefs.ApplyDisplay();
@@ -89,6 +91,7 @@ namespace RiseToGlory.Game
             lines.raycastTarget = false;
             Ui.Fill(lines.rectTransform);
             screenRoot = Ui.Fill(Ui.Rect(canvasRect, "Screen"));
+            BuildVersionLabel(canvasRect);
             TooltipLayer.Create(canvasRect);
         }
 
@@ -191,6 +194,31 @@ namespace RiseToGlory.Game
         }
 
         public void ShowSettings(System.Action back) => Show(new SettingsScreen(back));
+
+        /// <summary>The changelog, returning to whatever screen was open.</summary>
+        public void ShowChangelog()
+        {
+            if (current is ChangelogScreen || current is MatchTickerScreen) return;
+            var back = current;
+            Show(new ChangelogScreen(() => { if (back != null) Show(back); else ShowMainMenu(); }));
+        }
+
+        /// <summary>"v0.5.0 · Pre-alpha testing" in the bottom-left corner of every screen; click it for the changelog.</summary>
+        void BuildVersionLabel(RectTransform canvasRect)
+        {
+            var label = Ui.Label(canvasRect, RiseToGlory.Core.Changelog.Label(Changelog), 15, Ui.Muted);
+            label.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
+            label.alpha = 0.75f;
+            var r = label.rectTransform;
+            r.anchorMin = r.anchorMax = r.pivot = Vector2.zero;
+            r.anchoredPosition = new Vector2(14, 8);
+            r.sizeDelta = new Vector2(320, 24);
+            label.raycastTarget = true;
+            var btn = label.gameObject.AddComponent<Button>();
+            btn.transition = Selectable.Transition.None;
+            btn.onClick.AddListener(ShowChangelog);
+            label.gameObject.AddComponent<Tooltip>().text = "What's new: open the changelog";
+        }
 
         public void SaveNow()
         {

@@ -61,6 +61,7 @@ namespace RiseToGlory.Game
             Prefs.ApplyDisplay();
 #endif
             Sfx.Create(gameObject);
+            Radio.Create(gameObject);
             if (tmpReady) Fonts.Load();
             BuildCanvas();
             EnsureEventSystem();
@@ -150,6 +151,7 @@ namespace RiseToGlory.Game
             Ui.Clear(screenRoot);
             int first = screenRoot.childCount;   // old children are only destroyed at the end of the frame
             current = screen;
+            Radio.Duck(screen is MatchTickerScreen);   // music sits under the match
             screen.Build(screenRoot);
             if (newScreen) Motion.EnterScreen(screenRoot, first);   // a screen rebuilding itself doesn't fade again
         }

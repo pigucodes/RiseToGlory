@@ -48,13 +48,19 @@ namespace RiseToGlory.Game
         void Audio(Transform p)
         {
             Ui.Header(p, "Volume", "Drag to adjust. Each sound type has its own level.", Ui.Text, 20);
-            VolumeRow(p, "Master", S.master, v => S.master = v, Sound.Confirm);
+            VolumeRow(p, "Master", S.master, v => { S.master = v; Radio.ApplyVolume(); }, Sound.Confirm);
             VolumeRow(p, "UI clicks", S.ui, v => S.SetCategory(SoundCategory.UI, v), Sound.Click);
             VolumeRow(p, "Whistle", S.whistle, v => S.SetCategory(SoundCategory.Whistle, v), Sound.Whistle);
             VolumeRow(p, "Crowd", S.crowd, v => S.SetCategory(SoundCategory.Crowd, v), Sound.Chance);
             VolumeRow(p, "Moments", S.moments, v => S.SetCategory(SoundCategory.Moments, v), Sound.StatUp,
                 "Stat ups, fanfares, events and bad news.");
-            VolumeRow(p, "Radio", S.radio, v => S.SetCategory(SoundCategory.Radio, v), null);
+            VolumeRow(p, "Radio", S.radio, v => { S.SetCategory(SoundCategory.Radio, v); Radio.ApplyVolume(); }, null);
+
+            Ui.Header(p, "Radio", Radio.HasSongs ? "Your songs play shuffled on the hub." : "No songs yet. Drop .ogg, .mp3 or .wav files in the Radio folder.", Ui.Text, 20);
+            var radioRow = Row(p, "Songs folder", $"Also played: {Radio.ProjectFolder}");
+            Ui.Size(Ui.Button(radioRow, "Open folder", () => Application.OpenURL(new System.Uri(Radio.SaveFolder).AbsoluteUri), Ui.ButtonColor, 44, 18, Radio.SaveFolder, Sound.Select), 220);
+            Ui.Size(Ui.Button(radioRow, "Look for new songs", () => { Radio.Rescan(); App.Show(this); }, Ui.ButtonColor, 44, 18, null, Sound.Select), 260);
+            Ui.Size(Ui.Rect(radioRow, "Fill"), -1, -1, 1);
 
             Ui.Header(p, "Skipping", null, Ui.Text, 20);
             SwitchRow(p, "Quiet when skipping", S.quietWhenSkipping, on => S.quietWhenSkipping = on,

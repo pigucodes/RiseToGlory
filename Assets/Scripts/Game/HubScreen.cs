@@ -56,7 +56,7 @@ namespace RiseToGlory.Game
             if (club != null) Ui.Crest(bar.transform, club, 54);
             var clubCol = Ui.Rect(bar.transform, "Club");
             Ui.Column(clubCol, 0, 0, TextAnchor.MiddleLeft);
-            Ui.Size(clubCol, 420);
+            Ui.Size(clubCol, 340);
             Ui.Display(clubCol, C.TeamName(S.clubId), 32, Ui.Text, TextAlignmentOptions.Left, true, true);
             Ui.Label(clubCol, string.IsNullOrEmpty(S.parentClubId) ? S.competitionName : $"On loan from {C.ClubName(S.parentClubId)}", 17, Ui.Muted);
 
@@ -70,9 +70,38 @@ namespace RiseToGlory.Game
             Ui.Label(whenCol, $"Season {C.SeasonLabel}", 17, Ui.Muted, FontStyles.Normal, TextAlignmentOptions.Right);
 
             string cabinet = S.trophies.Count > 0 ? $"Trophies ({S.trophies.Count})" : "Trophies";
-            Ui.Size(Ui.Button(bar.transform, cabinet, App.ShowTrophies, Ui.ButtonColor, 50, 20, "Open your trophy cabinet  (T)", Sound.Select), 190);
+            RadioStrip(bar.transform);
+            Ui.Size(Ui.Button(bar.transform, cabinet, App.ShowTrophies, Ui.ButtonColor, 50, 20, "Open your trophy cabinet  (T)", Sound.Select), 170);
             Ui.Size(Ui.Button(bar.transform, "Settings", () => App.ShowSettings(() => App.Show(new HubScreen())), Ui.ButtonColor, 50, 20, null, Sound.Select), 150);
             Ui.Size(Ui.Button(bar.transform, "Save & Menu", () => { App.SaveNow(); App.ShowMainMenu(); }, Ui.ButtonColor, 50, 20, null, Sound.Back), 200);
+        }
+
+        /// <summary>Now playing, with play/pause and skip. With no songs it points you at the Radio folder.</summary>
+        void RadioStrip(Transform bar)
+        {
+            var strip = Ui.Rect(bar, "Radio");
+            Ui.Row(strip, 6, 0, TextAnchor.MiddleLeft);
+            Ui.Size(strip, 330, 50);
+            if (!Radio.HasSongs)
+            {
+                var b = Ui.Button(strip, "Radio: add songs", () => App.ShowSettings(() => App.Show(new HubScreen())), Ui.ButtonColor, 44, 16,
+                    "Drop .ogg, .mp3 or .wav files in the Radio folder (Settings > Audio > Open folder).", Sound.Select);
+                Ui.Size(b, 330, 44);
+                return;
+            }
+            var play = Ui.Button(strip, Radio.Paused ? ">" : "||", null, Ui.ButtonColor, 44, 20, "Play / pause the radio", Sound.Select);
+            Ui.Size(play, 48, 44);
+            var playLabel = play.GetComponentInChildren<TextMeshProUGUI>();
+            play.onClick.AddListener(() => { Radio.Toggle(); playLabel.text = Radio.Paused ? ">" : "||"; });
+            Ui.Size(Ui.Button(strip, ">>", Radio.Skip, Ui.ButtonColor, 44, 20, "Next song", Sound.Select), 48, 44);
+            var col = Ui.Rect(strip, "Now");
+            Ui.Column(col, 0, 0, TextAnchor.MiddleLeft);
+            Ui.Size(col, -1, -1, 1);
+            Ui.Display(col, "Radio", 14, Ui.Muted);
+            var now = Ui.Label(col, Radio.NowPlaying, 17, Ui.Text);
+            now.textWrappingMode = TextWrappingModes.NoWrap;
+            now.overflowMode = TextOverflowModes.Ellipsis;
+            now.gameObject.AddComponent<NowPlayingLabel>().label = now;
         }
 
         public override bool OnTrophies()
@@ -606,6 +635,17 @@ namespace RiseToGlory.Game
                 default:
                     return false;
             }
+        }
+    }
+
+    /// <summary>Keeps the radio's now-playing text current without rebuilding the hub.</summary>
+    public class NowPlayingLabel : MonoBehaviour
+    {
+        public TextMeshProUGUI label;
+        void Update()
+        {
+            var t = Radio.NowPlaying;
+            if (label != null && label.text != t) label.text = t;
         }
     }
 }

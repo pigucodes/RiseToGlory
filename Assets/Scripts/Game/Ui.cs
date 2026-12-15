@@ -130,6 +130,8 @@ namespace RiseToGlory.Game
         {
             var rt = Rect(parent, "Text");
             var t = rt.gameObject.AddComponent<TextMeshProUGUI>();
+            var face = (style & FontStyles.Bold) != 0 ? Fonts.BodyMedium : Fonts.Body;
+            if (face != null) t.font = face;
             t.text = text;
             t.fontSize = size;
             t.color = colour ?? Ui.Text;

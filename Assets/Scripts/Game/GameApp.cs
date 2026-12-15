@@ -55,6 +55,7 @@ namespace RiseToGlory.Game
 
             Db = GameData.Load();
             Sfx.Create(gameObject);
+            if (tmpReady) Fonts.Load();
             BuildCanvas();
             EnsureEventSystem();
             ShowMainMenu();

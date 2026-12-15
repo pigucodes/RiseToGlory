@@ -300,6 +300,7 @@ namespace RiseToGlory.Game
                 case Selection.Injured: return "Injured. Watching from the stands.";
                 case Selection.NotSelected: return "Not in the squad today.";
                 case Selection.Substitute:
+                    if (m.minutes == 0) return minute >= 90 ? "Unused substitute." : "On the bench.";
                     if (minute < m.onMinute) return "On the bench.";
                     return $"On the pitch since {m.onMinute}'";
                 default:

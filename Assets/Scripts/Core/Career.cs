@@ -417,8 +417,21 @@ namespace RiseToGlory.Core
                 else if (score >= -5.5 && rng.Chance(0.75))
                 {
                     report.selection = Selection.Substitute;
-                    minutes = rng.Range(8, 36);
-                    onMinute = 90 - minutes;
+                    if (p.position == Position.GK)
+                    {
+                        // A substitute keeper only comes on if the starter gets hurt; usually an unused sub
+                        if (rng.Chance(0.06))
+                        {
+                            onMinute = rng.Range(20, 86);
+                            minutes = 90 - onMinute;
+                        }
+                        else onMinute = 91;
+                    }
+                    else
+                    {
+                        minutes = rng.Range(8, 36);
+                        onMinute = 90 - minutes;
+                    }
                     offMinute = 90;
                 }
                 else report.selection = Selection.NotSelected;
@@ -567,6 +580,7 @@ namespace RiseToGlory.Core
             {
                 case Selection.Injured: return $"{result}. You missed the game through injury.";
                 case Selection.NotSelected: return $"{result}. You weren't selected this week.";
+                case Selection.Substitute when m.minutes == 0: return $"{result}. You were an unused substitute.";
                 default:
                     var bits = new List<string> { $"{result}. You played {m.minutes} minutes, rated {m.rating:0.0}." };
                     if (m.goals > 0) bits.Add(m.goals == 1 ? "You scored." : $"You scored {m.goals}!");

@@ -43,7 +43,8 @@ namespace RiseToGlory.Core
             Add(0, TickKind.KickOff, start, true, order: 0);
             Add(45, TickKind.HalfTime, "Half-time.", true, order: 9);
 
-            if (report.selection == Selection.Substitute) Add(on, TickKind.SubOn, "You come off the bench.", true, true, order: 0);
+            if (report.selection == Selection.Substitute && onPitchAtAll)
+                Add(on, TickKind.SubOn, p.position == Position.GK ? "The keeper is hurt. You come on in goal!" : "You come off the bench.", true, true, order: 0);
             if (report.selection == Selection.Starter && off < 90) Add(off, TickKind.SubOff, "You're substituted.", true, true, order: 8);
 
             // ---- Goals ----

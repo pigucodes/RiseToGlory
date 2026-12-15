@@ -77,6 +77,10 @@ namespace RiseToGlory.Game
             var canvasRect = (RectTransform)canvasGo.transform;
             var bg = Ui.Box(canvasRect, Ui.Bg, "Background");
             Ui.Fill(bg.rectTransform);
+            var lines = Ui.Box(canvasRect, Color.white, "PitchLines");
+            lines.sprite = Art.PitchLines();
+            lines.raycastTarget = false;
+            Ui.Fill(lines.rectTransform);
             screenRoot = Ui.Fill(Ui.Rect(canvasRect, "Screen"));
             TooltipLayer.Create(canvasRect);
         }

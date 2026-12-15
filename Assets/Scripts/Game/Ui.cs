@@ -111,10 +111,18 @@ namespace RiseToGlory.Game
             return le;
         }
 
+        /// <summary>A content column. By default it's a faint, see-through panel marked by a chalk rule along its top
+        /// rather than a boxed card; pass a colour to get a solid fill instead.</summary>
         public static Image Panel(Transform parent, string name = "Panel", Color? colour = null, float spacing = 10, int pad = 18)
         {
-            var img = Box(parent, colour ?? Ui.PanelColor, name);
+            var img = Box(parent, colour ?? new Color(PanelColor.r, PanelColor.g, PanelColor.b, 0.55f), name);
             Column(img, spacing, pad);
+            if (colour == null)
+            {
+                var top = Box(img.transform, new Color(Text.r, Text.g, Text.b, 0.22f), "TopRule");
+                top.raycastTarget = false;
+                Pin(top.rectTransform, top: true, thickness: 1);
+            }
             return img;
         }
 
@@ -143,27 +151,184 @@ namespace RiseToGlory.Game
             return t;
         }
 
+        /// <summary>
+        /// A button. Primary buttons (colour == ButtonPrimary) are floodlight yellow with a slanted broadcast edge;
+        /// everything else is a dark "ghost" button with a chalk line along the bottom. Short labels use the condensed
+        /// display face in capitals; long or multi-line labels keep the body face.
+        /// </summary>
         public static Button Button(Transform parent, string label, Action onClick, Color? colour = null, float height = 50, float fontSize = 22, string tooltip = null, Sound? sound = null)
         {
-            var clickSound = sound ?? (colour.HasValue && colour.Value == ButtonPrimary ? Sound.Confirm : Sound.Click);
-            var img = Box(parent, colour ?? Ui.ButtonColor, "Button");
+            var fill = colour ?? Ui.ButtonColor;
+            var clickSound = sound ?? (fill == ButtonPrimary ? Sound.Confirm : Sound.Click);
+            var img = Box(parent, fill, "Button");
             var btn = img.gameObject.AddComponent<Button>();
             btn.targetGraphic = img;
             var cb = btn.colors;
             cb.normalColor = Color.white;
-            cb.highlightedColor = new Color(0.82f, 0.82f, 0.82f);
-            cb.pressedColor = new Color(0.65f, 0.65f, 0.65f);
+            cb.highlightedColor = new Color(0.88f, 0.88f, 0.88f);
+            cb.pressedColor = new Color(0.7f, 0.7f, 0.7f);
             cb.selectedColor = Color.white;
             cb.disabledColor = new Color(0.45f, 0.45f, 0.45f, 0.7f);
+            cb.fadeDuration = 0.08f;
             btn.colors = cb;
             AddSounds(btn, clickSound);
             if (onClick != null) btn.onClick.AddListener(() => onClick());
             Size(img, -1, height);
 
-            var t = Label(img.transform, label, fontSize, ReadableOn(colour ?? Ui.ButtonColor), FontStyles.Bold, TextAlignmentOptions.Center);
+            // Chalk line along the bottom of ghost buttons (hidden on primary ones).
+            var edge = Box(img.transform, new Color(Text.r, Text.g, Text.b, 0.16f), "Edge");
+            edge.raycastTarget = false;
+            Pin(edge.rectTransform, bottom: true, thickness: 1);
+
+            bool display = !label.Contains("\n") && StripTags(label).Length <= 40;
+            var t = Label(img.transform, label, fontSize, ReadableOn(fill), FontStyles.Bold, TextAlignmentOptions.Center);
+            if (display) UseDisplay(t, fontSize * 1.12f);
             Fill(t.rectTransform, 6);
+            t.rectTransform.offsetMin = new Vector2(16, 4);
+            t.rectTransform.offsetMax = new Vector2(-16, -4);
+
+            var feel = img.gameObject.AddComponent<ButtonFeel>();
+            feel.Init(btn, t);
+            SetPrimary(btn, fill == ButtonPrimary, fill);
             if (!string.IsNullOrEmpty(tooltip)) img.gameObject.AddComponent<Tooltip>().text = tooltip;
             return btn;
+        }
+
+        /// <summary>Switch a button made by <see cref="Button"/> between the primary (yellow) and ghost style,
+        /// keeping its label readable. <paramref name="ghostColour"/> is the fill used when not primary.</summary>
+        public static void SetPrimary(Button btn, bool primary, Color? ghostColour = null)
+        {
+            if (btn == null || !(btn.targetGraphic is Image img)) return;
+            var fill = primary ? ButtonPrimary : ghostColour ?? ButtonColor;
+            if (!primary && fill == ButtonPrimary) fill = ButtonColor;
+            img.color = fill;
+            img.sprite = primary ? Art.CutBoth() : null;
+            img.type = primary ? Image.Type.Sliced : Image.Type.Simple;
+            var edge = img.transform.Find("Edge");
+            if (edge != null) edge.gameObject.SetActive(!primary);
+            var label = img.GetComponentInChildren<TextMeshProUGUI>();
+            if (label != null) label.color = ReadableOn(fill);
+        }
+
+        static string StripTags(string s) => System.Text.RegularExpressions.Regex.Replace(s ?? "", "<[^>]*>", "");
+
+        /// <summary>Switch a label to the condensed display face, in capitals, auto-sizing down so it never overflows.</summary>
+        static void UseDisplay(TextMeshProUGUI t, float size)
+        {
+            if (Fonts.Display != null) t.font = Fonts.Display;
+            t.fontStyle = (t.fontStyle & ~FontStyles.Bold) | FontStyles.UpperCase;
+            t.characterSpacing = 1.5f;
+            t.fontSize = size;
+            t.enableAutoSizing = true;
+            t.fontSizeMax = size;
+            t.fontSizeMin = Mathf.Max(10, size * 0.6f);
+            t.textWrappingMode = TextWrappingModes.NoWrap;
+            t.overflowMode = TextOverflowModes.Ellipsis;
+        }
+
+        /// <summary>Stretch a rect along one edge of its parent, outside the layout.</summary>
+        public static void Pin(RectTransform rt, bool bottom = false, bool top = false, bool left = false, bool right = false, float thickness = 2)
+        {
+            var le = rt.gameObject.AddComponent<LayoutElement>();
+            le.ignoreLayout = true;
+            if (top || bottom)
+            {
+                float y = top ? 1 : 0;
+                rt.anchorMin = new Vector2(0, y); rt.anchorMax = new Vector2(1, y); rt.pivot = new Vector2(0.5f, y);
+                rt.sizeDelta = new Vector2(0, thickness); rt.anchoredPosition = Vector2.zero;
+            }
+            else
+            {
+                float x = right ? 1 : 0;
+                rt.anchorMin = new Vector2(x, 0); rt.anchorMax = new Vector2(x, 1); rt.pivot = new Vector2(x, 0.5f);
+                rt.sizeDelta = new Vector2(thickness, 0); rt.anchoredPosition = Vector2.zero;
+            }
+        }
+
+        // ---------------------------------------------------------------- floodlit matchday primitives
+
+        /// <summary>Condensed display text (headings, numbers, scores): capitals by default, shrinks to fit rather than overflowing.</summary>
+        public static TextMeshProUGUI Display(Transform parent, string text, float size, Color? colour = null,
+            TextAlignmentOptions align = TextAlignmentOptions.Left, bool upper = true, bool bold = false)
+        {
+            var t = Label(parent, text, size, colour, FontStyles.Normal, align);
+            UseDisplay(t, size);
+            if (bold && Fonts.DisplayBold != null) t.font = Fonts.DisplayBold;
+            if (!upper) t.fontStyle &= ~FontStyles.UpperCase;
+            t.characterSpacing = upper ? 1.5f : 0.5f;
+            return t;
+        }
+
+        /// <summary>A thin chalk line, laid out like any other child.</summary>
+        public static Image Rule(Transform parent, float alpha = 0.14f, float thickness = 1)
+        {
+            var r = Box(parent, new Color(Text.r, Text.g, Text.b, alpha), "Rule");
+            r.raycastTarget = false;
+            Size(r, -1, thickness);
+            return r;
+        }
+
+        /// <summary>The club's colour as a visible kit stripe on the night background, with a thin band of the second colour.</summary>
+        public static Image KitStripe(Transform parent, ClubData club, float thickness = 6, bool vertical = false)
+        {
+            string main = club != null ? ColourMath.StripeColour(club.primaryColour, club.secondaryColour) : Palette.ChalkDim;
+            string second = club != null ? ColourMath.StripeColour(club.secondaryColour, club.primaryColour) : main;
+            var stripe = Box(parent, Hex(main), "KitStripe");
+            stripe.raycastTarget = false;
+            if (vertical) Size(stripe, thickness, -1); else Size(stripe, -1, thickness);
+            if (second != main)
+            {
+                var band = Box(stripe.transform, Hex(second), "Band");
+                band.raycastTarget = false;
+                var r = band.rectTransform;
+                if (vertical) { r.anchorMin = new Vector2(0.7f, 0); r.anchorMax = Vector2.one; }
+                else { r.anchorMin = Vector2.zero; r.anchorMax = new Vector2(1, 0.3f); }
+                r.offsetMin = r.offsetMax = Vector2.zero;
+            }
+            return stripe;
+        }
+
+        /// <summary>A section header: the title on an angled broadcast tab, an optional note beside it, and a chalk rule under both.</summary>
+        public static RectTransform Header(Transform parent, string title, string sub = null, Color? cut = null, float size = 20)
+        {
+            var root = Rect(parent, "Header");
+            Column(root, 0);
+            var row = Rect(root, "Row");
+            Row(row, 12, 0, TextAnchor.LowerLeft);
+
+            var tabColour = cut ?? Accent;
+            var tab = Box(row, tabColour, "Tab");
+            tab.sprite = Art.Cut();
+            tab.type = Image.Type.Sliced;
+            tab.raycastTarget = false;
+            var tabRow = Row(tab, 0, 0, TextAnchor.MiddleLeft);
+            tabRow.padding = new RectOffset(12, 26, 3, 3);
+            var label = Display(tab.transform, title, size, ReadableOn(tabColour));
+            label.enableAutoSizing = false;
+            label.fontSize = size;
+
+            if (!string.IsNullOrEmpty(sub))
+                Size(Label(row, sub, size * 0.85f, Muted), -1, -1, 1);
+            Rule(root, 0.22f);
+            return root;
+        }
+
+        /// <summary>A segmented, scoreboard-style meter that fills its width.</summary>
+        public static void Meter(Transform parent, float value01, Color colour, int segments = 20, float height = 10)
+        {
+            var row = Rect(parent, "Meter");
+            var h = Row(row, 2, 0, TextAnchor.MiddleLeft);
+            h.childForceExpandWidth = true;
+            Size(row, -1, height, 1);
+            int lit = Mathf.Clamp(Mathf.RoundToInt(Mathf.Clamp01(value01) * segments), 0, segments);
+            if (value01 > 0 && lit == 0) lit = 1;
+            var off = new Color(Panel3.r, Panel3.g, Panel3.b, 1);
+            for (int i = 0; i < segments; i++)
+            {
+                var seg = Box(row, i < lit ? colour : off, "Seg");
+                seg.raycastTarget = false;
+                Size(seg, -1, height, 1);
+            }
         }
 
         /// <summary>Hover tick and a click sound for any selectable (buttons, rows, dropdowns).</summary>
@@ -174,16 +339,7 @@ namespace RiseToGlory.Game
             else if (sel is TMP_Dropdown d) d.onValueChanged.AddListener(_ => Sfx.Play(click));
         }
 
-        public static void Bar(Transform parent, float value01, Color colour, float height = 10)
-        {
-            var bg = Box(parent, Panel3, "Bar");
-            Size(bg, -1, height, 1);
-            var fill = Box(bg.transform, colour, "Fill");
-            var rt = fill.rectTransform;
-            rt.anchorMin = Vector2.zero;
-            rt.anchorMax = new Vector2(Mathf.Clamp01(value01), 1);
-            rt.offsetMin = rt.offsetMax = Vector2.zero;
-        }
+        public static void Bar(Transform parent, float value01, Color colour, float height = 10) => Meter(parent, value01, colour, 20, height);
 
         public static TMP_InputField Input(Transform parent, string placeholder, float height = 50)
         {
@@ -381,6 +537,50 @@ namespace RiseToGlory.Game
         }
     }
 
+    /// <summary>Physical-feeling hover on buttons: a slight lift and a floodlight underline. Never blocks input.</summary>
+    public class ButtonFeel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    {
+        Button button;
+        Image underline;
+        bool over;
+        float t;
+
+        public void Init(Button b, TextMeshProUGUI label)
+        {
+            button = b;
+            underline = Ui.Box(transform, Ui.Accent, "Underline");
+            underline.raycastTarget = false;
+            Ui.Pin(underline.rectTransform, bottom: true, thickness: 3);
+            underline.rectTransform.localScale = new Vector3(0, 1, 1);
+        }
+
+        public void OnPointerEnter(PointerEventData e) => over = true;
+        public void OnPointerExit(PointerEventData e) => over = false;
+        void OnDisable() { over = false; t = 0; Apply(); }
+
+        void Update()
+        {
+            bool on = over && button != null && button.interactable;
+            float target = on ? 1 : 0;
+            if (Mathf.Approximately(t, target)) return;
+            t = Mathf.MoveTowards(t, target, Time.unscaledDeltaTime / 0.12f);
+            Apply();
+        }
+
+        void Apply()
+        {
+            float e = 1 - (1 - t) * (1 - t);
+            transform.localScale = Vector3.one * (1 + 0.02f * e);
+            if (underline != null)
+            {
+                // On a yellow (primary) button the underline is drawn in ink so it still shows.
+                bool primary = button != null && button.targetGraphic is Image img && img.color == Ui.ButtonPrimary;
+                underline.color = primary ? Ui.Ink : Ui.Accent;
+                underline.rectTransform.localScale = new Vector3(e, 1, 1);
+            }
+        }
+    }
+
     public class HoverSound : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler
     {
         public Selectable target;
@@ -418,8 +618,11 @@ namespace RiseToGlory.Game
             instance = host.gameObject.AddComponent<TooltipLayer>();
             instance.canvasRect = canvasRoot;
 
-            var bg = Ui.Box(host, new Color(0.05f, 0.06f, 0.08f, 0.97f), "Tooltip");
+            var bg = Ui.Box(host, new Color(0.03f, 0.06f, 0.045f, 0.97f), "Tooltip");
             bg.raycastTarget = false;
+            var edge = Ui.Box(bg.transform, Ui.Accent, "Edge");
+            edge.raycastTarget = false;
+            Ui.Pin(edge.rectTransform, left: true, thickness: 3);
             instance.panel = bg.rectTransform;
             instance.panel.pivot = new Vector2(0, 1);
             instance.panel.anchorMin = instance.panel.anchorMax = new Vector2(0, 0);

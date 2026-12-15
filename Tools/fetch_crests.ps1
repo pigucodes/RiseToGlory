@@ -3,7 +3,7 @@ param([string]$LeagueDir, [string]$OutDir, [string]$Report)
 # Looks up every club on TheSportsDB (free key) and downloads its 250px badge.
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force $OutDir | Out-Null
-$country = @{ 'eng' = 'England|Wales'; 'esp' = 'Spain'; 'ger' = 'Germany'; 'ita' = 'Italy'; 'fra' = 'France' }
+$country = @{ 'eng' = 'England|Wales'; 'esp' = 'Spain'; 'ger' = 'Germany'; 'ita' = 'Italy'; 'fra' = 'France'; 'usa' = 'USA|United States|Canada'; 'sau' = 'Saudi Arabia' }
 $rows = @()
 
 function Search-Team([string]$q) {

@@ -100,6 +100,7 @@ namespace RiseToGlory.Core
                 status = CareerStatus.Academy,
                 seasonYear = seasonYear,
                 clubId = academyClubId,
+                academyLeagueId = db.InitialLeagueOf(academyClubId),
             };
             foreach (var l in db.Leagues)
                 s.leagues.Add(new LeagueMembership { leagueId = l.league.id, clubIds = l.clubs.Select(c => c.id).ToList() });
@@ -136,6 +137,19 @@ namespace RiseToGlory.Core
             if (S.competitionKey == "reserve") return name + " U21";
             return name;
         }
+
+        /// <summary>The academy league of this career: the country whose youth system the player came through.</summary>
+        public LeagueFile PathwayLeague
+        {
+            get
+            {
+                var l = string.IsNullOrEmpty(S.academyLeagueId) ? null : Db.LeagueFile(S.academyLeagueId);
+                return l != null && l.league.academyPathway ? l : Db.TopLeague;
+            }
+        }
+
+        /// <summary>Clubs whose academies can poach or take in this player: the academy league's current members.</summary>
+        public IEnumerable<ClubData> AcademyClubs() => Membership(PathwayLeague.league.id).clubIds.Select(Db.Club).Where(c => c != null);
 
         public string SeasonLabel => $"{S.seasonYear}/{(S.seasonYear + 1) % 100:00}";
 
@@ -712,7 +726,7 @@ namespace RiseToGlory.Core
                 }
                 if (gap >= -2f)
                 {
-                    S.reviewNotes.Add("The club wants to keep you in the development squad (Premier League 2) on a development contract.");
+                    S.reviewNotes.Add($"The club wants to keep you in the development squad ({PathwayLeague.league.reserveLeagueName}) on a development contract.");
                     S.offers.Add(MakeDevOffer(club.id, OfferType.DevelopmentContract));
                 }
                 if (S.offers.Count == 0)
@@ -730,7 +744,7 @@ namespace RiseToGlory.Core
             // Poaching: other academies (or senior clubs for 18+) come calling
             if (rec.averageRating >= 6.9f && !lowApps)
             {
-                var targets = TopLeagueClubs()
+                var targets = AcademyClubs()
                     .Where(c => c.id != club.id && c.academy >= club.academy - 2)
                     .ToList();
                 rng.Shuffle(targets);
@@ -838,13 +852,13 @@ namespace RiseToGlory.Core
             if (p.age <= 19)
             {
                 bool youth = p.age <= 17;
-                var academies = TopLeagueClubs()
+                var academies = AcademyClubs()
                     .Where(c => c.id != S.clubId && (youth ? 44f : 52f) + c.academy * 0.14f <= ovr + 2)
                     .ToList();
                 rng.Shuffle(academies);
                 var picks = academies.Take(4).ToList();
                 if (picks.Count == 0)
-                    picks = TopLeagueClubs().Where(c => c.id != S.clubId).OrderBy(c => c.academy).Take(3).ToList();
+                    picks = AcademyClubs().Where(c => c.id != S.clubId).OrderBy(c => c.academy).Take(3).ToList();
                 foreach (var c in picks) S.offers.Add(MakeAcademyMove(c.id, $"{c.name} offer you a place in their academy."));
             }
 
@@ -921,7 +935,7 @@ namespace RiseToGlory.Core
             var p = S.player;
             if (S.status == CareerStatus.Academy)
             {
-                var top = Db.TopLeague.league;
+                var top = PathwayLeague.league;
                 bool youth = p.age <= 17;
                 S.competitionKey = youth ? "youth" : "reserve";
                 S.competitionName = youth ? top.youthLeagueName : top.reserveLeagueName;
@@ -937,7 +951,8 @@ namespace RiseToGlory.Core
                 S.competitionClubs = new List<string>(m.clubIds);
             }
 
-            BuildFixtures();
+            int cap = Db.LeagueInfo(S.status == CareerStatus.Academy ? PathwayLeague.league.id : S.competitionKey)?.maxRounds ?? 0;
+            BuildFixtures(cap);
             S.table = S.competitionClubs.Select(id => new TableRow { clubId = id }).ToList();
             S.week = 0;
             S.season = new SeasonStats();
@@ -1152,7 +1167,7 @@ namespace RiseToGlory.Core
             return list;
         }
 
-        void BuildFixtures()
+        void BuildFixtures(int maxRounds = 0)
         {
             var teams = new List<string>(S.competitionClubs);
             rng.Shuffle(teams);
@@ -1176,6 +1191,12 @@ namespace RiseToGlory.Core
             foreach (var f in first)
                 S.fixtures.Add(new Fixture { round = f.round + n - 1, home = f.away, away = f.home });
             S.rounds = 2 * (n - 1);
+            if (maxRounds > 0 && maxRounds < S.rounds)
+            {
+                // A long league (MLS) plays a single round robin plus part of the return fixtures.
+                S.fixtures.RemoveAll(f => f.round >= maxRounds);
+                S.rounds = maxRounds;
+            }
         }
 
         void SimScore(float home, float away, out int hg, out int ag)
@@ -1367,7 +1388,7 @@ namespace RiseToGlory.Core
                 wage = wage,
                 years = years,
                 headline = $"Development contract at {c.name}",
-                detail = $"{years}-year deal, £{wage:N0} a week. Play in the {Db.TopLeague.league.reserveLeagueName}.",
+                detail = $"{years}-year deal, £{wage:N0} a week. Play in the {PathwayLeague.league.reserveLeagueName}.",
             };
         }
 
@@ -1407,7 +1428,6 @@ namespace RiseToGlory.Core
             return "Prospect";
         }
 
-        IEnumerable<ClubData> TopLeagueClubs() => Membership(Db.TopLeague.league.id).clubIds.Select(Db.Club).Where(c => c != null);
 
         LeagueMembership Membership(string leagueId)
         {

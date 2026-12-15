@@ -214,6 +214,7 @@ namespace RiseToGlory.Core
         public int week;                       // index of the next round to be played
         public string clubId;                  // club the player currently plays for
         public string parentClubId;            // set while on loan
+        public string academyLeagueId;         // the academy pathway league (country) this career started in; null = Premier League
         public Contract contract = new Contract();
 
         public string competitionKey;          // "youth", "reserve" or a senior league id

@@ -16,6 +16,7 @@ namespace RiseToGlory.Game
         Position position = Position.ST;
         int age = 16;
         string academyId;
+        int leagueIndex;          // which academy league (country) the list shows
         uint seed = (uint)Environment.TickCount;
         PlayerState preview;
 
@@ -206,7 +207,19 @@ namespace RiseToGlory.Game
             var panel = Ui.Panel(parent, "Academies", null, 10, 24);
             Ui.Size(panel, -1, -1, 1, 1);
             Ui.Header(panel.transform, "Choose your academy", null, Ui.Text, 22);
-            Ui.Label(panel.transform, "Elite academies develop you faster, but competition for places is fierce. Smaller academies mean more games. Other clubs can poach you, and if you fall short you can be released.", 19, Ui.Muted);
+            Ui.Label(panel.transform, "Elite academies develop you faster, but competition for places is fierce. Smaller academies mean more games. Other clubs in the same country can poach you, and if you fall short you can be released.", 19, Ui.Muted);
+
+            var leagues = App.Db.PathwayLeagues;
+            leagueIndex = Mathf.Clamp(leagueIndex, 0, leagues.Count - 1);
+            if (leagues.Count > 1)
+                Ui.Choice(panel.transform, leagues.Select(l => l.league.name).ToArray(), leagueIndex, i =>
+                {
+                    if (i == leagueIndex) return;
+                    leagueIndex = i;
+                    academyId = null;   // an academy from the old list is no longer on screen
+                    App.Show(this);
+                }, 46, 19);
+            var league = leagues[leagueIndex];
 
             var list = Ui.Scroll(panel.transform, 6);
             var header = Ui.Rect(list, "Header");
@@ -217,7 +230,7 @@ namespace RiseToGlory.Game
             Ui.Size(Ui.Label(header, "First team", 18, Ui.Muted, FontStyles.Normal, TextAlignmentOptions.Center), 120);
 
             int myOvr = Ratings.Overall(preview.attributes, position);
-            foreach (var c in App.Db.TopLeague.clubs.OrderByDescending(c => c.academy))
+            foreach (var c in league.clubs.OrderByDescending(c => c.academy))
             {
                 var club = c;
                 bool selected = academyId == c.id;
@@ -236,7 +249,7 @@ namespace RiseToGlory.Game
                 btn.onClick.AddListener(() => { academyId = club.id; App.Show(this); });
                 int u18 = Mathf.RoundToInt(44f + c.academy * 0.14f);
                 row.gameObject.AddComponent<Tooltip>().text =
-                    $"<b>{c.name}</b>\nAcademy rating {c.academy}. A typical U18 starter here is about {u18} OVR (you're {myOvr}).\nFirst-team level {c.strength}.";
+                    $"<b>{c.name}</b>\nAcademy rating {c.academy}. A typical starter in the {league.league.youthLeagueName} here is about {u18} OVR (you're {myOvr}).\nFirst-team level {c.strength}.";
 
                 Ui.Crest(row.transform, c, 36);
                 Ui.Size(Ui.Label(row.transform, "<b>" + c.name + "</b>", 22), -1, -1, 1);

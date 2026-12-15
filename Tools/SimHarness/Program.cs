@@ -18,7 +18,8 @@ static class Program
             int visual = VisualTests.Run(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Assets", "Resources", "Data")));
             int menu = MenuTests.Run();
             int offers = OfferTests.Run(LoadDb(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Assets", "Resources", "Data"))));
-            return visual | menu | offers;
+            int academies = AcademyTests.Run(LoadDb(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Assets", "Resources", "Data"))));
+            return visual | menu | offers | academies;
         }
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;
@@ -27,7 +28,9 @@ static class Program
         Console.WriteLine($"Loaded {db.Leagues.Count} leagues, {db.AllClubs.Count()} clubs, {db.Events.Count} events, {db.Cups.Count} cups, {db.Nations.Count} nations.");
 
         var positions = (Position[])Enum.GetValues(typeof(Position));
-        var top = db.TopLeague.clubs;
+        // ACADEMY_LEAGUE=esp-1 (or usa-1, sau-1) starts every career in that country's academies.
+        var startLeague = Environment.GetEnvironmentVariable("ACADEMY_LEAGUE");
+        var top = (string.IsNullOrEmpty(startLeague) ? db.TopLeague : db.LeagueFile(startLeague)).clubs;
         var peakOvr = new List<int>();
         var retireAge = new List<int>();
         var topFlightSeasons = new List<int>();
@@ -85,6 +88,12 @@ static class Program
                             foreach (var cl in career.CupStatusLines()) Console.WriteLine("      " + cl);
                             foreach (var o in career.S.offers) Console.WriteLine($"      offer: {o.type} {o.headline} | {o.detail}");
                         }
+                        foreach (var o in career.S.offers.Where(o => o.type == OfferType.AcademyMove))
+                            if (db.InitialLeagueOf(o.clubId) != career.PathwayLeague.league.id)
+                            {
+                                Console.WriteLine($"Career {i}: academy offer from {o.clubId} outside {career.PathwayLeague.league.id}!");
+                                return 1;
+                            }
                         RoundTrip(db, ref career);
                         int choice = PickOffer(career);
                         if (choice >= 0 && career.S.offers[choice].type == OfferType.Loan) loans++;

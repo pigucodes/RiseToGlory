@@ -20,6 +20,7 @@ namespace RiseToGlory.Core
         public int relegationSpots;
         public string youthLeagueName;
         public string reserveLeagueName;
+        public int maxRounds;          // 0 = full double round robin; otherwise the season stops after this many rounds (MLS: 34)
     }
 
     [Serializable]
@@ -192,6 +193,11 @@ namespace RiseToGlory.Core
 
         /// <summary>The academy-pathway league (Premier League); its clubs' academies are the ones a new player can join.</summary>
         public LeagueFile TopLeague => Leagues.Find(l => l.league.academyPathway) ?? (Leagues.Count > 0 ? Leagues[0] : null);
+
+        /// <summary>Every league whose clubs' academies a new player can join (Premier League first).</summary>
+        public List<LeagueFile> PathwayLeagues => Leagues.FindAll(l => l.league.academyPathway);
+
+        public LeagueFile LeagueFile(string leagueId) => Leagues.Find(l => l.league.id == leagueId);
 
         /// <summary>Leagues of one country ordered top division first.</summary>
         public List<LeagueInfo> CountryLadder(string country)

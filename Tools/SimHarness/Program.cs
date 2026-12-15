@@ -13,6 +13,8 @@ static class Program
 
     static int Main(string[] args)
     {
+        if (args.Length > 0 && args[0] == "test")
+            return VisualTests.Run(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Assets", "Resources", "Data")));
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;
         string dataDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Assets", "Resources", "Data"));

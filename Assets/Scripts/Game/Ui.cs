@@ -12,18 +12,20 @@ namespace RiseToGlory.Game
     /// <summary>Theme colours and small helpers for building uGUI from code.</summary>
     public static class Ui
     {
-        public static readonly Color Bg = Hex("#0D1117");
-        public static readonly Color PanelColor = Hex("#161B22");
-        public static readonly Color Panel2 = Hex("#1F2630");
-        public static readonly Color Panel3 = Hex("#2A3340");
-        public static readonly Color Accent = Hex("#E3B341");
-        public static readonly Color Text = Hex("#E6EDF3");
-        public static readonly Color Muted = Hex("#8B949E");
-        public static readonly Color Good = Hex("#3FB950");
-        public static readonly Color Bad = Hex("#F85149");
-        public static readonly Color Warn = Hex("#D29922");
-        public static readonly Color ButtonColor = Hex("#2F3B4C");
-        public static readonly Color ButtonPrimary = Hex("#238636");
+        // "Floodlit matchday" palette (see Core/Palette.cs). Accent is the floodlight signal colour.
+        public static readonly Color Bg = Hex(Palette.Night);
+        public static readonly Color PanelColor = Hex(Palette.Panel);
+        public static readonly Color Panel2 = Hex(Palette.Panel2);
+        public static readonly Color Panel3 = Hex(Palette.Track);
+        public static readonly Color Accent = Hex(Palette.Signal);
+        public static readonly Color Text = Hex(Palette.Chalk);
+        public static readonly Color Muted = Hex(Palette.ChalkDim);
+        public static readonly Color Good = Hex(Palette.Grass);
+        public static readonly Color Bad = Hex(Palette.Card);
+        public static readonly Color Warn = Hex(Palette.Amber);
+        public static readonly Color ButtonColor = Hex(Palette.Ghost);
+        public static readonly Color ButtonPrimary = Hex(Palette.Signal);
+        public static readonly Color Ink = Hex(Palette.SignalInk);
 
         public static Color Hex(string hex)
         {
@@ -33,15 +35,15 @@ namespace RiseToGlory.Game
         public static Color ReadableOn(Color bg)
         {
             float lum = 0.299f * bg.r + 0.587f * bg.g + 0.114f * bg.b;
-            return lum > 0.6f ? new Color(0.08f, 0.08f, 0.08f) : Color.white;
+            return lum > 0.6f ? Ink : Text;
         }
 
         public static Color StatColour(int v)
         {
             if (v >= 80) return Good;
-            if (v >= 70) return Hex("#9BE05F");
-            if (v >= 60) return Hex("#E3D341");
-            if (v >= 50) return Hex("#F0883E");
+            if (v >= 70) return Hex("#A6D96A");
+            if (v >= 60) return Accent;
+            if (v >= 50) return Warn;
             return Bad;
         }
 

@@ -20,7 +20,7 @@ namespace RiseToGlory.Core
     /// All career rules: creation, weekly training, events, matches, season end, offers.
     /// Pure C# with no Unity dependency, so it can be tested headlessly.
     /// </summary>
-    public class Career
+    public partial class Career
     {
         public readonly GameDatabase Db;
         public readonly CareerState S;
@@ -371,6 +371,7 @@ namespace RiseToGlory.Core
                 }
                 else
                 {
+                    report.leagueRound = round;
                     PlayOwnMatch(fx.home, fx.away, report, out fx.homeGoals, out fx.awayGoals);
                     fx.played = true;
                     ApplyResult(fx);
@@ -438,6 +439,7 @@ namespace RiseToGlory.Core
             // ---- Player contribution and feed ----
             float quality = Math.Max(0.4f, Math.Min(1.45f, 1f + (ovr - myLevel) * 0.04f));
             var events = new List<KeyValuePair<int, string>>();
+            var goalLog = new List<GoalMoment>();
             string mine = TeamName(S.clubId);
             string opp = TeamName(home ? awayId : homeId);
 
@@ -446,21 +448,29 @@ namespace RiseToGlory.Core
                 int minute = rng.Range(1, 91);
                 bool onPitch = minutes > 0 && minute >= onMinute && minute <= offMinute;
                 string text;
+                int who = 0;
                 if (onPitch && rng.Chance(Ratings.GoalShare(p.position) * quality))
                 {
                     report.goals++;
                     text = $"GOAL! {mine}. YOU SCORE!";
+                    who = 1;
                 }
                 else if (onPitch && rng.Chance(Ratings.AssistShare(p.position) * quality))
                 {
                     report.assists++;
                     text = $"GOAL! {mine}. Your assist!";
+                    who = 2;
                 }
                 else text = $"Goal, {mine}.";
                 events.Add(new KeyValuePair<int, string>(minute, text));
+                goalLog.Add(new GoalMoment { minute = minute, forUs = true, who = who });
             }
             for (int i = 0; i < against; i++)
-                events.Add(new KeyValuePair<int, string>(rng.Range(1, 91), $"Goal, {opp}."));
+            {
+                int minute = rng.Range(1, 91);
+                events.Add(new KeyValuePair<int, string>(minute, $"Goal, {opp}."));
+                goalLog.Add(new GoalMoment { minute = minute, forUs = false });
+            }
 
             if (report.selection == Selection.Substitute) events.Add(new KeyValuePair<int, string>(onMinute, "You come off the bench."));
             if (report.selection == Selection.Starter && minutes < 90) events.Add(new KeyValuePair<int, string>(offMinute, "You are substituted."));
@@ -495,8 +505,12 @@ namespace RiseToGlory.Core
                 report.manOfTheMatch = report.rating >= 8.3 || (report.rating >= 7.6 && rng.Chance(0.35));
             }
 
+            int injuryBefore = p.injuryWeeks;
             ApplyMatchToPlayer(report, forGoals, against);
             report.summary = BuildSummary(report, forGoals, against);
+            report.onMinute = onMinute;
+            report.offMinute = offMinute;
+            BuildTicks(report, home, goalLog, injuryBefore == 0 && p.injuryWeeks > 0);
         }
 
         void ApplyMatchToPlayer(MatchReport m, int forGoals, int against)
@@ -1049,6 +1063,7 @@ namespace RiseToGlory.Core
                     report.penaltiesWon = through;
                     int a = rng.Range(3, 6), b = a - 1 - (rng.Chance(0.3) ? 1 : 0);
                     report.feed.Add(through ? $"Penalties: {TeamName(S.clubId)} win {a}-{Math.Max(0, b)}!" : $"Penalties: {TeamName(S.clubId)} lose {Math.Max(0, b)}-{a}.");
+                    AddPenaltyTick(report, through, a, Math.Max(0, b));
                     report.summary += through ? " Through on penalties!" : " Out on penalties.";
                 }
                 if (!through)

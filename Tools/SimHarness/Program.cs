@@ -25,7 +25,7 @@ static class Program
         var retireAge = new List<int>();
         var topFlightSeasons = new List<int>();
         var stGoalsPerSeason = new List<float>();
-        int releases = 0, poaches = 0, loans = 0;
+        int releases = 0, poaches = 0, loans = 0, ticksShown = 0;
         var trophyCounts = new Dictionary<string, int>();
         var seasonWeeks = new List<int>();
         var cupGames = new List<int>();
@@ -54,6 +54,12 @@ static class Program
                         break;
                     case Phase.Match:
                         career.PlayMatch();
+                        if (Environment.GetEnvironmentVariable("TICKS") == "1" && log && career.S.status == CareerStatus.Professional && career.S.lastMatch.minutes > 0 && ticksShown++ < 2)
+                        {
+                            var lm = career.S.lastMatch;
+                            Console.WriteLine($"\n--- Ticker: {career.TeamName(lm.homeId)} v {career.TeamName(lm.awayId)} ({lm.competition}{(lm.cup ? " " + lm.cupRound : "")}) final rating {lm.rating} ---");
+                            foreach (var t in lm.ticks) Console.WriteLine($"{t.minute,3}' {t.home}-{t.away}  [{(t.rating > 0 ? t.rating.ToString("0.0") : " - ")}] {(t.mine ? "*" : " ")} {t.kind,-9} {t.text}");
+                        }
                         peak = Math.Max(peak, career.Overall);
                         break;
                     case Phase.SeasonReview:

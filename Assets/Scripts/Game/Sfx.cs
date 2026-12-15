@@ -19,6 +19,7 @@ namespace RiseToGlory.Game
         FullTime,   // three blasts
         Bad,        // injury, release, defeat
         Fanfare,    // end of season, big moment
+        Chance,     // short crowd "ooh" for a near miss
     }
 
     /// <summary>
@@ -86,7 +87,7 @@ namespace RiseToGlory.Game
             nextSource = (nextSource + 1) % pool.Length;
             src.Stop();
             src.clip = list[idx];
-            float pitchSpread = s == Sound.Goal || s == Sound.FullTime || s == Sound.Whistle ? 0.03f : 0.07f;
+            float pitchSpread = s == Sound.Goal || s == Sound.Chance || s == Sound.FullTime || s == Sound.Whistle ? 0.03f : 0.07f;
             src.pitch = 1f + (float)(rnd.NextDouble() * 2 - 1) * pitchSpread;
             src.volume = vol * BaseVolume(s) * volumeScale * (0.88f + (float)rnd.NextDouble() * 0.12f);
             if (delay > 0f) src.PlayDelayed(delay); else src.Play();
@@ -102,6 +103,7 @@ namespace RiseToGlory.Game
                 case Sound.Back: return 0.5f;
                 case Sound.Goal: return 0.75f;
                 case Sound.Whistle: case Sound.FullTime: return 0.45f;
+                case Sound.Chance: return 0.38f;
                 default: return 0.65f;
             }
         }
@@ -128,6 +130,7 @@ namespace RiseToGlory.Game
             for (int i = 0; i < 2; i++) Add(Sound.FullTime, Whistle(new[] { 0.22f, 0.22f, 0.85f }, 2850f + i * 150f, r));
             for (int i = 0; i < 3; i++) Add(Sound.Bad, Thud(95f + i * 15f, r));
             for (int i = 0; i < 2; i++) Add(Sound.Fanfare, Fanfare(i == 0 ? 523.25f : 587.33f, r));
+            for (int i = 0; i < 4; i++) Add(Sound.Chance, Crowd(1.0f + i * 0.18f, r));
         }
 
         void Add(Sound s, float[] data)

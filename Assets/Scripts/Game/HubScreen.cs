@@ -463,6 +463,14 @@ namespace RiseToGlory.Game
             int trophiesBefore = S.trophies.Count;
             C.PlayMatch();
             var m = S.lastMatch;
+
+            // Matches with a ticker play out live; the ticker handles sounds and returns to the hub
+            if (m.valid && m.selection != Selection.NoFixture && m.ticks != null && m.ticks.Count > 0)
+            {
+                App.SaveNow();
+                App.Show(new MatchTickerScreen(S.phase == Phase.SeasonReview, S.trophies.Count > trophiesBefore));
+                return;
+            }
             if (m.valid && m.selection != Selection.NoFixture)
             {
                 int forGoals = m.playerIsHome ? m.homeGoals : m.awayGoals;

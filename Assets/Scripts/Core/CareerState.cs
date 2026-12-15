@@ -159,6 +159,22 @@ namespace RiseToGlory.Core
         public int overallBefore, overallAfter;
     }
 
+    public enum TickKind { KickOff, HalfTime, FullTime, Goal, Chance, Save, Action, SubOn, SubOff, Injury, Penalties, Info }
+
+    /// <summary>One moment in the live match ticker. Scores and rating are the state after this moment.</summary>
+    [Serializable]
+    public class TickEvent
+    {
+        public int minute;
+        public TickKind kind;
+        public bool forUs;       // good news for the player's team
+        public bool mine;        // involves the player
+        public bool good = true; // for the player's own actions: positive or a mistake
+        public string text;
+        public int home, away;   // score after this moment
+        public float rating;     // player's live rating after this moment (0 = not on the pitch yet)
+    }
+
     [Serializable]
     public class MatchReport
     {
@@ -179,6 +195,9 @@ namespace RiseToGlory.Core
         public bool manOfTheMatch;
         public List<string> feed = new List<string>();
         public string summary;
+        public List<TickEvent> ticks = new List<TickEvent>();
+        public int leagueRound = -1;   // league round played this week, -1 for cup ties
+        public int onMinute, offMinute;
     }
 
     [Serializable]

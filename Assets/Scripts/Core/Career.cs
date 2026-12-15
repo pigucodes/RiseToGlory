@@ -409,7 +409,8 @@ namespace RiseToGlory.Core
                 if (score >= -1.5)
                 {
                     report.selection = Selection.Starter;
-                    minutes = (p.fitness < 50 || rng.Chance(0.2)) ? rng.Range(58, 88) : 90;
+                    // Goalkeepers play the full match; outfield starters are sometimes taken off
+                    minutes = p.position == Position.GK ? 90 : (p.fitness < 50 || rng.Chance(0.2)) ? rng.Range(58, 88) : 90;
                     onMinute = 0;
                     offMinute = minutes;
                 }

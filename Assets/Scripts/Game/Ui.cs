@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RiseToGlory.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -295,6 +296,29 @@ namespace RiseToGlory.Game
             }
             flagCache[path] = s;
             return s;
+        }
+
+        /// <summary>Club crest sprite, or null if the club has none.</summary>
+        public static Sprite CrestSprite(ClubData club) =>
+            club == null || string.IsNullOrEmpty(club.crest) ? null : LoadSprite("Crests/" + club.crest, club.crest);
+
+        /// <summary>The club crest at the given size, or a colour swatch in the club colours if there is no crest.</summary>
+        public static Image Crest(Transform parent, ClubData club, float size)
+        {
+            var sprite = CrestSprite(club);
+            if (sprite != null) return Icon(parent, sprite, size);
+            var swatch = Box(parent, club != null ? Hex(club.primaryColour) : Panel3, "Swatch");
+            swatch.raycastTarget = false;
+            Size(swatch, size * 0.7f, size * 0.85f);
+            if (club != null)
+            {
+                var stripe = Box(swatch.transform, Hex(club.secondaryColour), "Stripe");
+                stripe.raycastTarget = false;
+                var r = stripe.rectTransform;
+                r.anchorMin = new Vector2(0.4f, 0); r.anchorMax = new Vector2(0.6f, 1);
+                r.offsetMin = r.offsetMax = Vector2.zero;
+            }
+            return swatch;
         }
 
         /// <summary>A square image (trophy icon etc.), aspect preserved.</summary>

@@ -44,6 +44,7 @@ namespace RiseToGlory.Game
             Ui.Size(clubBox, 420, 50);
             var clubColour = club != null ? Ui.Hex(club.primaryColour) : Ui.Panel2;
             string loan = string.IsNullOrEmpty(S.parentClubId) ? "" : $"  <size=16>(loan from {C.ClubName(S.parentClubId)})</size>";
+            if (club != null) Ui.Crest(clubBox.transform, club, 42);
             Ui.Size(Ui.Label(clubBox.transform, $"<b>{C.TeamName(S.clubId)}</b>{loan}", 24, Ui.ReadableOn(clubColour), FontStyles.Normal, TextAlignmentOptions.Center), -1, -1, 1);
 
             string when = S.phase == Phase.Retired ? "Retired"
@@ -283,7 +284,15 @@ namespace RiseToGlory.Game
             }
             string comp = m.cup ? $"<color={Ui.ColourTag(Ui.Accent)}>{m.competition}{(string.IsNullOrEmpty(m.cupRound) ? "" : " · " + m.cupRound)}</color>  " : "";
             string pens = m.penalties ? (m.penaltiesWon ? "  (won on penalties)" : "  (lost on penalties)") : "";
-            Ui.Label(box.transform, $"{comp}Last match: <b>{C.TeamName(m.homeId)} {m.homeGoals}-{m.awayGoals} {C.TeamName(m.awayId)}</b>{pens}", 22);
+            var scoreRow = Ui.Rect(box.transform, "Score");
+            Ui.Row(scoreRow, 10, 0);
+            Ui.Size(scoreRow, -1, 40);
+            Ui.Size(Ui.Label(scoreRow, $"{comp}Last match:", 22), -1, -1, 0);
+            Ui.Crest(scoreRow, App.Db.Club(m.homeId), 34);
+            Ui.Size(Ui.Label(scoreRow, $"<b>{C.TeamName(m.homeId)} {m.homeGoals}-{m.awayGoals} {C.TeamName(m.awayId)}</b>", 22), -1, -1, 0);
+            Ui.Crest(scoreRow, App.Db.Club(m.awayId), 34);
+            if (pens.Length > 0) Ui.Size(Ui.Label(scoreRow, pens.Trim(), 20, Ui.Muted), -1, -1, 0);
+            Ui.Size(Ui.Rect(scoreRow, "Fill"), -1, -1, 1);
             var colour = m.minutes == 0 ? Ui.Muted : m.rating >= 7.5f ? Ui.Good : m.rating >= 6.5f ? Ui.Text : Ui.Warn;
             Ui.Label(box.transform, m.summary, 20, colour);
 
@@ -318,7 +327,7 @@ namespace RiseToGlory.Game
                 var row = Ui.Box(list, Ui.Panel2, "Offer");
                 Ui.Row(row, 14, 14);
                 var club = App.Db.Club(o.clubId);
-                if (club != null) Ui.Size(Ui.Box(row.transform, Ui.Hex(club.primaryColour), "Swatch"), 10, 60);
+                if (club != null) Ui.Crest(row.transform, club, 56);
                 var flagCode = o.type == OfferType.Retire ? null : C.LeagueFlagOf(o.clubId);
                 var flag = string.IsNullOrEmpty(flagCode) ? null : Ui.FlagSprite(flagCode);
                 if (flag != null) Ui.Flag(row.transform, flag, 28);
@@ -373,7 +382,7 @@ namespace RiseToGlory.Game
             Ui.Label(panel.transform, S.competitionName, 24, Ui.Text, FontStyles.Bold);
 
             var header = Ui.Rect(panel.transform, "Header");
-            TableRowLayout(header, "#", "Team", "P", "GD", "Pts", Ui.Muted, 17, false);
+            TableRowLayout(header, "#", "Team", "P", "GD", "Pts", Ui.Muted, 17, false, null, true);
 
             var list = Ui.Scroll(panel.transform, 0);
             var table = C.SortedTable();
@@ -382,7 +391,7 @@ namespace RiseToGlory.Game
                 var r = table[i];
                 bool me = r.clubId == S.clubId;
                 var rowBox = Ui.Box(list, me ? Ui.Panel3 : (i % 2 == 0 ? Ui.PanelColor : Ui.Panel2), r.clubId);
-                TableRowLayout(rowBox.transform, $"{i + 1}", C.ClubName(r.clubId), $"{r.played}", $"{r.goalsFor - r.goalsAgainst:+0;-0;0}", $"{r.points}", me ? Ui.Accent : Ui.Text, 19, me);
+                TableRowLayout(rowBox.transform, $"{i + 1}", C.ClubName(r.clubId), $"{r.played}", $"{r.goalsFor - r.goalsAgainst:+0;-0;0}", $"{r.points}", me ? Ui.Accent : Ui.Text, 19, me, App.Db.Club(r.clubId), true);
             }
 
             var cupLines = C.CupStatusLines();
@@ -407,12 +416,17 @@ namespace RiseToGlory.Game
             }
         }
 
-        static void TableRowLayout(Transform row, string pos, string team, string p, string gd, string pts, Color colour, float size, bool bold)
+        static void TableRowLayout(Transform row, string pos, string team, string p, string gd, string pts, Color colour, float size, bool bold, ClubData club = null, bool crestColumn = false)
         {
             var g = Ui.Row(row.GetComponent<RectTransform>(), 6, 4);
             g.padding = new RectOffset(8, 8, 4, 4);
             var style = bold ? FontStyles.Bold : FontStyles.Normal;
             Ui.Size(Ui.Label(row, pos, size, colour, style, TextAlignmentOptions.Center), 34);
+            if (crestColumn)
+            {
+                if (club != null) Ui.Crest(row, club, 24);
+                else Ui.Size(Ui.Rect(row, "NoCrest"), 24, 24);
+            }
             Ui.Size(Ui.Label(row, team, size, colour, style), -1, -1, 1);
             Ui.Size(Ui.Label(row, p, size, colour, style, TextAlignmentOptions.Center), 40);
             Ui.Size(Ui.Label(row, gd, size, colour, style, TextAlignmentOptions.Center), 50);

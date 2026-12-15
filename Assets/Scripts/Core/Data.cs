@@ -33,6 +33,7 @@ namespace RiseToGlory.Core
         public int academy;      // 1-100 youth set-up quality
         public string primaryColour;
         public string secondaryColour;
+        public string crest;     // crest image in Resources/Crests (empty = colour swatch)
     }
 
     [Serializable]

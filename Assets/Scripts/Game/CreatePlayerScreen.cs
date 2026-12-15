@@ -148,8 +148,7 @@ namespace RiseToGlory.Game
                 row.gameObject.AddComponent<Tooltip>().text =
                     $"<b>{c.name}</b>\nAcademy rating {c.academy}. A typical U18 starter here is about {u18} OVR (you're {myOvr}).\nFirst-team level {c.strength}.";
 
-                var swatch = Ui.Box(row.transform, Ui.Hex(c.primaryColour), "Swatch");
-                Ui.Size(swatch, 10, 34);
+                Ui.Crest(row.transform, c, 36);
                 Ui.Size(Ui.Label(row.transform, (selected ? "<b>> " : "<b>") + c.name + "</b>", 22), -1, -1, 1);
                 Ui.Size(Ui.Label(row.transform, $"{c.academy}", 22, Ui.StatColour(c.academy), FontStyles.Bold, TextAlignmentOptions.Center), 120);
                 Ui.Size(Ui.Label(row.transform, $"{u18}", 22, u18 > myOvr + 2 ? Ui.Warn : Ui.Text, FontStyles.Normal, TextAlignmentOptions.Center), 120);

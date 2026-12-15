@@ -251,22 +251,29 @@ namespace RiseToGlory.Game
 
             Ui.Header(main, "Training", "Choose this week's session", Ui.Text, 20);
             var opts = C.TrainingOptions();
+            // Rows of three that share the column's width (a fixed-size grid pushed the table off screen).
             var grid = Ui.Rect(main, "Options");
-            var g = grid.gameObject.AddComponent<UnityEngine.UI.GridLayoutGroup>();
-            g.cellSize = new Vector2(330, 74);
-            g.spacing = new Vector2(10, 10);
-            g.constraint = UnityEngine.UI.GridLayoutGroup.Constraint.FixedColumnCount;
-            g.constraintCount = 3;
-            Ui.Size(grid, -1, 74 * ((opts.Count + 2) / 3) + 10 * ((opts.Count - 1) / 3));
+            Ui.Column(grid, 10);
+            Transform rowT = null;
             for (int i = 0; i < opts.Count; i++)
             {
+                if (i % 3 == 0)
+                {
+                    var r = Ui.Rect(grid, "Row");
+                    Ui.Row(r, 10).childForceExpandWidth = true;
+                    Ui.Size(r, -1, 74);
+                    rowT = r;
+                }
                 var o = opts[i];
                 string stats = o.stats.Length > 0 ? string.Join(", ", o.stats.Select(s => Ratings.Name(s, S.player.position))) : "";
                 string tip = $"<b>{o.name}</b>\n{o.description}" + (stats.Length > 0 ? $"\nImproves: {stats}" : "") + (o.fitnessCost > 0 ? $"\nFitness cost: {o.fitnessCost}" : "");
                 var colour = o.rest || o.rehab ? Ui.Panel3 : Ui.ButtonColor;
-                Ui.Button(grid, $"<size=17><b><color={Ui.ColourTag(Ui.Accent)}>{i + 1}</color></b></size>   {o.name}" + (stats.Length > 0 && stats.Length < 40 ? $"\n<size=16><color={Ui.ColourTag(Ui.Muted)}>{stats}</color></size>" : ""),
+                var b = Ui.Button(rowT, $"<size=17><b><color={Ui.ColourTag(Ui.Accent)}>{i + 1}</color></b></size>   {o.name}" + (stats.Length > 0 && stats.Length < 40 ? $"\n<size=16><color={Ui.ColourTag(Ui.Muted)}>{stats}</color></size>" : ""),
                     () => DoTrain(o.id), colour, 74, 21, tip);
+                Ui.Size(b, 0, 74, 1);
             }
+            for (int k = opts.Count; rowT != null && k % 3 != 0; k++)   // pad a short last row so its buttons keep the same width
+                Ui.Size(Ui.Rect(rowT, "Pad"), 0, 74, 1);
 
             if (S.player.fitness < 45)
                 Ui.Label(main, "You're exhausted. Consider resting this week.", 19, Ui.Warn);

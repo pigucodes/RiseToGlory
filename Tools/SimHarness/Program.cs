@@ -22,7 +22,8 @@ static class Program
             string root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", ".."));
             int changelog = ChangelogTests.Run(Path.Combine(root, "Assets", "Resources", "Data"), Path.Combine(root, "ProjectSettings", "ProjectSettings.asset"));
             int seasonSim = SeasonSimTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
-            return visual | menu | offers | academies | changelog | seasonSim;
+            int radio = RadioTests.Run();
+            return visual | menu | offers | academies | changelog | seasonSim | radio;
         }
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;

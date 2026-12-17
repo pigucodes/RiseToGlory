@@ -66,7 +66,11 @@ namespace RiseToGlory.Game
                 "Stat ups, fanfares, events and bad news.");
             VolumeRow(p, "Radio", S.radio, v => { S.SetCategory(SoundCategory.Radio, v); Radio.ApplyVolume(); }, null);
 
-            Ui.Header(p, "Radio", Radio.HasSongs ? "Your songs play shuffled on the hub." : "No songs yet. Drop .ogg, .mp3 or .wav files in the Radio folder.", Ui.Text, 20);
+            var failedSongs = Radio.FailedTitles.ToList();
+            string radioSub = !Radio.HasSongs ? "No songs yet. Drop .ogg, .mp3 or .wav files in the Radio folder; new songs are picked up within a few seconds."
+                : $"{Radio.SongCount} song{(Radio.SongCount == 1 ? "" : "s")} found, played shuffled." +
+                  (failedSongs.Count > 0 ? $" Couldn't play: {string.Join(", ", failedSongs.Take(3))}{(failedSongs.Count > 3 ? $" and {failedSongs.Count - 3} more" : "")}." : "");
+            Ui.Header(p, "Radio", radioSub, Ui.Text, 20);
             var radioRow = Row(p, "Songs folder", $"Also played: {Radio.ProjectFolder}");
             Ui.Size(Ui.Button(radioRow, "Open folder", () => Application.OpenURL(new System.Uri(Radio.SaveFolder).AbsoluteUri), Ui.ButtonColor, 44, 18, Radio.SaveFolder, Sound.Select), 220);
             Ui.Size(Ui.Button(radioRow, "Look for new songs", () => { Radio.Rescan(); App.Show(this); }, Ui.ButtonColor, 44, 18, null, Sound.Select), 260);

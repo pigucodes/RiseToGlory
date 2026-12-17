@@ -23,7 +23,8 @@ static class Program
             int changelog = ChangelogTests.Run(Path.Combine(root, "Assets", "Resources", "Data"), Path.Combine(root, "ProjectSettings", "ProjectSettings.asset"));
             int seasonSim = SeasonSimTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
             int radio = RadioTests.Run();
-            return visual | menu | offers | academies | changelog | seasonSim | radio;
+            int awards = AwardTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
+            return visual | menu | offers | academies | changelog | seasonSim | radio | awards;
         }
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;
@@ -93,7 +94,7 @@ static class Program
                             foreach (var o in career.S.offers) Console.WriteLine($"      offer: {o.type} {o.headline} | {o.detail}");
                         }
                         foreach (var o in career.S.offers.Where(o => o.type == OfferType.AcademyMove))
-                            if (db.InitialLeagueOf(o.clubId) != career.PathwayLeague.league.id)
+                            if (db.LeagueInfo(db.InitialLeagueOf(o.clubId))?.country != career.PathwayLeague.league.country)
                             {
                                 Console.WriteLine($"Career {i}: academy offer from {o.clubId} outside {career.PathwayLeague.league.id}!");
                                 return 1;

@@ -73,6 +73,7 @@ namespace RiseToGlory.Core
     public class SeasonStats
     {
         public int appearances, starts, minutes, goals, assists, cleanSheets, motm;
+        public int leagueGoals;   // goals in league matches only (Golden Boot)
         public float ratingSum;
         public float AverageRating => appearances > 0 ? ratingSum / appearances : 0f;
     }

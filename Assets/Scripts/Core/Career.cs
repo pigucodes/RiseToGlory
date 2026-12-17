@@ -603,6 +603,7 @@ namespace RiseToGlory.Core
                 if (m.selection == Selection.Starter) st.starts++;
                 st.minutes += m.minutes;
                 st.goals += m.goals;
+                if (!m.cup) st.leagueGoals += m.goals;
                 st.assists += m.assists;
                 st.ratingSum += m.rating;
                 if (m.manOfTheMatch) st.motm++;
@@ -701,6 +702,7 @@ namespace RiseToGlory.Core
                 AwardTrophy(pro ? S.competitionName : $"{S.competitionName} (youth)", pro ? "league" : "youth", pro ? Db.LeagueInfo(S.competitionKey)?.trophy : null);
                 S.reviewNotes.Add($"Champions! {TeamName(S.clubId)} win the {S.competitionName}.");
             }
+            SeasonAwardsCheck();
             int wonThisSeason = S.trophies.Count(t => t.seasonYear == S.seasonYear);
             if (wonThisSeason > 0)
                 S.reviewNotes.Add($"Trophies this season: {string.Join(", ", S.trophies.Where(t => t.seasonYear == S.seasonYear).Select(t => t.name))}.");
@@ -1191,6 +1193,40 @@ namespace RiseToGlory.Core
             }
         }
 
+        /// <summary>Golden Boot (league top scorer) and Ballon d'Or (best player), professionals only.</summary>
+        void SeasonAwardsCheck()
+        {
+            if (S.status != CareerStatus.Professional) return;
+            var p = S.player;
+            var st = S.season;
+            var league = Db.LeagueInfo(S.competitionKey);
+            if (league != null && rng.Chance(SeasonAwards.GoldenBootChance(st.leagueGoals, S.rounds)))
+            {
+                AwardTrophy($"{league.name} {SeasonAwards.GoldenBoot}", "award", "GoldenBoot");
+                S.reviewNotes.Add($"Golden Boot! Your {st.leagueGoals} league goals make you the {league.name}'s top scorer.");
+            }
+            var mine = S.trophies.Where(t => t.seasonYear == S.seasonYear).ToList();
+            var inputs = new AwardInputs
+            {
+                overall = Overall,
+                reputation = p.reputation,
+                appearances = st.appearances,
+                goals = st.goals,
+                assists = st.assists,
+                averageRating = st.AverageRating,
+                eliteLeague = SeasonAwards.IsEliteLeague(Db, S.competitionKey),
+                wonLeague = mine.Any(t => t.kind == "league"),
+                wonChampionsLeague = mine.Any(t => t.icon == "UCL"),
+            };
+            if (rng.Chance(SeasonAwards.BallonDorChance(inputs)))
+            {
+                AwardTrophy(SeasonAwards.BallonDor, "award", "BallonDor");
+                p.reputation = Clamp(p.reputation + 5, 0, 100);
+                S.reviewNotes.Add($"Ballon d'Or! {p.name} is named the best player in the world.");
+                AddNews($"{p.name} wins the Ballon d'Or.");
+            }
+        }
+
         void AwardTrophy(string name, string kind, string icon)
         {
             S.trophies.Add(new TrophyRecord { name = name, kind = kind, icon = string.IsNullOrEmpty(icon) ? "Medal" : icon, clubId = S.clubId, seasonYear = S.seasonYear });
@@ -1204,6 +1240,8 @@ namespace RiseToGlory.Core
                 list.Add(new KeyValuePair<string, string>(l.name, string.IsNullOrEmpty(l.trophy) ? "Medal" : l.trophy));
             foreach (var c in Db.Cups)
                 list.Add(new KeyValuePair<string, string>(c.name, string.IsNullOrEmpty(c.trophy) ? "Medal" : c.trophy));
+            list.Add(new KeyValuePair<string, string>(SeasonAwards.GoldenBoot, "GoldenBoot"));
+            list.Add(new KeyValuePair<string, string>(SeasonAwards.BallonDor, "BallonDor"));
             return list;
         }
 

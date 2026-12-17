@@ -79,7 +79,9 @@ namespace RiseToGlory.Game
 
             // Still to win
             var won = new HashSet<string>(groups.Select(g => g.name));
-            var missing = C.WinnableTrophies().Where(t => !won.Contains(t.Key)).ToList();
+            // Awards are named per league ("Premier League Golden Boot"): any one of them ticks off the award
+            var wonAwardIcons = new HashSet<string>(groups.Where(g => g.kind == "award").Select(g => g.icon));
+            var missing = C.WinnableTrophies().Where(t => !won.Contains(t.Key) && !wonAwardIcons.Contains(t.Value)).ToList();
             if (missing.Count > 0)
             {
                 Ui.Header(scroll, "Still to win", null, Ui.Text, 20);

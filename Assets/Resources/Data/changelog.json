@@ -2,6 +2,14 @@
   "stage": "Pre-alpha testing",
   "versions": [
     {
+      "version": "0.7.1",
+      "date": "2026-12-17",
+      "title": "Better portraits",
+      "changes": [
+        "Player portraits redrawn: smooth outlined shapes, proper eyes and brows, shaded hair with highlights, a real jawline and a tighter frame on the face."
+      ]
+    },
+    {
       "version": "0.7.0",
       "date": "2026-12-17",
       "title": "Agent, awards and your look",

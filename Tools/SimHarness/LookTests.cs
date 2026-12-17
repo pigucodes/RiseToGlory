@@ -56,7 +56,7 @@ static class LookTests
         Check(Near(Px(afroImg, size, 0.5, 0.15), PlayerLook.HairColours[0]) && Px(img, size, 0.5, 0.15).a == 0, "an afro fills the space above a bald head");
 
         var beard = new PlayerLook { skin = 0, hairStyle = 1, hairColour = 0, facialHair = Array.IndexOf(PlayerLook.FacialHair, "Beard") };
-        Check(Near(Px(PortraitPainter.Paint(beard, "#C8102E", "#FFFFFF", size), size, 0.45, 0.61), PlayerLook.HairColours[0]), "a beard covers the jaw");
+        Check(Near(Px(PortraitPainter.Paint(beard, "#C8102E", "#FFFFFF", size), size, 0.45, 0.60), PlayerLook.HairColours[0]), "a beard covers the jaw");
 
         // Contact sheet for eyeballing: every hair style, plus every skin tone and facial hair.
         if (pngFolder != null)

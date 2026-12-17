@@ -242,6 +242,8 @@ namespace RiseToGlory.Core
         public string lastEventResult;
 
         public TrainingReport lastTraining = new TrainingReport();
+        public List<string> agentAsked = new List<string>();   // clubs the agent approached this season
+        public string agentTargetId;                            // club the agent agreed a summer move with
         public string lastFocusId;             // last training focus that wasn't rest or rehab (season sim repeats it)
         public MatchReport lastMatch = new MatchReport();
 

@@ -195,7 +195,8 @@ namespace RiseToGlory.Game
             var k = S.contract;
             Ui.Label(card.transform,
                 $"{C.ClubName(k.clubId)}  ·  {k.kind}\n" +
-                $"<color={Ui.ColourTag(Ui.Muted)}>{k.role}  ·  £{k.wage:N0}/wk  ·  until {k.endYear + 1}</color>", 19);
+                $"<color={Ui.ColourTag(Ui.Muted)}>{k.role}  ·  £{k.wage:N0}/wk  ·  until {k.endYear + 1}</color>\n" +
+                $"Value  <b><color={Ui.ColourTag(Ui.Accent)}>{Career.FormatMoney(C.MarketValue)}</color></b>", 19);
         }
 
         // So the overall counts up when it has changed since the hub was last shown (same career only).
@@ -243,7 +244,26 @@ namespace RiseToGlory.Game
                 case Phase.Retired: BuildRetired(main.transform); break;
             }
             if (S.phase == Phase.Training || S.phase == Phase.Event || S.phase == Phase.Match)
-                SimSeasonButton(main.transform);
+            {
+                var actions = Ui.Rect(main.transform, "Actions");
+                Ui.Row(actions, 10).childForceExpandWidth = true;
+                Ui.Size(actions, -1, 46);
+                SimSeasonButton(actions);
+                AgentButton(actions);
+            }
+        }
+
+        /// <summary>Opens the agent: ask any club whether they'd sign you.</summary>
+        void AgentButton(Transform parent)
+        {
+            var b = Ui.Button(parent, "Talk to your agent  (A)", () => App.Show(new AgentScreen()), Ui.ButtonColor, 46, 18,
+                $"Worth {Career.FormatMoney(C.MarketValue)}. Ask any club whether they'd sign you ({C.AgentApproachesLeft} approaches left this season).", Sound.Select);
+            Ui.Size(b, 0, 46, 1);
+        }
+
+        public override void OnRawKey(string key)
+        {
+            if (key == "a" && S.phase != Phase.Retired) App.Show(new AgentScreen());
         }
 
         /// <summary>Plays out the rest of the season in one go and stops at the season review.</summary>
@@ -262,7 +282,7 @@ namespace RiseToGlory.Game
                     App.Refresh();
                 },
                 confirmSim ? Ui.Bad : Ui.ButtonColor, 46, 18, tip, Sound.Select);
-            Ui.Size(b, -1, 46);
+            Ui.Size(b, 0, 46, 1);
         }
 
         public override bool OnBack()
@@ -453,6 +473,7 @@ namespace RiseToGlory.Game
                 Ui.Size(Ui.Button(row.transform, $"[{i + 1}] {(o.type == OfferType.Retire ? "Retire" : "Accept")}", () => DoOffer(idx), colour, 52, 20, null, o.type == OfferType.Retire ? Sound.Back : Sound.Confirm), 180);
             }
 
+            AgentButton(main);
             if (!S.mustChooseOffer)
                 Ui.Button(main, $"Stay at {C.ClubName(S.clubId)} and start next season  (Space)", () => DoStay(), Ui.ButtonColor, 62, 22, null, Sound.Confirm);
             else

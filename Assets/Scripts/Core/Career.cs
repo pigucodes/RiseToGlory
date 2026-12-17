@@ -725,6 +725,7 @@ namespace RiseToGlory.Core
 
             if (S.status == CareerStatus.Academy) AcademyDecisions(rec, levelThisSeason, roundsThisSeason);
             else ProDecisions(rec, startsThisSeason, roundsThisSeason);
+            AgentDealAtSeasonEnd();
 
             S.phase = Phase.SeasonReview;
         }
@@ -999,6 +1000,7 @@ namespace RiseToGlory.Core
             S.week = 0;
             S.season = new SeasonStats();
             S.seasonStartOverall = Overall;
+            S.agentAsked = new List<string>();
             S.phase = Phase.Training;
             S.lastTraining = new TrainingReport();
             S.lastMatch = new MatchReport();

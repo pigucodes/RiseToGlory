@@ -2,6 +2,20 @@
   "stage": "Pre-alpha testing",
   "versions": [
     {
+      "version": "0.7.0",
+      "date": "2026-12-17",
+      "title": "Agent, awards and your look",
+      "changes": [
+        "Talk to your agent (A on the hub): ask any club in any league whether they'd sign you. Three approaches a season. In the summer an interested club's offer arrives at once; during the season it's waiting at the season review.",
+        "Your transfer value is shown on the player card. It depends on your rating, age, reputation and contract, and clubs can only sign you if they can afford it.",
+        "New season awards: the Golden Boot for your league's top scorer and the Ballon d'Or, both with their own trophies in the cabinet.",
+        "Player customisation: pick skin tone, hair style, hair colour and facial hair. Your portrait wears your club's shirt. Click it on the hub to change it later.",
+        "Serie A academies: start your career in Italy, in the Campionato Primavera 1.",
+        "Saudi Pro League clubs now pay two and a half times the usual wages.",
+        "Radio fixes: songs with unusual characters in their names now play, new songs are picked up while the game runs, and titles drop the \"(Official Video)\" clutter."
+      ]
+    },
+    {
       "version": "0.6.0",
       "date": "2026-12-15",
       "title": "Sim season",

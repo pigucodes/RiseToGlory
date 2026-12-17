@@ -31,6 +31,7 @@ namespace RiseToGlory.Core
         public float form = 6.5f;  // rolling match rating
         public int reputation = 5; // 0-100
         public int injuryWeeks;
+        public PlayerLook look;    // appearance (null in older saves: see PlayerLook.Of)
     }
 
     [Serializable]

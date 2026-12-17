@@ -19,6 +19,7 @@ namespace RiseToGlory.Game
         int leagueIndex;          // which academy league (country) the list shows
         uint seed = (uint)Environment.TickCount;
         PlayerState preview;
+        PlayerLook look;          // appearance, kept across re-rolls
 
         // Which save slot this career goes into; secret careers (slots 5-7) get a stat editor.
         readonly int slot;
@@ -37,6 +38,7 @@ namespace RiseToGlory.Game
         public override void Build(RectTransform root)
         {
             if (preview == null) Roll();
+            if (look == null) look = PlayerLook.Random(seed);
 
             var page = Ui.Fill(Ui.Rect(root, "CreatePlayer"), 40);
             Ui.Column(page, 20);
@@ -98,6 +100,7 @@ namespace RiseToGlory.Game
             Ui.Pin(cardEdge.rectTransform, left: true, thickness: 6);
             var top = Ui.Rect(card.transform, "Top");
             Ui.Row(top, 20);
+            PortraitButton(top, 120);
             var ovrCol = Ui.Rect(top, "Ovr");
             Ui.Column(ovrCol, 0, 0, TextAnchor.MiddleCenter);
             Ui.Size(ovrCol, 140);
@@ -133,11 +136,27 @@ namespace RiseToGlory.Game
                 Ui.Label(stats, $"<color={Ui.ColourTag(Ui.StatColour(v))}><b>{v}</b></color>  {Ratings.Name(s, position)}", 22);
             }
 
-            Ui.Button(card.transform, "Re-roll attributes", () => { seed = seed * 747796405u + 2891336453u; Roll(); App.Show(this); }, Ui.ButtonColor, 46, 20,
-                "Generate a different version of this player. Potential is hidden. Scouts only give a range.");
+            var buttons = Ui.Rect(card.transform, "Buttons");
+            Ui.Row(buttons, 10).childForceExpandWidth = true;
+            Ui.Size(buttons, -1, 46);
+            Ui.Size(Ui.Button(buttons, "Re-roll attributes", () => { seed = seed * 747796405u + 2891336453u; Roll(); App.Show(this); }, Ui.ButtonColor, 46, 20,
+                "Generate a different version of this player. Potential is hidden. Scouts only give a range."), 0, 46, 1);
+            Ui.Size(Ui.Button(buttons, "Customise look", OpenLook, Ui.ButtonColor, 46, 20, "Skin tone, hair and facial hair.", Sound.Select), 0, 46, 1);
 
             Ui.Size(Ui.Rect(form.transform, "Spacer"), -1, -1, 0, 1);
             StartButton(form.transform);
+        }
+
+        ClubData KitClub => academyId != null ? App.Db.Club(academyId) : null;
+
+        void OpenLook() => App.Show(new LookScreen(look, KitClub, () => App.Show(this)));
+
+        /// <summary>The portrait in the academy's shirt; click it to change the look.</summary>
+        void PortraitButton(Transform parent, float size)
+        {
+            var b = Ui.Button(parent, "", OpenLook, Ui.Panel3, size, 18, "Customise your look", Sound.Select);
+            Ui.Size(b, size, size);
+            Ui.Fill(Ui.Icon(b.transform, Art.Portrait(look, KitClub), size).rectTransform);
         }
 
         void StartButton(Transform parent)
@@ -277,6 +296,7 @@ namespace RiseToGlory.Game
             Roll(false); // pick up final name and nation with the same seed: same attributes
             preview.name = playerName.Trim();
             if (secret) Career.ApplyCustomStats(preview, custom, customPotential);
+            preview.look = look.Clamped();
             var career = Career.StartNew(App.Db, preview, academyId, StartYear(), seed ^ (uint)Environment.TickCount);
             App.StartCareer(career, slot);
         }

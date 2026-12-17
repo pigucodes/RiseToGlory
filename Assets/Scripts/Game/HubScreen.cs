@@ -154,16 +154,25 @@ namespace RiseToGlory.Game
             Ui.Fill(posLabel.rectTransform);
             ovrBox.gameObject.AddComponent<Tooltip>().text = "Overall rating. Calculated from your attributes, weighted by position.";
 
-            var infoCol = Ui.Rect(top, "Info");
+            // Portrait in the club's shirt: click to change the look
+            var face = Ui.Button(top, "", () => App.Show(new LookScreen(p.look ??= PlayerLook.Of(p), C.Club, () => App.Refresh())),
+                new Color(Ui.Bg.r, Ui.Bg.g, Ui.Bg.b, 0.9f), 132, 18, "Change your look", Sound.Select);
+            Ui.Size(face, 132, 132);
+            Ui.Fill(Ui.Icon(face.transform, Art.Portrait(PlayerLook.Of(p), C.Club), 132).rectTransform);
+
+            var potCol = Ui.Rect(top, "Potential");
+            Ui.Column(potCol, 0, 0, TextAnchor.MiddleLeft);
+            Ui.Size(potCol, -1, 132, 1);
+            Ui.Label(potCol, "Potential", 17, Ui.Muted);
+            Ui.Display(potCol, $"{p.potentialLow}-{p.potentialHigh}", 30, Ui.Text, TextAlignmentOptions.Left, true, true);
+
+            var infoCol = Ui.Rect(card.transform, "Info");
             Ui.Column(infoCol, 2, 0, TextAnchor.MiddleLeft);
-            Ui.Size(infoCol, -1, 132, 1);
             Ui.Display(infoCol, p.name, 34, Ui.Text, TextAlignmentOptions.Left, true, true);
-            Ui.Label(infoCol, Ratings.PositionName(p.position), 19, Ui.Muted);
             var nationRow = Ui.Rect(infoCol, "Nation");
             Ui.Row(nationRow, 8);
             Ui.Flag(nationRow, Ui.FlagSprite(App.Db.FlagCode(p.nation)), 20);
-            Ui.Size(Ui.Label(nationRow, $"{p.nation}  <color={Ui.ColourTag(Ui.Muted)}>·  Age {p.age}</color>", 19), -1, -1, 1);
-            Ui.Label(infoCol, $"<color={Ui.ColourTag(Ui.Muted)}>Potential</color>  <b>{p.potentialLow}-{p.potentialHigh}</b>", 19);
+            Ui.Size(Ui.Label(nationRow, $"{p.nation}  <color={Ui.ColourTag(Ui.Muted)}>·  {Ratings.PositionName(p.position)}  ·  Age {p.age}</color>", 19), -1, -1, 1);
 
             Section(card.transform, "Attributes");
             foreach (var s in Ratings.FaceStats(p.position))

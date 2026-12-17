@@ -110,6 +110,36 @@ namespace RiseToGlory.Game
             return glow = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
         }
 
+        static readonly Dictionary<string, Sprite> portraits = new Dictionary<string, Sprite>();
+
+        /// <summary>The player's 2D portrait in a club's shirt (no club: a plain training top). Cached per look and kit.</summary>
+        public static Sprite Portrait(PlayerLook look, ClubData club)
+        {
+            look = (look ?? new PlayerLook()).Clamped();
+            string shirt = club?.primaryColour ?? "#2E5E4E", trim = club?.secondaryColour ?? Palette.Chalk;
+            string key = look.Key + shirt + trim;
+            if (portraits.TryGetValue(key, out var cached) && cached != null) return cached;
+
+            const int n = 256;
+            var rgba = PortraitPainter.Paint(look, shirt, trim, n);
+            var px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+            {
+                int src = ((n - 1 - y) * n + x) * 4;   // painter is top row first, textures bottom row first
+                px[y * n + x] = new Color32(rgba[src], rgba[src + 1], rgba[src + 2], rgba[src + 3]);
+            }
+            var tex = NewTex(n, n);
+            tex.SetPixels32(px);
+            tex.Apply();
+            if (portraits.Count > 48)   // the look screen makes one per change: don't keep them all
+            {
+                foreach (var old in portraits.Values) if (old != null) { Object.Destroy(old.texture); Object.Destroy(old); }
+                portraits.Clear();
+            }
+            return portraits[key] = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
+        }
+
         static Texture2D NewTex(int w, int h) => new Texture2D(w, h, TextureFormat.RGBA32, false)
         {
             wrapMode = TextureWrapMode.Clamp,

@@ -25,7 +25,8 @@ static class Program
             int radio = RadioTests.Run();
             int awards = AwardTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
             int agent = AgentTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
-            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent;
+            int look = LookTests.Run(Environment.GetEnvironmentVariable("LOOK_PNG"));
+            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look;
         }
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;

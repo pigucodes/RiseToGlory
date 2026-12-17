@@ -24,7 +24,9 @@ static class AcademyTests
     {
         failures = 0;
         var ids = db.PathwayLeagues.Select(l => l.league.id).ToList();
-        Check(ids.Contains("eng-1") && ids.Contains("esp-1") && ids.Contains("usa-1") && ids.Contains("sau-1"), "four academy leagues: " + string.Join(",", ids));
+        Check(ids.Contains("eng-1") && ids.Contains("esp-1") && ids.Contains("usa-1") && ids.Contains("sau-1") && ids.Contains("ita-1"), "five academy leagues: " + string.Join(",", ids));
+        var juv = Career.StartNew(db, Career.RollPlayer("T", "Italy", Position.ST, 16, 3), "JUV", 2026, 4);
+        Check(juv.PathwayLeague.league.id == "ita-1" && juv.S.competitionClubs.All(id => db.InitialLeagueOf(id) == "ita-1"), "Italian academy plays in an Italian youth league");
         Check(db.TopLeague.league.id == "eng-1", "Premier League stays the default academy league");
 
         var bcn = Start(db, "BCN");

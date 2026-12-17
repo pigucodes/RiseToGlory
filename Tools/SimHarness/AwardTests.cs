@@ -44,6 +44,11 @@ static class AwardTests
         var names = c.WinnableTrophies().Select(t => t.Key).ToList();
         Check(names.Contains("Ballon d'Or") && names.Contains("Golden Boot"), "cabinet lists the Ballon d'Or and Golden Boot");
 
+        // Saudi clubs pay more: a per-league wage multiplier in the data.
+        var hil = db.Club("HIL"); var avl = db.Club("AVL");
+        Check(c.WageAt("HIL") >= 2 * Career.ProWage(c.Overall, hil.reputation), $"Saudi wages at least double, got {c.WageAt("HIL")} vs {Career.ProWage(c.Overall, hil.reputation)}");
+        Check(c.WageAt("AVL") == Career.ProWage(c.Overall, avl.reputation), "Premier League wages unchanged");
+
         Console.WriteLine(failures == 0 ? "AwardTests: all passed" : $"AwardTests: {failures} failure(s)");
         return failures == 0 ? 0 : 1;
     }

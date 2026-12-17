@@ -20,7 +20,8 @@ namespace RiseToGlory.Core
         public int relegationSpots;
         public string youthLeagueName;
         public string reserveLeagueName;
-        public int maxRounds;          // 0 = full double round robin; otherwise the season stops after this many rounds (MLS: 34)
+        public int maxRounds;
+        public float wageMultiplier;   // pay compared with the usual scale (0 or missing = 1; Saudi Pro League pays more)          // 0 = full double round robin; otherwise the season stops after this many rounds (MLS: 34)
     }
 
     [Serializable]

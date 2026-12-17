@@ -11,6 +11,7 @@
     "promotionSpots": 0,
     "relegationSpots": 0,
     "maxRounds": 0,
+    "wageMultiplier": 2.5,
     "youthLeagueName": "Saudi U19 League",
     "reserveLeagueName": "Saudi U21 League"
   },

@@ -1438,7 +1438,7 @@ namespace RiseToGlory.Core
             var c = Db.Club(clubId);
             int ovr = Overall;
             string role = RoleFor(ovr, c.strength);
-            int wage = ProWage(ovr, c.reputation);
+            int wage = WageAt(clubId);
             return new Offer
             {
                 type = type,
@@ -1490,7 +1490,16 @@ namespace RiseToGlory.Core
             };
         }
 
-        static int ProWage(int ovr, int reputation)
+        /// <summary>What a club would pay you now: the usual scale times its league's wage multiplier.</summary>
+        public int WageAt(string clubId)
+        {
+            var c = Db.Club(clubId);
+            float mult = Db.LeagueInfo(MembershipOfClub(clubId)?.leagueId ?? Db.InitialLeagueOf(clubId))?.wageMultiplier ?? 0f;
+            int w = ProWage(Overall, c?.reputation ?? 50);
+            return mult > 0 && Math.Abs(mult - 1f) > 0.001f ? (int)(Math.Round(w * mult / 50.0) * 50) : w;
+        }
+
+        public static int ProWage(int ovr, int reputation)
         {
             double w = 350 * Math.Pow(1.14, ovr - 55) * (0.5 + reputation / 100.0);
             return Math.Max(500, (int)(Math.Round(w / 50.0) * 50));

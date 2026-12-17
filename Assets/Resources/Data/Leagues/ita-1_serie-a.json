@@ -6,11 +6,12 @@
     "flag": "it",
     "trophy": "SerieA",
     "tier": 1,
+    "academyPathway": true,
     "season": "2026-27",
     "promotionSpots": 0,
     "relegationSpots": 3,
-    "youthLeagueName": "",
-    "reserveLeagueName": ""
+    "youthLeagueName": "Campionato Primavera 1",
+    "reserveLeagueName": "Serie C"
   },
   "clubs": [
     { "id": "ATA", "name": "Atalanta", "shortName": "Atalanta", "strength": 81, "reputation": 78, "academy": 88, "primaryColour": "#1E71B8", "secondaryColour": "#1A1A1A", "crest": "ATA" },

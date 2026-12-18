@@ -9,6 +9,7 @@ namespace RiseToGlory.Core
         public int overall, reputation, appearances, goals, assists;
         public float averageRating;
         public bool eliteLeague, wonLeague, wonChampionsLeague;
+        public bool wonWorldCup, wonContinental;   // last summer
     }
 
     /// <summary>End-of-season individual awards. Other players' stats aren't simulated, so these are chances
@@ -35,6 +36,7 @@ namespace RiseToGlory.Core
                            + a.reputation / 200.0
                            + (a.wonLeague ? 0.25 : 0)
                            + (a.wonChampionsLeague ? 0.5 : 0)
+                           + (a.wonWorldCup ? 0.6 : a.wonContinental ? 0.3 : 0)
                            + (a.overall - 84) * 0.06;
             return Math.Max(0, Math.Min(0.9, (score - 2.6) / 1.2));
         }

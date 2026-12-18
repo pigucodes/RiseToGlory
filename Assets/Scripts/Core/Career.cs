@@ -25,6 +25,7 @@ namespace RiseToGlory.Core
         public readonly GameDatabase Db;
         public readonly CareerState S;
         readonly Rng rng;
+        bool neutralVenue;             // summer tournament games: no home advantage
         double weightMultiplier = 1.0; // reputation weight of the match being played (cups use their prestige)
 
         const double EventChancePerWeek = 0.28;
@@ -192,6 +193,11 @@ namespace RiseToGlory.Core
         /// <summary>What the player's club plays this week, league or cup. Null if nothing.</summary>
         public UpcomingMatch NextMatch()
         {
+            var tour = S.tournament;
+            if (tour != null && tour.active)
+                return PlayerTournamentFixture(tour, out var th, out var ta)
+                    ? new UpcomingMatch { competition = tour.name, round = tour.stage, home = th, away = ta }
+                    : null;
             var slot = CurrentSlot;
             if (slot == null) return null;
             if (slot.international)
@@ -343,6 +349,7 @@ namespace RiseToGlory.Core
         public int SimulateRestOfSeason()
         {
             int weeks = 0, guard = 0;
+            bool inTournament = S.tournament != null && S.tournament.active;   // play the tournament out, then stop at the new season
             while (guard++ < 1000)
             {
                 switch (S.phase)
@@ -356,6 +363,7 @@ namespace RiseToGlory.Core
                     case Phase.Match:
                         PlayMatch();
                         weeks++;
+                        if (inTournament && !S.tournament.active) return weeks;
                         break;
                     default:
                         return weeks;   // season review or retired
@@ -409,6 +417,7 @@ namespace RiseToGlory.Core
         public void PlayMatch()
         {
             if (S.phase != Phase.Match) return;
+            if (S.tournament != null && S.tournament.active) { PlayTournamentWeek(); return; }
             var p = S.player;
             var slot = CurrentSlot;
             var report = new MatchReport { valid = true, round = S.week, competition = S.competitionName };
@@ -982,7 +991,14 @@ namespace RiseToGlory.Core
             return true;
         }
 
+        /// <summary>After the season review: this summer's tournament first (if you're in it), then the new season.</summary>
         void StartNextSeason()
+        {
+            if (TryStartSummerTournament()) return;   // the season begins when the tournament ends
+            BeginNextSeason();
+        }
+
+        void BeginNextSeason()
         {
             S.seasonYear++;
             SetupSeason();
@@ -1247,6 +1263,8 @@ namespace RiseToGlory.Core
                 eliteLeague = SeasonAwards.IsEliteLeague(Db, S.competitionKey),
                 wonLeague = mine.Any(t => t.kind == "league"),
                 wonChampionsLeague = mine.Any(t => t.icon == "UCL"),
+                wonWorldCup = S.trophies.Any(t => t.kind == "international" && t.seasonYear == S.seasonYear - 1 && t.icon == "WorldCup"),
+                wonContinental = S.trophies.Any(t => t.kind == "international" && t.seasonYear == S.seasonYear - 1 && t.icon != "WorldCup"),
             };
             if (rng.Chance(SeasonAwards.BallonDorChance(inputs)))
             {
@@ -1272,6 +1290,9 @@ namespace RiseToGlory.Core
                 list.Add(new KeyValuePair<string, string>(c.name, string.IsNullOrEmpty(c.trophy) ? "Medal" : c.trophy));
             list.Add(new KeyValuePair<string, string>(SeasonAwards.GoldenBoot, "GoldenBoot"));
             list.Add(new KeyValuePair<string, string>(SeasonAwards.BallonDor, "BallonDor"));
+            var conf = NationOf(MyNationTeam)?.confederation;
+            foreach (var t in Db.Tournaments.Where(t => t.id == "world-cup" || (conf != null && t.confederations.Contains(conf))))
+                list.Add(new KeyValuePair<string, string>(t.name, string.IsNullOrEmpty(t.trophy) ? "Medal" : t.trophy));
             return list;
         }
 
@@ -1309,8 +1330,9 @@ namespace RiseToGlory.Core
 
         void SimScore(float home, float away, out int hg, out int ag)
         {
-            double lh = Math.Max(0.15, Math.Min(4.5, 1.40 * Math.Exp((home - away) / 11.0)));
-            double la = Math.Max(0.15, Math.Min(4.5, 1.12 * Math.Exp((away - home) / 11.0)));
+            double homeBase = neutralVenue ? 1.26 : 1.40, awayBase = neutralVenue ? 1.26 : 1.12;   // tournaments: no home side
+            double lh = Math.Max(0.15, Math.Min(4.5, homeBase * Math.Exp((home - away) / 11.0)));
+            double la = Math.Max(0.15, Math.Min(4.5, awayBase * Math.Exp((away - home) / 11.0)));
             hg = rng.Poisson(lh);
             ag = rng.Poisson(la);
         }

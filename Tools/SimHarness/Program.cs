@@ -40,6 +40,8 @@ static class Program
         var startLeague = Environment.GetEnvironmentVariable("ACADEMY_LEAGUE");
         var top = (string.IsNullOrEmpty(startLeague) ? db.TopLeague : db.LeagueFile(startLeague)).clubs;
         var peakOvr = new List<int>();
+        var capsPerCareer = new List<int>();
+        int worldCups = 0, worldCupCareers = 0;
         var retireAge = new List<int>();
         var topFlightSeasons = new List<int>();
         var stGoalsPerSeason = new List<float>();
@@ -114,6 +116,9 @@ static class Program
             foreach (var t in career.S.trophies) trophyCounts[t.name] = trophyCounts.TryGetValue(t.name, out var tc) ? tc + 1 : 1;
             if (log) Console.WriteLine($"Trophies: {string.Join(", ", career.S.trophies.Select(t => $"{t.name} {t.seasonYear}"))}");
             peakOvr.Add(peak);
+            capsPerCareer.Add(career.S.international?.caps ?? 0);
+            worldCups += career.S.trophies.Count(t => t.icon == "WorldCup");
+            if (career.S.trophies.Any(t => t.icon == "WorldCup")) worldCupCareers++;
             retireAge.Add(career.S.player.age);
             topFlightSeasons.Add(topSeasons);
             if (log) Console.WriteLine($"Retired at {career.S.player.age}. Peak OVR {peak}. Top-flight seasons: {topSeasons}");
@@ -123,6 +128,7 @@ static class Program
         Console.WriteLine($"Peak OVR: avg {peakOvr.Average():0.0}, min {peakOvr.Min()}, max {peakOvr.Max()}");
         Console.WriteLine($"Peak OVR >= 80: {peakOvr.Count(x => x >= 80) * 100.0 / careers:0}%   >= 85: {peakOvr.Count(x => x >= 85) * 100.0 / careers:0}%");
         Console.WriteLine($"Retire age: avg {retireAge.Average():0.0}, min {retireAge.Min()}, max {retireAge.Max()}");
+        Console.WriteLine($"Caps: avg {capsPerCareer.Average():0.0}, careers with a cap {capsPerCareer.Count(x => x > 0) * 100.0 / careers:0}%, World Cups won {worldCups} (in {worldCupCareers * 100.0 / careers:0.0}% of careers)");
         Console.WriteLine($"Top-flight seasons: avg {topFlightSeasons.Average():0.0}; careers with any: {topFlightSeasons.Count(x => x > 0) * 100.0 / careers:0}%");
         if (stGoalsPerSeason.Count > 0) Console.WriteLine($"Pro striker goals/season (20+ apps): avg {stGoalsPerSeason.Average():0.0}, max {stGoalsPerSeason.Max()}");
         Console.WriteLine($"Academy releases: {releases}, poach offers seen: {poaches}, loans taken: {loans}");

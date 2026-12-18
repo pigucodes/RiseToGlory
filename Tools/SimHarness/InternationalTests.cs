@@ -35,6 +35,7 @@ static partial class InternationalTests
         DataIsComplete(db);
         NationTeamsWork(db);
         CallUpsAndInternationalWeeks(db);
+        SummerTournaments(db);
         Console.WriteLine(failures == 0 ? "InternationalTests: all passed" : $"InternationalTests: {failures} failure(s)");
         return failures == 0 ? 0 : 1;
     }

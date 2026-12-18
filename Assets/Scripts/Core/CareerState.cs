@@ -87,6 +87,34 @@ namespace RiseToGlory.Core
         public int goals;
     }
 
+    /// <summary>One group of a summer tournament. Nation ids ("nat:xx") in clubId/home/away.</summary>
+    [Serializable]
+    public class TournamentGroup
+    {
+        public string name;
+        public List<TableRow> table = new List<TableRow>();
+        public List<Fixture> fixtures = new List<Fixture>();
+    }
+
+    /// <summary>A summer international tournament. Saved mid-tournament, so `active` (not null) says one is on.</summary>
+    [Serializable]
+    public class TournamentRun
+    {
+        public bool active;           // the player's tournament is in progress (one match a week)
+        public string id, name, trophy;
+        public int year;              // the summer it's played in
+        public double prestige = 1.0;
+        public List<TournamentGroup> groups = new List<TournamentGroup>();
+        public int groupMatchdays;
+        public List<string> knockout = new List<string>();   // teams still in, in bracket order (empty during the groups)
+        public int matchday;          // the next matchday to play, from 1
+        public string stage;          // "Group stage, matchday 2", "Round of 16", "Quarter-final", "Semi-final", "Final"
+        public bool playerIn;         // the player is in the squad
+        public string playerTeam;     // the player's nation id
+        public string exitStage;      // where the player's nation went out (empty while still in, or if they won)
+        public string winner;
+    }
+
     [Serializable]
     public class SeasonRecord
     {
@@ -255,6 +283,7 @@ namespace RiseToGlory.Core
 
         public TrainingReport lastTraining = new TrainingReport();
         public InternationalState international = new InternationalState();
+        public TournamentRun tournament = new TournamentRun();   // this summer's (or last summer's) tournament; see active
         public List<string> agentAsked = new List<string>();   // clubs the agent approached this season
         public string agentTargetId;                            // club the agent agreed a summer move with
         public string lastFocusId;             // last training focus that wasn't rest or rehab (season sim repeats it)

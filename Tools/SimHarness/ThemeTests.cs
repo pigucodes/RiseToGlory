@@ -24,6 +24,7 @@ static class ThemeTests
         MenuIsFloodlit();
         EraThemesNamed(Path.Combine(root, "Assets", "Resources", "Data"));
         NotARecolour();
+        FontFilesExist(Path.Combine(root, "Assets", "Resources", "Fonts"));
         Console.WriteLine(failures == 0 ? "ThemeTests: all passed" : $"ThemeTests: {failures} failure(s)");
         return failures == 0 ? 0 : 1;
     }
@@ -108,5 +109,14 @@ static class ThemeTests
         var eras = new[] { Themes.Floodlit, Themes.GoldenAge, Themes.MaradonaEra, Themes.SambaStars };
         Check(eras.Select(t => t.shape).Distinct().Count() == eras.Length, "Floodlit and each era have their own shapes");
         Check(eras.Select(t => t.displayFont).Distinct().Count() == eras.Length, "Floodlit and each era have their own display font");
+    }
+
+    static void FontFilesExist(string fontDir)
+    {
+        foreach (var t in Themes.All)
+            foreach (var f in new[] { t.displayFont, t.displayBoldFont, t.bodyFont, t.bodyBoldFont })
+                Check(File.Exists(Path.Combine(fontDir, f + ".ttf")), $"{t.id}: font {f}.ttf is in Resources/Fonts");
+        foreach (var family in new[] { "PlayfairDisplay", "CourierPrime", "VT323", "Archivo", "RussoOne", "Exo2" })
+            Check(File.Exists(Path.Combine(fontDir, $"OFL-{family}.txt")), $"licence OFL-{family}.txt is in Resources/Fonts");
     }
 }

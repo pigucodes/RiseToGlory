@@ -1072,6 +1072,7 @@ namespace RiseToGlory.Core
             S.cups = new List<CupRun>();
             foreach (var def in Db.Cups)
             {
+                if (!def.ActiveIn(S.seasonYear)) continue;
                 var entrants = new List<string>();
                 foreach (var lid in def.leagueIds) entrants.AddRange(Membership(lid).clubIds);
                 foreach (var q in def.qualifiers) entrants.AddRange(QualifiedClubs(q.leagueId, q.spots));
@@ -1234,7 +1235,7 @@ namespace RiseToGlory.Core
                 if (run.winner == S.clubId && run.playerClubEntered && S.status == CareerStatus.Professional)
                 {
                     var def = Db.Cup(run.cupId);
-                    AwardTrophy(run.name, def != null && def.country == "Europe" ? "continental" : "cup", def?.trophy);
+                    AwardTrophy(run.name, def != null && def.Continental ? "continental" : "cup", def?.trophy);
                 }
             }
         }

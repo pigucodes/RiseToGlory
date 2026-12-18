@@ -13,6 +13,22 @@ static partial class ClassicsTests
         DissolvedNation();
         EraEventsCupsMoneyAwards();
         LegendStart();
+        CupYears();
+    }
+
+    /// <summary>Cups that only existed in some years (the League Cup from 1960), and South America's continental cup.</summary>
+    static void CupYears()
+    {
+        var def = new CupDef { id = "lc", name = "League Cup", fromYear = 1960, untilYear = 1999 };
+        Check(!def.ActiveIn(1959) && def.ActiveIn(1960) && def.ActiveIn(1999) && !def.ActiveIn(2000), "a cup runs only in its years");
+        Check(new CupDef().ActiveIn(1900) && new CupDef().ActiveIn(2100), "a cup with no years always runs");
+        Check(new CupDef { country = "Europe" }.Continental && new CupDef { country = "South America" }.Continental && !new CupDef { country = "England" }.Continental, "continental cups: Europe and South America");
+
+        var db = MiniEra();
+        db.Cups.Add(new CupDef { id = "lc", name = "League Cup", leagueIds = new List<string> { "l1" }, fromYear = 1960 });
+        var p = Career.RollPlayer("Cup", "England", Position.ST, 16, 3);
+        Check(!Career.StartNew(db, p, "a", 1958, 3).S.cups.Any(r => r.cupId == "lc"), "no League Cup in 1958");
+        Check(Career.StartNew(db, Career.RollPlayer("Cup", "England", Position.ST, 16, 3), "a", 1961, 3).S.cups.Any(r => r.cupId == "lc"), "a League Cup in 1961");
     }
 
     static void LegendStart()

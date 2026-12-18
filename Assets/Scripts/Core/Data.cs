@@ -86,6 +86,13 @@ namespace RiseToGlory.Core
         public float endFraction = 0.9f;     // where the final falls
         public float prestige = 1f;          // reputation weight of its matches
         public List<CupName> names = new List<CupName>();   // later names, e.g. the European Cup became the Champions League in 1992
+        public int fromYear;    // first season it's played (0 = always), e.g. the League Cup from 1960
+        public int untilYear;   // last season it's played (0 = still is)
+
+        public bool ActiveIn(int year) => (fromYear <= 0 || year >= fromYear) && (untilYear <= 0 || year <= untilYear);
+
+        /// <summary>A continental club cup (Europe's or South America's), not a domestic one.</summary>
+        public bool Continental => country == "Europe" || country == "South America";
 
         /// <summary>The cup's name in a season starting this year.</summary>
         public string NameIn(int year)

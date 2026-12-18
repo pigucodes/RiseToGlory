@@ -667,6 +667,7 @@ namespace RiseToGlory.Core
                 p.form += (6.2f - p.form) * 0.1f;
                 if (m.selection == Selection.NotSelected) p.morale = Clamp(p.morale - 3, 0, 100);
             }
+            if (m.minutes > 0) CheckMilestones(m);
         }
 
         string BuildSummary(MatchReport m, int forGoals, int against)
@@ -712,6 +713,7 @@ namespace RiseToGlory.Core
                 overallStart = S.seasonStartOverall,
                 overallEnd = Overall,
                 leaguePosition = pos,
+                youth = S.status == CareerStatus.Academy,
             };
             S.history.Add(rec);
 
@@ -1278,6 +1280,7 @@ namespace RiseToGlory.Core
         void AwardTrophy(string name, string kind, string icon)
         {
             S.trophies.Add(new TrophyRecord { name = name, kind = kind, icon = string.IsNullOrEmpty(icon) ? "Medal" : icon, clubId = S.clubId, seasonYear = S.seasonYear });
+            if (kind != "youth") Milestone("trophy:first", $"First senior trophy: the {name}.");
         }
 
         /// <summary>Every trophy that can be won with the current data: top-division titles and cups. Name and icon.</summary>

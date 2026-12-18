@@ -27,7 +27,8 @@ static class Program
             int agent = AgentTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
             int look = LookTests.Run(Environment.GetEnvironmentVariable("LOOK_PNG"));
             int intl = InternationalTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
-            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl;
+            int legacy = LegacyTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
+            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl | legacy;
         }
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;
@@ -42,6 +43,7 @@ static class Program
         var peakOvr = new List<int>();
         var capsPerCareer = new List<int>();
         int worldCups = 0, worldCupCareers = 0;
+        var legacies = new List<int>();
         var retireAge = new List<int>();
         var topFlightSeasons = new List<int>();
         var stGoalsPerSeason = new List<float>();
@@ -117,6 +119,7 @@ static class Program
             if (log) Console.WriteLine($"Trophies: {string.Join(", ", career.S.trophies.Select(t => $"{t.name} {t.seasonYear}"))}");
             peakOvr.Add(peak);
             capsPerCareer.Add(career.S.international?.caps ?? 0);
+            legacies.Add(career.LegacyRating);
             worldCups += career.S.trophies.Count(t => t.icon == "WorldCup");
             if (career.S.trophies.Any(t => t.icon == "WorldCup")) worldCupCareers++;
             retireAge.Add(career.S.player.age);
@@ -129,6 +132,7 @@ static class Program
         Console.WriteLine($"Peak OVR >= 80: {peakOvr.Count(x => x >= 80) * 100.0 / careers:0}%   >= 85: {peakOvr.Count(x => x >= 85) * 100.0 / careers:0}%");
         Console.WriteLine($"Retire age: avg {retireAge.Average():0.0}, min {retireAge.Min()}, max {retireAge.Max()}");
         Console.WriteLine($"Caps: avg {capsPerCareer.Average():0.0}, careers with a cap {capsPerCareer.Count(x => x > 0) * 100.0 / careers:0}%, World Cups won {worldCups} (in {worldCupCareers * 100.0 / careers:0.0}% of careers)");
+        Console.WriteLine($"Legacy: avg {legacies.Average():0.0}, min {legacies.Min()}, max {legacies.Max()}, club legend (63+) {legacies.Count(x => x >= 63) * 100.0 / careers:0}%, all-time great (85+) {legacies.Count(x => x >= 85) * 100.0 / careers:0.0}%");
         Console.WriteLine($"Top-flight seasons: avg {topFlightSeasons.Average():0.0}; careers with any: {topFlightSeasons.Count(x => x > 0) * 100.0 / careers:0}%");
         if (stGoalsPerSeason.Count > 0) Console.WriteLine($"Pro striker goals/season (20+ apps): avg {stGoalsPerSeason.Average():0.0}, max {stGoalsPerSeason.Max()}");
         Console.WriteLine($"Academy releases: {releases}, poach offers seen: {poaches}, loans taken: {loans}");
@@ -191,6 +195,7 @@ static class Program
         var events = JsonSerializer.Deserialize<EventsFile>(File.ReadAllText(Path.Combine(dir, "events.json")), Json);
         var cups = JsonSerializer.Deserialize<CupsFile>(File.ReadAllText(Path.Combine(dir, "cups.json")), Json);
         var tournaments = JsonSerializer.Deserialize<TournamentsFile>(File.ReadAllText(Path.Combine(dir, "tournaments.json")), Json);
-        return new GameDatabase(leagues, nations, events, cups, tournaments);
+        var legends = JsonSerializer.Deserialize<LegendsFile>(File.ReadAllText(Path.Combine(dir, "legends.json")), Json);
+        return new GameDatabase(leagues, nations, events, cups, tournaments, legends);
     }
 }

@@ -24,7 +24,9 @@ namespace RiseToGlory.Game
             var cups = cupsAsset != null ? JsonUtility.FromJson<CupsFile>(cupsAsset.text) : null;
             var tournamentsAsset = Resources.Load<TextAsset>("Data/tournaments");
             var tournaments = tournamentsAsset != null ? JsonUtility.FromJson<TournamentsFile>(tournamentsAsset.text) : null;
-            return new GameDatabase(leagues, nations, events, cups, tournaments);
+            var legendsAsset = Resources.Load<TextAsset>("Data/legends");
+            var legends = legendsAsset != null ? JsonUtility.FromJson<LegendsFile>(legendsAsset.text) : null;
+            return new GameDatabase(leagues, nations, events, cups, tournaments, legends);
         }
 
         /// <summary>Version history and development stage (Data/changelog.json).</summary>

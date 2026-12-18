@@ -127,6 +127,17 @@ namespace RiseToGlory.Core
         public float averageRating;
         public int overallStart, overallEnd;
         public int leaguePosition;
+        public bool youth;   // an academy season (not counted in senior totals)
+    }
+
+    /// <summary>A career landmark: 100 goals, an international debut, a first trophy.</summary>
+    [Serializable]
+    public class Milestone
+    {
+        public string key;    // "goals:100", "caps:1", "trophy:first" (so each is recorded once)
+        public string text;
+        public int seasonYear;
+        public int age;
     }
 
     [Serializable]
@@ -283,7 +294,9 @@ namespace RiseToGlory.Core
 
         public TrainingReport lastTraining = new TrainingReport();
         public InternationalState international = new InternationalState();
-        public TournamentRun tournament = new TournamentRun();   // this summer's (or last summer's) tournament; see active
+        public TournamentRun tournament = new TournamentRun();
+        public List<Milestone> milestones = new List<Milestone>();
+        public int hatTricks;   // this summer's (or last summer's) tournament; see active
         public List<string> agentAsked = new List<string>();   // clubs the agent approached this season
         public string agentTargetId;                            // club the agent agreed a summer move with
         public string lastFocusId;             // last training focus that wasn't rest or rehab (season sim repeats it)

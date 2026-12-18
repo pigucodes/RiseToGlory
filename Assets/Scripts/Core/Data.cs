@@ -123,6 +123,25 @@ namespace RiseToGlory.Core
         }
     }
 
+    /// <summary>A real great's approximate career totals and honours, scored like the player's career.</summary>
+    [Serializable]
+    public class LegendData
+    {
+        public string name;
+        public string nation;
+        public string position;   // GK, DEF, MID or FWD
+        public int apps, goals, caps, intlGoals;
+        public int leagueTitles, domesticCups, championsLeagues, otherContinental;
+        public int worldCups, continentalTitles, ballonDors, goldenBoots;
+    }
+
+    [Serializable]
+    public class LegendsFile
+    {
+        public string note;
+        public List<LegendData> legends = new List<LegendData>();
+    }
+
     [Serializable]
     public class TournamentsFile
     {
@@ -194,6 +213,7 @@ namespace RiseToGlory.Core
         public readonly List<NationData> NationList = new List<NationData>();
         public readonly List<TournamentDef> Tournaments = new List<TournamentDef>();
         public readonly List<float> InternationalWeeks = new List<float>();
+        public readonly List<LegendData> Legends = new List<LegendData>();
 
         readonly Dictionary<string, ClubData> clubs = new Dictionary<string, ClubData>();
         readonly Dictionary<string, string> clubHomeLeague = new Dictionary<string, string>();
@@ -202,7 +222,7 @@ namespace RiseToGlory.Core
         /// <summary>Flag code for a nation name, or null if none.</summary>
         public string FlagCode(string nation) => nation != null && flagCodes.TryGetValue(nation, out var c) ? c : null;
 
-        public GameDatabase(IEnumerable<LeagueFile> leagues, NationsFile nations, EventsFile events, CupsFile cups = null, TournamentsFile tournaments = null)
+        public GameDatabase(IEnumerable<LeagueFile> leagues, NationsFile nations, EventsFile events, CupsFile cups = null, TournamentsFile tournaments = null, LegendsFile legends = null)
         {
             foreach (var l in leagues)
             {
@@ -232,6 +252,7 @@ namespace RiseToGlory.Core
                 }
             }
             if (events != null) Events.AddRange(events.events);
+            if (legends != null) Legends.AddRange(legends.legends);
             if (tournaments != null)
             {
                 Tournaments.AddRange(tournaments.tournaments);

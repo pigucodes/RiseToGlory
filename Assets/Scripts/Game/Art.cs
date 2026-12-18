@@ -322,18 +322,24 @@ namespace RiseToGlory.Game
 
         // Paint a backdrop at half resolution (the bilinear filter softens it), pixel by pixel: u, v run 0..1 from the
         // bottom left; f returns the colour.
-        static Sprite Painted(ThemeDef t, System.Func<ThemeDef, int, int, int, int, Color> f)
+        static Sprite Painted(ThemeDef t, System.Func<Paint, int, int, int, int, Color> f)
         {
             const int w = 960, h = 540;
+            var paint = new Paint { bg = Ui.Hex(t.bg), bg2 = Ui.Hex(t.bg2), text = Ui.Hex(t.text) };   // parsed once, not per pixel
             var tex = NewTex(w, h);
             var px = new Color32[w * h];
             for (int y = 0; y < h; y++)
                 for (int x = 0; x < w; x++)
-                    px[y * w + x] = f(t, x, y, w, h);
+                    px[y * w + x] = f(paint, x, y, w, h);
             tex.SetPixels32(px);
             tex.Apply(false, true);
             return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
         }
+
+        /// <summary>The theme colours a backdrop painter needs, already parsed.</summary>
+        struct Paint { public Color bg, bg2, text; }
+
+        static readonly Color AgedPaper = Ui.Hex("#8A6A3A");
 
         static float Radial(float x, float y, float cx, float cy, float radius)
         {
@@ -342,21 +348,21 @@ namespace RiseToGlory.Game
         }
 
         // The Classics shelf: a warm glow from the top centre (bg2) fading to the dark wood (bg).
-        static Color Shelf(ThemeDef t, int x, int y, int w, int h)
+        static Color Shelf(Paint t, int x, int y, int w, int h)
         {
             float g = Radial(x, y, w * 0.5f, h * 1.05f, w * 0.75f);
-            return Color.Lerp(Ui.Hex(t.bg), Ui.Hex(t.bg2), g * g);
+            return Color.Lerp(t.bg, t.bg2, g * g);
         }
 
         // Golden Age newsprint: 10% ink dots on a grid, a light patch top left, a brown, aged patch bottom right.
-        static Color Halftone(ThemeDef t, int x, int y, int w, int h)
+        static Color Halftone(Paint t, int x, int y, int w, int h)
         {
-            var paper = Ui.Hex(t.bg);
-            var ink = Ui.Hex(t.text);
+            var paper = t.bg;
+            var ink = t.text;
             float light = Radial(x, y, w * 0.18f, h * 0.85f, w * 0.45f) * 0.35f;
             float aged = Radial(x, y, w * 0.9f, h * 0.08f, w * 0.5f) * 0.10f;
             var col = Color.Lerp(paper, Color.white, light);
-            col = Color.Lerp(col, Ui.Hex("#8A6A3A"), aged);
+            col = Color.Lerp(col, AgedPaper, aged);
             if (x % 3 == 0 && y % 3 == 0) col = Color.Lerp(col, ink, 0.10f);
             col.a = 1;
             return col;
@@ -364,9 +370,9 @@ namespace RiseToGlory.Game
 
         // Samba Stars: a vertical gradient (bg at the bottom, bg2 at the top), faint diagonal bands at -35 degrees and a
         // lens flare top right.
-        static Color Stripes(ThemeDef t, int x, int y, int w, int h)
+        static Color Stripes(Paint t, int x, int y, int w, int h)
         {
-            var col = Color.Lerp(Ui.Hex(t.bg), Ui.Hex(t.bg2), y / (float)(h - 1));
+            var col = Color.Lerp(t.bg, t.bg2, y / (float)(h - 1));
             // Distance along the band normal at -35 degrees, in full-resolution pixels; 40px bands every 120px.
             float d = (x * 0.8192f + y * 0.5736f) * 2f;
             if (((d % 120f) + 120f) % 120f < 40f) col = Color.Lerp(col, Color.white, 0.04f);

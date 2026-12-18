@@ -46,9 +46,13 @@ namespace RiseToGlory.Game
         /// <summary>Switch the world screens read from, and the look and sound with it: "" for today (Floodlit), or a Classics era id.</summary>
         public void UseEra(string eraId)
         {
-            Db = DatabaseFor(eraId);
+            UseEraData(eraId);
             UseTheme(Themes.For(eraId));
         }
+
+        /// <summary>Switch only the world screens read from, keeping the current look: for screens that show an era's data
+        /// in another theme, such as the era picker on the Classics shelf.</summary>
+        public void UseEraData(string eraId) => Db = DatabaseFor(eraId);
 
         Image background, backdrop, overlay;
         bool fontsReady;

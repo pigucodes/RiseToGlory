@@ -27,6 +27,7 @@ static class ThemeTests
         FontFilesExist(Path.Combine(root, "Assets", "Resources", "Fonts"));
         NoHardCodedWhite(Path.Combine(root, "Assets", "Scripts", "Game"));
         CabinetReadsOnItsShelves(Path.Combine(root, "Assets", "Scripts", "Game", "TrophyCabinetScreen.cs"));
+        NoHitchOnEraChoice(Path.Combine(root, "Assets", "Scripts", "Game"));
         SoundSets();
         Console.WriteLine(failures == 0 ? "ThemeTests: all passed" : $"ThemeTests: {failures} failure(s)");
         return failures == 0 ? 0 : 1;
@@ -124,6 +125,21 @@ static class ThemeTests
                 Check(File.Exists(Path.Combine(fontDir, f + ".ttf")), $"{t.id}: font {f}.ttf is in Resources/Fonts");
         foreach (var family in new[] { "PlayfairDisplay", "CourierPrime", "VT323", "Archivo", "RussoOne", "Exo2" })
             Check(File.Exists(Path.Combine(fontDir, $"OFL-{family}.txt")), $"licence OFL-{family}.txt is in Resources/Fonts");
+    }
+
+    /// <summary>Choosing an era must not stall: the 960x540 backdrops are painted per pixel, so a painter may not parse
+    /// hex colours inside its loop, and the era picker loads the era's data without switching to (and painting) its look.</summary>
+    static void NoHitchOnEraChoice(string gameDir)
+    {
+        var art = File.ReadAllText(Path.Combine(gameDir, "Art.cs"));
+        foreach (var painter in new[] { "Shelf", "Halftone", "Stripes" })
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(art, @"static Color " + painter + @"\([^)]*\)\s*\{(?<body>(?:[^{}]|\{[^{}]*\})*)\}");
+            Check(m.Success, $"Art has the {painter} painter");
+            if (m.Success) Check(!m.Groups["body"].Value.Contains("Ui.Hex("), $"the {painter} painter parses hex colours for every pixel");
+        }
+        var picker = File.ReadAllText(Path.Combine(gameDir, "EraPickerScreen.cs"));
+        Check(!picker.Contains("App.UseEra("), "the era picker switches to the chosen era's whole look just to read its data");
     }
 
     /// <summary>The trophy cabinet's shelves are the same near-black board in every theme, so text drawn on them

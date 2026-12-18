@@ -1,0 +1,180 @@
+{
+  "internationalWeeks": [
+    0.15,
+    0.35,
+    0.6,
+    0.85
+  ],
+  "tournaments": [
+    {
+      "id": "world-cup",
+      "name": "FIFA World Cup",
+      "trophy": "WorldCup",
+      "confederations": [
+        "UEFA",
+        "CONMEBOL",
+        "CONCACAF",
+        "CAF",
+        "AFC",
+        "OFC"
+      ],
+      "slots": [
+        {
+          "confederation": "UEFA",
+          "count": 16
+        },
+        {
+          "confederation": "CAF",
+          "count": 10
+        },
+        {
+          "confederation": "AFC",
+          "count": 8
+        },
+        {
+          "confederation": "CONMEBOL",
+          "count": 7
+        },
+        {
+          "confederation": "CONCACAF",
+          "count": 6
+        },
+        {
+          "confederation": "OFC",
+          "count": 1
+        }
+      ],
+      "years": [
+        2030,
+        2034
+      ],
+      "hosts": [
+        "Spain, Portugal & Morocco",
+        "Saudi Arabia"
+      ],
+      "every": 4,
+      "teams": 48,
+      "groupSize": 4,
+      "advancePerGroup": 2,
+      "bestThirds": 8,
+      "prestige": 2.0
+    },
+    {
+      "id": "euros",
+      "name": "UEFA European Championship",
+      "trophy": "",
+      "confederations": [
+        "UEFA"
+      ],
+      "slots": [],
+      "years": [
+        2028
+      ],
+      "hosts": [
+        "UK & Ireland"
+      ],
+      "every": 4,
+      "teams": 24,
+      "groupSize": 4,
+      "advancePerGroup": 2,
+      "bestThirds": 4,
+      "prestige": 1.6
+    },
+    {
+      "id": "copa-america",
+      "name": "Copa America",
+      "trophy": "",
+      "confederations": [
+        "CONMEBOL",
+        "CONCACAF"
+      ],
+      "slots": [
+        {
+          "confederation": "CONMEBOL",
+          "count": 10
+        },
+        {
+          "confederation": "CONCACAF",
+          "count": 6
+        }
+      ],
+      "years": [
+        2028
+      ],
+      "hosts": [
+        ""
+      ],
+      "every": 4,
+      "teams": 16,
+      "groupSize": 4,
+      "advancePerGroup": 2,
+      "bestThirds": 0,
+      "prestige": 1.5
+    },
+    {
+      "id": "afcon",
+      "name": "Africa Cup of Nations",
+      "trophy": "",
+      "confederations": [
+        "CAF"
+      ],
+      "slots": [],
+      "years": [
+        2027,
+        2028
+      ],
+      "hosts": [
+        "Kenya, Tanzania & Uganda",
+        ""
+      ],
+      "every": 4,
+      "teams": 24,
+      "groupSize": 4,
+      "advancePerGroup": 2,
+      "bestThirds": 4,
+      "prestige": 1.3
+    },
+    {
+      "id": "asian-cup",
+      "name": "AFC Asian Cup",
+      "trophy": "",
+      "confederations": [
+        "AFC"
+      ],
+      "slots": [],
+      "years": [
+        2027
+      ],
+      "hosts": [
+        "Saudi Arabia"
+      ],
+      "every": 4,
+      "teams": 24,
+      "groupSize": 4,
+      "advancePerGroup": 2,
+      "bestThirds": 4,
+      "prestige": 1.3
+    },
+    {
+      "id": "gold-cup",
+      "name": "CONCACAF Gold Cup",
+      "trophy": "",
+      "confederations": [
+        "CONCACAF"
+      ],
+      "slots": [],
+      "years": [
+        2027
+      ],
+      "hosts": [
+        ""
+      ],
+      "every": 2,
+      "teams": 16,
+      "groupSize": 4,
+      "advancePerGroup": 2,
+      "bestThirds": 0,
+      "prestige": 1.2
+    }
+  ]
+}

@@ -26,7 +26,8 @@ static class Program
             int awards = AwardTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
             int agent = AgentTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
             int look = LookTests.Run(Environment.GetEnvironmentVariable("LOOK_PNG"));
-            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look;
+            int intl = InternationalTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
+            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl;
         }
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;
@@ -183,6 +184,7 @@ static class Program
         var nations = JsonSerializer.Deserialize<NationsFile>(File.ReadAllText(Path.Combine(dir, "nations.json")), Json);
         var events = JsonSerializer.Deserialize<EventsFile>(File.ReadAllText(Path.Combine(dir, "events.json")), Json);
         var cups = JsonSerializer.Deserialize<CupsFile>(File.ReadAllText(Path.Combine(dir, "cups.json")), Json);
-        return new GameDatabase(leagues, nations, events, cups);
+        var tournaments = JsonSerializer.Deserialize<TournamentsFile>(File.ReadAllText(Path.Combine(dir, "tournaments.json")), Json);
+        return new GameDatabase(leagues, nations, events, cups, tournaments);
     }
 }

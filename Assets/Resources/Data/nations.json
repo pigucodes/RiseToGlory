@@ -1,54 +1,880 @@
 {
   "nations": [
-    { "name": "England", "code": "gb-eng" },
-    { "name": "Scotland", "code": "gb-sct" },
-    { "name": "Saudi Arabia", "code": "sa" },
-    { "name": "Wales", "code": "gb-wls" },
-    { "name": "Northern Ireland", "code": "gb-nir" },
-    { "name": "Republic of Ireland", "code": "ie" },
-    { "name": "France", "code": "fr" },
-    { "name": "Spain", "code": "es" },
-    { "name": "Portugal", "code": "pt" },
-    { "name": "Germany", "code": "de" },
-    { "name": "Italy", "code": "it" },
-    { "name": "Netherlands", "code": "nl" },
-    { "name": "Belgium", "code": "be" },
-    { "name": "Denmark", "code": "dk" },
-    { "name": "Norway", "code": "no" },
-    { "name": "Sweden", "code": "se" },
-    { "name": "Poland", "code": "pl" },
-    { "name": "Croatia", "code": "hr" },
-    { "name": "Serbia", "code": "rs" },
-    { "name": "Switzerland", "code": "ch" },
-    { "name": "Austria", "code": "at" },
-    { "name": "Ukraine", "code": "ua" },
-    { "name": "Czechia", "code": "cz" },
-    { "name": "Turkey", "code": "tr" },
-    { "name": "Greece", "code": "gr" },
-    { "name": "Brazil", "code": "br" },
-    { "name": "Argentina", "code": "ar" },
-    { "name": "Uruguay", "code": "uy" },
-    { "name": "Colombia", "code": "co" },
-    { "name": "Ecuador", "code": "ec" },
-    { "name": "Chile", "code": "cl" },
-    { "name": "Paraguay", "code": "py" },
-    { "name": "United States", "code": "us" },
-    { "name": "Canada", "code": "ca" },
-    { "name": "Mexico", "code": "mx" },
-    { "name": "Jamaica", "code": "jm" },
-    { "name": "Nigeria", "code": "ng" },
-    { "name": "Ghana", "code": "gh" },
-    { "name": "Senegal", "code": "sn" },
-    { "name": "Ivory Coast", "code": "ci" },
-    { "name": "Cameroon", "code": "cm" },
-    { "name": "Morocco", "code": "ma" },
-    { "name": "Egypt", "code": "eg" },
-    { "name": "Algeria", "code": "dz" },
-    { "name": "Mali", "code": "ml" },
-    { "name": "DR Congo", "code": "cd" },
-    { "name": "Japan", "code": "jp" },
-    { "name": "South Korea", "code": "kr" },
-    { "name": "Australia", "code": "au" },
-    { "name": "New Zealand", "code": "nz" }
+    {
+      "name": "England",
+      "code": "gb-eng",
+      "strength": 86,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Scotland",
+      "code": "gb-sct",
+      "strength": 74,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Saudi Arabia",
+      "code": "sa",
+      "strength": 70,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Wales",
+      "code": "gb-wls",
+      "strength": 72,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Northern Ireland",
+      "code": "gb-nir",
+      "strength": 68,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Republic of Ireland",
+      "code": "ie",
+      "strength": 72,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "France",
+      "code": "fr",
+      "strength": 87,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Spain",
+      "code": "es",
+      "strength": 88,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Portugal",
+      "code": "pt",
+      "strength": 85,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Germany",
+      "code": "de",
+      "strength": 84,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Italy",
+      "code": "it",
+      "strength": 81,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Netherlands",
+      "code": "nl",
+      "strength": 83,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Belgium",
+      "code": "be",
+      "strength": 81,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Denmark",
+      "code": "dk",
+      "strength": 79,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Norway",
+      "code": "no",
+      "strength": 79,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Sweden",
+      "code": "se",
+      "strength": 76,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Poland",
+      "code": "pl",
+      "strength": 76,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Croatia",
+      "code": "hr",
+      "strength": 80,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Serbia",
+      "code": "rs",
+      "strength": 75,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Switzerland",
+      "code": "ch",
+      "strength": 78,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Austria",
+      "code": "at",
+      "strength": 78,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Ukraine",
+      "code": "ua",
+      "strength": 76,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Czechia",
+      "code": "cz",
+      "strength": 75,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Turkey",
+      "code": "tr",
+      "strength": 78,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Greece",
+      "code": "gr",
+      "strength": 75,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Brazil",
+      "code": "br",
+      "strength": 85,
+      "confederation": "CONMEBOL"
+    },
+    {
+      "name": "Argentina",
+      "code": "ar",
+      "strength": 86,
+      "confederation": "CONMEBOL"
+    },
+    {
+      "name": "Uruguay",
+      "code": "uy",
+      "strength": 80,
+      "confederation": "CONMEBOL"
+    },
+    {
+      "name": "Colombia",
+      "code": "co",
+      "strength": 80,
+      "confederation": "CONMEBOL"
+    },
+    {
+      "name": "Ecuador",
+      "code": "ec",
+      "strength": 78,
+      "confederation": "CONMEBOL"
+    },
+    {
+      "name": "Chile",
+      "code": "cl",
+      "strength": 72,
+      "confederation": "CONMEBOL"
+    },
+    {
+      "name": "Paraguay",
+      "code": "py",
+      "strength": 75,
+      "confederation": "CONMEBOL"
+    },
+    {
+      "name": "United States",
+      "code": "us",
+      "strength": 77,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Canada",
+      "code": "ca",
+      "strength": 75,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Mexico",
+      "code": "mx",
+      "strength": 77,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Jamaica",
+      "code": "jm",
+      "strength": 69,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Nigeria",
+      "code": "ng",
+      "strength": 76,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Ghana",
+      "code": "gh",
+      "strength": 72,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Senegal",
+      "code": "sn",
+      "strength": 79,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Ivory Coast",
+      "code": "ci",
+      "strength": 76,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Cameroon",
+      "code": "cm",
+      "strength": 74,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Morocco",
+      "code": "ma",
+      "strength": 80,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Egypt",
+      "code": "eg",
+      "strength": 76,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Algeria",
+      "code": "dz",
+      "strength": 76,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Mali",
+      "code": "ml",
+      "strength": 73,
+      "confederation": "CAF"
+    },
+    {
+      "name": "DR Congo",
+      "code": "cd",
+      "strength": 73,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Japan",
+      "code": "jp",
+      "strength": 79,
+      "confederation": "AFC"
+    },
+    {
+      "name": "South Korea",
+      "code": "kr",
+      "strength": 76,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Australia",
+      "code": "au",
+      "strength": 74,
+      "confederation": "AFC"
+    },
+    {
+      "name": "New Zealand",
+      "code": "nz",
+      "strength": 66,
+      "confederation": "OFC"
+    },
+    {
+      "name": "Albania",
+      "code": "al",
+      "strength": 71,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Andorra",
+      "code": "ad",
+      "strength": 52,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Angola",
+      "code": "ao",
+      "strength": 67,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Armenia",
+      "code": "am",
+      "strength": 62,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Azerbaijan",
+      "code": "az",
+      "strength": 59,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Bahrain",
+      "code": "bh",
+      "strength": 64,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Belarus",
+      "code": "by",
+      "strength": 63,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Benin",
+      "code": "bj",
+      "strength": 66,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Bermuda",
+      "code": "bm",
+      "strength": 55,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Bolivia",
+      "code": "bo",
+      "strength": 66,
+      "confederation": "CONMEBOL"
+    },
+    {
+      "name": "Bosnia and Herzegovina",
+      "code": "ba",
+      "strength": 70,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Bulgaria",
+      "code": "bg",
+      "strength": 66,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Burkina Faso",
+      "code": "bf",
+      "strength": 71,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Cape Verde",
+      "code": "cv",
+      "strength": 70,
+      "confederation": "CAF"
+    },
+    {
+      "name": "China",
+      "code": "cn",
+      "strength": 64,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Comoros",
+      "code": "km",
+      "strength": 61,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Costa Rica",
+      "code": "cr",
+      "strength": 70,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Cuba",
+      "code": "cu",
+      "strength": 58,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Curacao",
+      "code": "cw",
+      "strength": 64,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Cyprus",
+      "code": "cy",
+      "strength": 61,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Dominican Republic",
+      "code": "do",
+      "strength": 59,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "El Salvador",
+      "code": "sv",
+      "strength": 64,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Equatorial Guinea",
+      "code": "gq",
+      "strength": 66,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Estonia",
+      "code": "ee",
+      "strength": 59,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Faroe Islands",
+      "code": "fo",
+      "strength": 58,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Fiji",
+      "code": "fj",
+      "strength": 52,
+      "confederation": "OFC"
+    },
+    {
+      "name": "Finland",
+      "code": "fi",
+      "strength": 68,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Gabon",
+      "code": "ga",
+      "strength": 68,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Georgia",
+      "code": "ge",
+      "strength": 72,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Gibraltar",
+      "code": "gi",
+      "strength": 50,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Guatemala",
+      "code": "gt",
+      "strength": 65,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Guinea",
+      "code": "gn",
+      "strength": 69,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Haiti",
+      "code": "ht",
+      "strength": 64,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Honduras",
+      "code": "hn",
+      "strength": 68,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Hong Kong",
+      "code": "hk",
+      "strength": 55,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Hungary",
+      "code": "hu",
+      "strength": 75,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Iceland",
+      "code": "is",
+      "strength": 69,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "India",
+      "code": "in",
+      "strength": 58,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Indonesia",
+      "code": "id",
+      "strength": 62,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Iran",
+      "code": "ir",
+      "strength": 76,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Iraq",
+      "code": "iq",
+      "strength": 69,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Israel",
+      "code": "il",
+      "strength": 69,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Jordan",
+      "code": "jo",
+      "strength": 69,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Kazakhstan",
+      "code": "kz",
+      "strength": 61,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Kenya",
+      "code": "ke",
+      "strength": 64,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Kosovo",
+      "code": "xk",
+      "strength": 67,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Kuwait",
+      "code": "kw",
+      "strength": 57,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Kyrgyzstan",
+      "code": "kg",
+      "strength": 61,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Latvia",
+      "code": "lv",
+      "strength": 58,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Lebanon",
+      "code": "lb",
+      "strength": 60,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Libya",
+      "code": "ly",
+      "strength": 63,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Liechtenstein",
+      "code": "li",
+      "strength": 51,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Lithuania",
+      "code": "lt",
+      "strength": 58,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Luxembourg",
+      "code": "lu",
+      "strength": 63,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Madagascar",
+      "code": "mg",
+      "strength": 63,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Malaysia",
+      "code": "my",
+      "strength": 59,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Malta",
+      "code": "mt",
+      "strength": 54,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Mauritania",
+      "code": "mr",
+      "strength": 64,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Moldova",
+      "code": "md",
+      "strength": 56,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Montenegro",
+      "code": "me",
+      "strength": 67,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Mozambique",
+      "code": "mz",
+      "strength": 63,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Namibia",
+      "code": "na",
+      "strength": 62,
+      "confederation": "CAF"
+    },
+    {
+      "name": "New Caledonia",
+      "code": "nc",
+      "strength": 51,
+      "confederation": "OFC"
+    },
+    {
+      "name": "Nicaragua",
+      "code": "ni",
+      "strength": 60,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "North Korea",
+      "code": "kp",
+      "strength": 60,
+      "confederation": "AFC"
+    },
+    {
+      "name": "North Macedonia",
+      "code": "mk",
+      "strength": 68,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Oman",
+      "code": "om",
+      "strength": 66,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Palestine",
+      "code": "ps",
+      "strength": 63,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Panama",
+      "code": "pa",
+      "strength": 71,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Peru",
+      "code": "pe",
+      "strength": 72,
+      "confederation": "CONMEBOL"
+    },
+    {
+      "name": "Philippines",
+      "code": "ph",
+      "strength": 57,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Puerto Rico",
+      "code": "pr",
+      "strength": 54,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Qatar",
+      "code": "qa",
+      "strength": 70,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Romania",
+      "code": "ro",
+      "strength": 72,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "San Marino",
+      "code": "sm",
+      "strength": 50,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Slovakia",
+      "code": "sk",
+      "strength": 72,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Slovenia",
+      "code": "si",
+      "strength": 72,
+      "confederation": "UEFA"
+    },
+    {
+      "name": "Solomon Islands",
+      "code": "sb",
+      "strength": 51,
+      "confederation": "OFC"
+    },
+    {
+      "name": "South Africa",
+      "code": "za",
+      "strength": 72,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Sudan",
+      "code": "sd",
+      "strength": 61,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Suriname",
+      "code": "sr",
+      "strength": 63,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Syria",
+      "code": "sy",
+      "strength": 64,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Tahiti",
+      "code": "pf",
+      "strength": 50,
+      "confederation": "OFC"
+    },
+    {
+      "name": "Tajikistan",
+      "code": "tj",
+      "strength": 61,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Tanzania",
+      "code": "tz",
+      "strength": 62,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Thailand",
+      "code": "th",
+      "strength": 62,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Trinidad and Tobago",
+      "code": "tt",
+      "strength": 63,
+      "confederation": "CONCACAF"
+    },
+    {
+      "name": "Tunisia",
+      "code": "tn",
+      "strength": 74,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Turkmenistan",
+      "code": "tm",
+      "strength": 57,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Uganda",
+      "code": "ug",
+      "strength": 66,
+      "confederation": "CAF"
+    },
+    {
+      "name": "United Arab Emirates",
+      "code": "ae",
+      "strength": 68,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Uzbekistan",
+      "code": "uz",
+      "strength": 71,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Venezuela",
+      "code": "ve",
+      "strength": 71,
+      "confederation": "CONMEBOL"
+    },
+    {
+      "name": "Vietnam",
+      "code": "vn",
+      "strength": 61,
+      "confederation": "AFC"
+    },
+    {
+      "name": "Zambia",
+      "code": "zm",
+      "strength": 67,
+      "confederation": "CAF"
+    },
+    {
+      "name": "Zimbabwe",
+      "code": "zw",
+      "strength": 61,
+      "confederation": "CAF"
+    }
   ]
 }

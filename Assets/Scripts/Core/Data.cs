@@ -78,6 +78,56 @@ namespace RiseToGlory.Core
     {
         public string name;
         public string code;   // flag file name in Resources/Flags (ISO 3166 / flagcdn code, e.g. "gb-eng")
+        public int strength;          // national team level, on the club strength scale
+        public string confederation;  // UEFA, CONMEBOL, CONCACAF, CAF, AFC or OFC
+    }
+
+    /// <summary>How many places one confederation gets in a tournament.</summary>
+    [Serializable]
+    public class TournamentSlot
+    {
+        public string confederation;
+        public int count;
+    }
+
+    /// <summary>A summer international tournament: who can enter, when it's held and its format.</summary>
+    [Serializable]
+    public class TournamentDef
+    {
+        public string id;
+        public string name;
+        public string trophy;                                      // icon in Resources/Trophies; empty = medal
+        public List<string> confederations = new List<string>();
+        public List<TournamentSlot> slots = new List<TournamentSlot>();   // empty = the strongest in the confederations
+        public List<int> years = new List<int>();                  // summers it's held; after the last, every `every` years
+        public List<string> hosts = new List<string>();            // hosts[i] goes with years[i]
+        public int every = 4;
+        public int teams;
+        public int groupSize = 4;
+        public int advancePerGroup = 2;
+        public int bestThirds;
+        public float prestige = 1.5f;
+
+        public bool HeldIn(int year)
+        {
+            if (years.Contains(year)) return true;
+            if (years.Count == 0 || every <= 0) return false;
+            int last = years[years.Count - 1];
+            return year > last && (year - last) % every == 0;
+        }
+
+        public string HostOf(int year)
+        {
+            int i = years.IndexOf(year);
+            return i >= 0 && i < hosts.Count ? hosts[i] : "";
+        }
+    }
+
+    [Serializable]
+    public class TournamentsFile
+    {
+        public List<TournamentDef> tournaments = new List<TournamentDef>();
+        public List<float> internationalWeeks = new List<float>();   // where in the club season the international breaks fall (0-1)
     }
 
     [Serializable]
@@ -141,6 +191,9 @@ namespace RiseToGlory.Core
         public readonly List<string> Nations = new List<string>();
         public readonly List<EventDef> Events = new List<EventDef>();
         public readonly List<CupDef> Cups = new List<CupDef>();
+        public readonly List<NationData> NationList = new List<NationData>();
+        public readonly List<TournamentDef> Tournaments = new List<TournamentDef>();
+        public readonly List<float> InternationalWeeks = new List<float>();
 
         readonly Dictionary<string, ClubData> clubs = new Dictionary<string, ClubData>();
         readonly Dictionary<string, string> clubHomeLeague = new Dictionary<string, string>();
@@ -149,7 +202,7 @@ namespace RiseToGlory.Core
         /// <summary>Flag code for a nation name, or null if none.</summary>
         public string FlagCode(string nation) => nation != null && flagCodes.TryGetValue(nation, out var c) ? c : null;
 
-        public GameDatabase(IEnumerable<LeagueFile> leagues, NationsFile nations, EventsFile events, CupsFile cups = null)
+        public GameDatabase(IEnumerable<LeagueFile> leagues, NationsFile nations, EventsFile events, CupsFile cups = null, TournamentsFile tournaments = null)
         {
             foreach (var l in leagues)
             {
@@ -174,10 +227,27 @@ namespace RiseToGlory.Core
                 foreach (var n in nations.nations)
                 {
                     Nations.Add(n.name);
+                    NationList.Add(n);
                     flagCodes[n.name] = n.code;
                 }
             }
             if (events != null) Events.AddRange(events.events);
+            if (tournaments != null)
+            {
+                Tournaments.AddRange(tournaments.tournaments);
+                InternationalWeeks.AddRange(tournaments.internationalWeeks);
+            }
+        }
+
+        public NationData Nation(string code) => code == null ? null : NationList.Find(n => n.code == code);
+        public NationData NationByName(string name) => name == null ? null : NationList.Find(n => n.name == name);
+
+        /// <summary>Tournaments held in the summer of this year, most prestigious first.</summary>
+        public List<TournamentDef> TournamentsInSummer(int year)
+        {
+            var list = Tournaments.FindAll(t => t.HeldIn(year));
+            list.Sort((a, b) => b.prestige.CompareTo(a.prestige));
+            return list;
         }
 
         public ClubData Club(string id) => id != null && clubs.TryGetValue(id, out var c) ? c : null;

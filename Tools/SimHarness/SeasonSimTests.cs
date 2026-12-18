@@ -30,7 +30,8 @@ static class SeasonSimTests
         Check(c.S.phase == Phase.SeasonReview, $"stops at the season review, got {c.S.phase}");
         Check(c.S.history.Count == 1, $"exactly one season recorded, got {c.S.history.Count}");
         Check(weeks > 20, $"simulated a full season of weeks, got {weeks}");
-        Check(c.S.table.All(r => r.played == c.S.rounds), "every league fixture was played");
+        int leagueRounds = c.S.fixtures.Max(f => f.round) + 1;   // S.rounds counts weeks, international breaks included
+        Check(c.S.table.All(r => r.played == leagueRounds), "every league fixture was played");
 
         // Already at the review: nothing happens, offers wait for the player.
         int offers = c.S.offers.Count;

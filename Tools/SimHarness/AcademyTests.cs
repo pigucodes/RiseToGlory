@@ -36,7 +36,8 @@ static class AcademyTests
 
         var phi = Start(db, "PHI");
         Check(phi.S.competitionName == "MLS NEXT", "Philadelphia youth play MLS NEXT, got " + phi.S.competitionName);
-        Check(phi.S.rounds == 34, $"MLS season is 34 matches, got {phi.S.rounds}");
+        int mlsRounds = phi.S.fixtures.Max(f => f.round) + 1;   // S.rounds counts weeks, international breaks included
+        Check(mlsRounds == 34, $"MLS season is 34 matches, got {mlsRounds}");
         Check(phi.S.fixtures.All(f => f.round < 34), "no fixtures beyond the 34th round");
         foreach (var id in phi.S.competitionClubs)
         {

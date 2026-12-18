@@ -33,8 +33,8 @@ namespace RiseToGlory.Core
                 if (potMid > ovr && p.age <= 23)
                     effective += (potMid - ovr) * (p.age <= 19 ? 0.45 : Math.Max(0, 0.3 - (p.age - 20) * 0.07));
 
-                // Steep up to 85, then flatter so the very best stay near real record fees.
-                double v = effective <= 85 ? 15e6 * Math.Pow(1.18, effective - 75) : 15e6 * Math.Pow(1.18, 10) * Math.Pow(1.08, effective - 85);
+                // Steep up to 85, then flatter: a 99-rated star tops out around £200M, which the richest clubs can still afford.
+                double v = effective <= 85 ? 15e6 * Math.Pow(1.18, effective - 75) : 15e6 * Math.Pow(1.18, 10) * Math.Pow(1.06, effective - 85);
                 v *= AgeFactor(p.age);
                 v *= 0.85 + p.reputation / 400.0;
                 if (S.status == CareerStatus.Academy) v *= 0.35;   // youth compensation, not a senior fee

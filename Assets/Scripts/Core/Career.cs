@@ -176,7 +176,7 @@ namespace RiseToGlory.Core
         public Fixture NextFixture()
         {
             var slot = CurrentSlot;
-            if (slot == null || slot.cup) return null;
+            if (slot == null || slot.cup || slot.international) return null;
             return S.fixtures.FirstOrDefault(f => f.round == slot.leagueRound && (f.home == S.clubId || f.away == S.clubId));
         }
 
@@ -194,6 +194,9 @@ namespace RiseToGlory.Core
         {
             var slot = CurrentSlot;
             if (slot == null) return null;
+            if (slot.international)
+                return string.IsNullOrEmpty(slot.intlHome) ? null
+                    : new UpcomingMatch { competition = slot.intlName, round = "International", home = slot.intlHome, away = slot.intlAway };
             if (slot.cup)
             {
                 var run = CupRunOf(slot.cupId);
@@ -411,7 +414,12 @@ namespace RiseToGlory.Core
             var report = new MatchReport { valid = true, round = S.week, competition = S.competitionName };
             weightMultiplier = 1.0;
 
-            if (slot != null && slot.cup)
+            if (slot != null && slot.international && !string.IsNullOrEmpty(slot.intlHome))
+            {
+                // International break: no club football this week
+                report = PlayInternational(slot.intlHome, slot.intlAway, slot.intlName, 1.0);
+            }
+            else if (slot != null && slot.cup)
             {
                 var run = CupRunOf(slot.cupId);
                 var def = Db.Cup(slot.cupId);
@@ -722,7 +730,7 @@ namespace RiseToGlory.Core
             // Capture before memberships, age and club change
             float levelThisSeason = TeamLevel(S.clubId);
             int startsThisSeason = S.season.starts;
-            int roundsThisSeason = S.rounds;
+            int roundsThisSeason = S.calendar.Count(s => !s.international);   // club weeks
 
             UpdateLeagueMemberships();
             p.age++;
@@ -1081,6 +1089,8 @@ namespace RiseToGlory.Core
                     cupSlots.Add(new KeyValuePair<float, CalendarSlot>(frac * leagueRounds + k * 0.001f, new CalendarSlot { cup = true, cupId = run.cupId }));
                 }
             }
+            foreach (var frac in Db.InternationalWeeks)
+                cupSlots.Add(new KeyValuePair<float, CalendarSlot>(frac * leagueRounds + 0.0005f, new CalendarSlot { international = true }));
             cupSlots.Sort((a, b) => a.Key.CompareTo(b.Key));
 
             S.calendar = new List<CalendarSlot>();
@@ -1100,6 +1110,12 @@ namespace RiseToGlory.Core
             while (S.week < S.calendar.Count)
             {
                 var slot = S.calendar[S.week];
+                if (slot.international)
+                {
+                    if (!string.IsNullOrEmpty(slot.intlHome) || ArriveAtInternationalBreak(slot)) return;
+                    S.week++;
+                    continue;
+                }
                 if (!slot.cup) return;
                 var run = CupRunOf(slot.cupId);
                 if (run == null || !string.IsNullOrEmpty(run.winner)) { S.week++; continue; }
@@ -1214,7 +1230,7 @@ namespace RiseToGlory.Core
             var p = S.player;
             var st = S.season;
             var league = Db.LeagueInfo(S.competitionKey);
-            if (league != null && rng.Chance(SeasonAwards.GoldenBootChance(st.leagueGoals, S.rounds)))
+            if (league != null && rng.Chance(SeasonAwards.GoldenBootChance(st.leagueGoals, S.fixtures.Count > 0 ? S.fixtures.Max(f => f.round) + 1 : S.rounds)))
             {
                 AwardTrophy($"{league.name} {SeasonAwards.GoldenBoot}", "award", "GoldenBoot");
                 S.reviewNotes.Add($"Golden Boot! Your {st.leagueGoals} league goals make you the {league.name}'s top scorer.");

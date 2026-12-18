@@ -121,6 +121,8 @@ namespace RiseToGlory.Core
         public bool cup;
         public int leagueRound;
         public string cupId;
+        public bool international;   // an international break
+        public string intlHome, intlAway, intlName;   // drawn when the week arrives (empty: not yet, or not called up)
     }
 
     [Serializable]

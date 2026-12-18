@@ -12,6 +12,30 @@ static partial class ClassicsTests
         SnapshotSteps();
         DissolvedNation();
         EraEventsCupsMoneyAwards();
+        LegendStart();
+    }
+
+    static void LegendStart()
+    {
+        var db = MiniEra();
+        var l = db.Era.legends[0];   // peak 95, born 1940, starts 1956 at f
+        var p = Career.RollLegend(l, 5);
+        Check(p.age == 16 && p.potential == 95, $"legend age 16 and potential 95, got {p.age} / {p.potential}");
+        Check(p.potentialLow == 93 && p.potentialHigh == 97, "scouts see 93-97");
+        Check(p.name == l.name && p.nation == "Brazil" && p.position == Position.ST, "legend's name, nation and position");
+        double typical = Enumerable.Range(0, 200).Select(i => Ratings.Overall(Career.RollPlayer("x", "Brazil", Position.ST, 16, (uint)(1000 + i)).attributes, Position.ST)).Average();
+        int legendOvr = Ratings.Overall(p.attributes, Position.ST);
+        Check(legendOvr > typical + 3, $"a 95-peak legend starts well above a typical prospect: {legendOvr} vs {typical:0.0}");
+
+        var c = Career.StartLegend(db, l, 5);
+        Check(c.S.seasonYear == 1956 && c.S.clubId == "f" && c.S.legendName == "Pelé" && c.S.status == CareerStatus.Academy, "legend career starts 1956 at f as Pelé");
+        Check(c.S.eraId == "mini", "legend career carries the era");
+        Check(c.S.news.Any(n => n.Contains("History is waiting.")), "legend start news");
+
+        bool threw = false;
+        try { Career.StartLegend(db, new PlayableLegend { name = "Nobody", nation = "Brazil", position = "ST", birthYear = 1940, startYear = 1956, clubId = "nowhere", peak = 90 }, 1); }
+        catch (ArgumentException e) { threw = e.Message.Contains("Nobody"); }
+        Check(threw, "a legend at a club outside the pathway leagues is refused by name");
     }
 
     internal static Career MiniCareer(int year, string club = "a", string nation = "England", uint seed = 7)

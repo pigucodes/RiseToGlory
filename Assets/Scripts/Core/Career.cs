@@ -52,11 +52,12 @@ namespace RiseToGlory.Core
         // =====================================================================
 
         /// <summary>Rolls a new 16/17-year-old with position-shaped attributes and a hidden potential.</summary>
-        public static PlayerState RollPlayer(string name, string nation, Position pos, int age, uint seed)
+        public static PlayerState RollPlayer(string name, string nation, Position pos, int age, uint seed, int? potential = null)
         {
             var r = new Rng(Rng.Seeded(seed));
             var p = new PlayerState { name = name, nation = nation, position = pos, age = age };
             p.potential = Clamp((int)Math.Round(78 + r.Normal() * 6.0), 64, 94);
+            if (potential.HasValue) p.potential = Clamp(potential.Value, 40, 99);
             int talent = (p.potential - 80) / 3;
             int baseLevel = age <= 16 ? 42 : 46;
 

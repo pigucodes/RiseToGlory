@@ -38,6 +38,29 @@ namespace RiseToGlory.Core
             }
         }
 
+        /// <summary>A real great at 16 or 17: their name, nation and position, on course for their real peak.</summary>
+        public static PlayerState RollLegend(PlayableLegend l, uint seed)
+        {
+            if (!Enum.TryParse<Position>(l.position, out var pos)) throw new ArgumentException($"{l.name}: unknown position {l.position}");
+            int age = Clamp(l.startYear - l.birthYear, 16, 17);
+            var p = RollPlayer(l.name, l.nation, pos, age, seed, l.peak);
+            p.potentialLow = Clamp(p.potential - 2, 40, 99);
+            p.potentialHigh = Clamp(p.potential + 2, 40, 99);
+            return p;
+        }
+
+        /// <summary>Starts a Classics career as a real great, at their first club in the season they turned 16 or 17.</summary>
+        public static Career StartLegend(GameDatabase db, PlayableLegend l, uint seed)
+        {
+            var club = db.Club(l.clubId);
+            if (club == null || db.LeagueInfo(db.InitialLeagueOf(l.clubId))?.academyPathway != true)
+                throw new ArgumentException($"{l.name}: first club {l.clubId} isn't in an academy league of this era");
+            var career = StartNew(db, RollLegend(l, seed), l.clubId, l.startYear, seed);
+            career.S.legendName = l.legendName ?? "";
+            career.AddNews($"{l.name} joins the {club.name} youth side. History is waiting.");
+            return career;
+        }
+
         /// <summary>At the start of each season: the decade's levels, new league line-ups when the decade turns,
         /// a dissolved nation handing over to its successor, and the year's real headlines.</summary>
         public void EnterSeasonYear()

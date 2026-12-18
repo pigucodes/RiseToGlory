@@ -61,14 +61,16 @@ namespace RiseToGlory.Game
             Ui.Display(clubCol, C.TeamName(S.clubId), 32, Ui.Text, TextAlignmentOptions.Left, true, true);
             Ui.Label(clubCol, string.IsNullOrEmpty(S.parentClubId) ? S.competitionName : $"On loan from {C.ClubName(S.parentClubId)}", 17, Ui.Muted);
 
+            var tour = InTournament ? S.tournament : null;
             string when = S.phase == Phase.Retired ? "Retired"
                 : S.phase == Phase.SeasonReview ? "End of season"
+                : tour != null ? tour.stage
                 : $"Week {S.week + 1} <color={Ui.ColourTag(Ui.Muted)}>of {S.rounds}</color>";
             var whenCol = Ui.Rect(bar.transform, "When");
             Ui.Column(whenCol, 0, 0, TextAnchor.MiddleRight);
             Ui.Size(whenCol, -1, -1, 1).minWidth = 150;
             Ui.Display(whenCol, when, 30, Ui.Text, TextAlignmentOptions.Right);
-            Ui.Label(whenCol, $"Season {C.SeasonLabel}", 17, Ui.Muted, FontStyles.Normal, TextAlignmentOptions.Right);
+            Ui.Label(whenCol, tour != null ? $"{tour.year} {tour.name}" : $"Season {C.SeasonLabel}", 17, Ui.Muted, FontStyles.Normal, TextAlignmentOptions.Right);
 
             string cabinet = S.trophies.Count > 0 ? $"Trophies ({S.trophies.Count})" : "Trophies";
             RadioStrip(bar.transform);
@@ -173,6 +175,13 @@ namespace RiseToGlory.Game
             Ui.Row(nationRow, 8);
             Ui.Flag(nationRow, Ui.FlagSprite(App.Db.FlagCode(p.nation)), 20);
             Ui.Size(Ui.Label(nationRow, $"{p.nation}  <color={Ui.ColourTag(Ui.Muted)}>·  {Ratings.PositionName(p.position)}  ·  Age {p.age}</color>", 19), -1, -1, 1);
+            var intl = S.international ?? new InternationalState();
+            string status = C.InternationalStatus;
+            var intlLine = Ui.Label(infoCol, $"International  <b>{intl.caps}</b> caps  ·  <b>{intl.goals}</b> goals  ·  " +
+                $"<color={Ui.ColourTag(C.CalledUp ? Ui.Good : Ui.Muted)}>{status}</color>", 18, Ui.Text);
+            intlLine.gameObject.AddComponent<Tooltip>().text = C.MyNationTeam == null
+                ? "Your nation isn't in the national team data."
+                : $"{p.nation} call up players rated about {C.CallUpThreshold} or better (2 more when out of form). International weeks fall four times a season.";
 
             Section(card.transform, "Attributes");
             foreach (var s in Ratings.FaceStats(p.position))
@@ -258,7 +267,7 @@ namespace RiseToGlory.Game
                 Ui.Row(actions, 10).childForceExpandWidth = true;
                 Ui.Size(actions, -1, 46);
                 SimSeasonButton(actions);
-                AgentButton(actions);
+                if (!InTournament) AgentButton(actions);   // the agent works the transfer window, not the tournament
             }
         }
 
@@ -272,7 +281,7 @@ namespace RiseToGlory.Game
 
         public override void OnRawKey(string key)
         {
-            if (key == "a" && S.phase != Phase.Retired) App.Show(new AgentScreen());
+            if (key == "a" && S.phase != Phase.Retired && !InTournament) App.Show(new AgentScreen());
         }
 
         /// <summary>Plays out the rest of the season in one go and stops at the season review.</summary>
@@ -280,7 +289,9 @@ namespace RiseToGlory.Game
         {
             string tip = "Play out every remaining week: training repeats your last focus (resting when tired), " +
                          "events take the first choice and matches skip the ticker. Stops at the season review, so offers stay your call.";
-            var b = Ui.Button(main, confirmSim ? "Sure? Click again to sim the rest of the season" : "Sim to end of season",
+            string what = InTournament ? "tournament" : "season";
+            if (InTournament) tip = "Play out the rest of the tournament without the ticker. Stops at the first week of the new season.";
+            var b = Ui.Button(main, confirmSim ? $"Sure? Click again to sim the rest of the {what}" : InTournament ? "Sim the rest of the tournament" : "Sim to end of season",
                 () =>
                 {
                     if (!confirmSim) { confirmSim = true; App.Show(this); return; }
@@ -334,7 +345,7 @@ namespace RiseToGlory.Game
             var nm = C.NextMatch();
             Heading(main, "This week", nm == null
                 ? "No fixture this week."
-                : $"Next: {CompetitionTag(nm)}<b>{C.TeamName(nm.home)}</b> vs <b>{C.TeamName(nm.away)}</b>  ({(nm.home == S.clubId ? "home" : "away")})  ·  opposition level {Mathf.RoundToInt(C.TeamLevel(nm.home == S.clubId ? nm.away : nm.home))}");
+                : $"Next: {CompetitionTag(nm)}<b>{C.TeamName(nm.home)}</b> vs <b>{C.TeamName(nm.away)}</b>  ({(IsMine(nm.home) ? "home" : "away")})  ·  opposition level {Mathf.RoundToInt(C.TeamLevel(Opponent(nm)))}");
 
             if (S.lastMatch.valid) MatchCard(main, S.lastMatch);
 
@@ -389,7 +400,19 @@ namespace RiseToGlory.Game
 
         void BuildPreMatch(Transform main)
         {
+            var nm = C.NextMatch();
+            if (InTournament)
+            {
+                // Tournament weeks: no training, just the next game (and the last one)
+                Heading(main, S.tournament.name, $"{S.tournament.year}  ·  {S.tournament.stage}");
+                if (S.lastMatch.valid && S.lastMatch.international && S.tournament.matchday > 1) MatchCard(main, S.lastMatch);
+                if (nm != null) FixtureBlock(main, nm);
+                NewsBlock(main);
+                Ui.Button(main, nm == null ? "Continue  (Space)" : $"Play {nm.round} vs {C.TeamName(Opponent(nm))}  (Space)", DoMatch, Ui.ButtonPrimary, 74, 28);
+                return;
+            }
             TrainingSummary(main);
+            if (nm != null && NationTeams.IsNation(nm.home)) FixtureBlock(main, nm);
             if (!string.IsNullOrEmpty(S.lastEventTitle))
             {
                 var box = Ui.Panel(main, "EventResult", Ui.Panel2, 6, 16);
@@ -397,16 +420,36 @@ namespace RiseToGlory.Game
                 Ui.Label(box.transform, S.lastEventResult, 20);
             }
 
-            var nm = C.NextMatch();
             Ui.Size(Ui.Rect(main, "Spacer"), -1, -1, 0, 1);
             string label = nm == null ? "Continue  (Space)"
-                : nm.cup ? $"Play {nm.competition} {nm.round} vs {C.TeamName(nm.home == S.clubId ? nm.away : nm.home)}  (Space)"
-                : $"Play match vs {C.TeamName(nm.home == S.clubId ? nm.away : nm.home)}  (Space)";
+                : nm.cup ? $"Play {nm.competition} {nm.round} vs {C.TeamName(Opponent(nm))}  (Space)"
+                : NationTeams.IsNation(nm.home) ? $"Play {nm.competition} vs {C.TeamName(Opponent(nm))}  (Space)"
+                : $"Play match vs {C.TeamName(Opponent(nm))}  (Space)";
             Ui.Button(main, label, DoMatch, Ui.ButtonPrimary, 74, 28);
+        }
+
+        bool InTournament => S.tournament != null && S.tournament.active;
+        bool IsMine(string teamId) => teamId == S.clubId || (teamId != null && teamId == C.MyNationTeam);
+        string Opponent(Career.UpcomingMatch nm) => IsMine(nm.home) ? nm.away : nm.home;
+
+        /// <summary>The next game with both badges: flags for internationals.</summary>
+        void FixtureBlock(Transform main, Career.UpcomingMatch nm)
+        {
+            var box = Ui.Panel(main, "Fixture", Ui.Panel2, 8, 16);
+            Ui.Label(box.transform, $"{nm.competition}  <color={Ui.ColourTag(Ui.Muted)}>{nm.round}</color>", 20, Ui.Accent, FontStyles.Bold);
+            var row = Ui.Rect(box.transform, "Teams");
+            Ui.Row(row, 16, 0, TextAnchor.MiddleCenter).childForceExpandWidth = false;
+            Ui.Size(row, -1, 70);
+            Ui.TeamBadge(row, nm.home, 84);
+            Ui.Size(Ui.Display(row, C.TeamName(nm.home), 34, Ui.Text, TextAlignmentOptions.Right, true, true), 300);
+            Ui.Size(Ui.Display(row, "vs", 24, Ui.Muted, TextAlignmentOptions.Center), 50);
+            Ui.Size(Ui.Display(row, C.TeamName(nm.away), 34, Ui.Text, TextAlignmentOptions.Left, true, true), 300);
+            Ui.TeamBadge(row, nm.away, 84);
         }
 
         static string CompetitionTag(Career.UpcomingMatch nm)
         {
+            if (NationTeams.IsNation(nm.home)) return $"<color={Ui.ColourTag(Ui.Accent)}>{nm.competition}</color>  ";
             if (!nm.cup) return "";
             return $"<color={Ui.ColourTag(Ui.Accent)}>{nm.competition} · {nm.round}</color>  ";
         }
@@ -428,15 +471,15 @@ namespace RiseToGlory.Game
                 Ui.Label(box.transform, m.summary, 20, Ui.Muted);
                 return;
             }
-            string comp = m.cup ? $"<color={Ui.ColourTag(Ui.Accent)}>{m.competition}{(string.IsNullOrEmpty(m.cupRound) ? "" : " · " + m.cupRound)}</color>  " : "";
+            string comp = m.cup || m.international ? $"<color={Ui.ColourTag(Ui.Accent)}>{m.competition}{(string.IsNullOrEmpty(m.cupRound) ? "" : " · " + m.cupRound)}</color>  " : "";
             string pens = m.penalties ? (m.penaltiesWon ? "  (won on penalties)" : "  (lost on penalties)") : "";
             var scoreRow = Ui.Rect(box.transform, "Score");
             Ui.Row(scoreRow, 10, 0);
             Ui.Size(scoreRow, -1, 40);
             Ui.Size(Ui.Label(scoreRow, $"{comp}Last match:", 22), -1, -1, 0);
-            Ui.Crest(scoreRow, App.Db.Club(m.homeId), 34);
+            Ui.TeamBadge(scoreRow, m.homeId, 34);
             Ui.Size(Ui.Label(scoreRow, $"<b>{C.TeamName(m.homeId)} {m.homeGoals}-{m.awayGoals} {C.TeamName(m.awayId)}</b>", 22), -1, -1, 0);
-            Ui.Crest(scoreRow, App.Db.Club(m.awayId), 34);
+            Ui.TeamBadge(scoreRow, m.awayId, 34);
             if (pens.Length > 0) Ui.Size(Ui.Label(scoreRow, pens.Trim(), 20, Ui.Muted), -1, -1, 0);
             Ui.Size(Ui.Rect(scoreRow, "Fill"), -1, -1, 1);
             var colour = m.minutes == 0 ? Ui.Muted : m.rating >= 7.5f ? Ui.Good : m.rating >= 6.5f ? Ui.Text : Ui.Warn;
@@ -496,6 +539,8 @@ namespace RiseToGlory.Game
             int apps = S.history.Sum(h => h.appearances), goals = S.history.Sum(h => h.goals), assists = S.history.Sum(h => h.assists);
             int peak = S.history.Count > 0 ? S.history.Max(h => h.overallEnd) : C.Overall;
             Ui.Label(main, $"{apps} appearances  ·  {goals} goals  ·  {assists} assists  ·  peak overall {peak}", 24, Ui.Accent, FontStyles.Bold);
+            var intl = S.international ?? new InternationalState();
+            Ui.Label(main, intl.caps > 0 ? $"{p.nation}: {intl.caps} caps  ·  {intl.goals} international goals" : $"Never capped by {p.nation}.", 21, Ui.Text);
             var senior = S.trophies.Where(t => t.kind != "youth").ToList();
             Ui.Label(main, senior.Count == 0 ? "No senior trophies." : "Trophies: " + string.Join(", ", senior.GroupBy(t => t.name).Select(g => g.Count() > 1 ? $"{g.Key} x{g.Count()}" : g.Key)), 20, Ui.Text);
             HistoryTable(main);
@@ -526,6 +571,7 @@ namespace RiseToGlory.Game
         {
             var panel = Ui.Panel(parent, "Table", null, 4, 18);
             Ui.Size(panel, 500, -1, 0, 1);
+            if (InTournament) { BuildTournamentTable(panel.transform); return; }
             Ui.Header(panel.transform, S.competitionName, null, Ui.Text, 20);
 
             var header = Ui.Rect(panel.transform, "Header");
@@ -544,7 +590,7 @@ namespace RiseToGlory.Game
                     edge.raycastTarget = false;
                     Ui.Pin(edge.rectTransform, left: true, thickness: 4);
                 }
-                TableRowLayout(rowBox.transform, $"{i + 1}", C.ClubName(r.clubId), $"{r.played}", $"{r.goalsFor - r.goalsAgainst:+0;-0;0}", $"{r.points}", me ? Ui.Accent : Ui.Text, 19, me, App.Db.Club(r.clubId), true);
+                TableRowLayout(rowBox.transform, $"{i + 1}", C.ClubName(r.clubId), $"{r.played}", $"{r.goalsFor - r.goalsAgainst:+0;-0;0}", $"{r.points}", me ? Ui.Accent : Ui.Text, 19, me, r.clubId, true);
             }
 
             var cupLines = C.CupStatusLines();
@@ -569,7 +615,42 @@ namespace RiseToGlory.Game
             }
         }
 
-        static void TableRowLayout(Transform row, string pos, string team, string p, string gd, string pts, Color colour, float size, bool bold, ClubData club = null, bool crestColumn = false)
+        /// <summary>Your group while the groups are on; then who's left.</summary>
+        void BuildTournamentTable(Transform panel)
+        {
+            var tour = S.tournament;
+            var group = tour.groups.FirstOrDefault(g => g.table.Any(r => r.clubId == tour.playerTeam));
+            if (tour.matchday <= tour.groupMatchdays && group != null)
+            {
+                Ui.Header(panel, $"{tour.name}: {group.name}", null, Ui.Text, 20);
+                TableRowLayout(Ui.Rect(panel, "Header"), "#", "Team", "P", "GD", "Pts", Ui.Muted, 17, false, null, true);
+                var rows = C.GroupStandings(group);
+                for (int i = 0; i < rows.Count; i++)
+                {
+                    var r = rows[i];
+                    bool me = r.clubId == tour.playerTeam;
+                    var rowBox = Ui.Box(panel, me ? Ui.Panel2 : new Color(1, 1, 1, i % 2 == 0 ? 0.025f : 0f), r.clubId);
+                    TableRowLayout(rowBox.transform, $"{i + 1}", C.ClubName(r.clubId), $"{r.played}", $"{r.goalsFor - r.goalsAgainst:+0;-0;0}", $"{r.points}", me ? Ui.Accent : Ui.Text, 19, me, r.clubId, true);
+                }
+                Ui.Label(panel, "The top two go through, with the best third-placed teams in bigger tournaments.", 16, Ui.Muted);
+                Ui.Size(Ui.Rect(panel, "Spacer"), -1, -1, 0, 1);
+                return;
+            }
+            Ui.Header(panel, tour.name, $"Still in: {tour.knockout.Count} teams  ·  next: {tour.stage}", Ui.Text, 20);
+            var list = Ui.Scroll(panel, 4);
+            for (int i = 0; i + 1 < tour.knockout.Count; i += 2)
+            {
+                string h = tour.knockout[i], a = tour.knockout[i + 1];
+                bool me = h == tour.playerTeam || a == tour.playerTeam;
+                var row = Ui.Box(list, me ? Ui.Panel2 : new Color(1, 1, 1, 0.025f), "Tie");
+                Ui.Row(row, 8, 6, TextAnchor.MiddleLeft);
+                Ui.TeamBadge(row.transform, h, 30);
+                Ui.Size(Ui.Label(row.transform, $"{C.ClubName(h)}  <color={Ui.ColourTag(Ui.Muted)}>v</color>  {C.ClubName(a)}", 18, me ? Ui.Accent : Ui.Text), -1, -1, 1);
+                Ui.TeamBadge(row.transform, a, 30);
+            }
+        }
+
+        static void TableRowLayout(Transform row, string pos, string team, string p, string gd, string pts, Color colour, float size, bool bold, string teamId = null, bool crestColumn = false)
         {
             var g = Ui.Row(row.GetComponent<RectTransform>(), 6, 4);
             g.padding = new RectOffset(8, 8, 4, 4);
@@ -578,7 +659,7 @@ namespace RiseToGlory.Game
             Ui.Size(Ui.Display(row, pos, num, bold ? colour : Ui.Muted, TextAlignmentOptions.Center), 34);
             if (crestColumn)
             {
-                if (club != null) Ui.Crest(row, club, 24);
+                if (teamId != null) Ui.TeamBadge(row, teamId, 24);
                 else Ui.Size(Ui.Rect(row, "NoCrest"), 24, 24);
             }
             var name = Ui.Label(row, team, size, colour, style);

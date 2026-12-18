@@ -555,6 +555,14 @@ namespace RiseToGlory.Game
             return img;
         }
 
+        /// <summary>A team's badge about `size` wide: the flag for a national team ("nat:xx"), the club crest otherwise.</summary>
+        public static Image TeamBadge(Transform parent, string teamId, float size)
+        {
+            if (NationTeams.IsNation(teamId)) return Flag(parent, FlagSprite(NationTeams.Code(teamId)), size / 1.5f);
+            var db = GameApp.Instance != null ? GameApp.Instance.Db : null;
+            return Crest(parent, db?.Club(teamId), size);
+        }
+
         /// <summary>Vertical scroll view; returns the content transform (has a vertical layout).</summary>
         public static RectTransform Scroll(Transform parent, float spacing = 6)
         {

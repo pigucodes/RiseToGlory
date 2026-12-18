@@ -83,7 +83,7 @@ namespace RiseToGlory.Game
             live.type = Image.Type.Sliced;
             Ui.Size(live, 86, 34);
             Ui.Fill(Ui.Display(live.transform, "Live", 22, Ui.Text, TextAlignmentOptions.Center, true, true).rectTransform);
-            string comp = m.cup ? $"{m.competition}  <color={Ui.ColourTag(Ui.Muted)}>{m.cupRound}</color>" : $"{m.competition}  <color={Ui.ColourTag(Ui.Muted)}>Matchday {m.leagueRound + 1}</color>";
+            string comp = m.cup || m.international ? $"{m.competition}  <color={Ui.ColourTag(Ui.Muted)}>{m.cupRound}</color>" : $"{m.competition}  <color={Ui.ColourTag(Ui.Muted)}>Matchday {m.leagueRound + 1}</color>";
             Ui.Size(Ui.Display(bar.transform, comp, 30, Ui.Text), -1, -1, 1);
             Ui.Size(Ui.Display(bar.transform, "Speed", 18, Ui.Muted, TextAlignmentOptions.Right), 70);
             string[] names = { "Normal", "Fast", "Very fast" };
@@ -141,7 +141,7 @@ namespace RiseToGlory.Game
 
             var home = App.Db.Club(m.homeId);
             var away = App.Db.Club(m.awayId);
-            Ui.Crest(board.transform, home, 130);
+            Ui.TeamBadge(board.transform, m.homeId, 130);
             TeamName(board.transform, home, C.TeamName(m.homeId), TextAlignmentOptions.Right);
 
             var mid = Ui.Rect(board.transform, "Centre");
@@ -161,7 +161,7 @@ namespace RiseToGlory.Game
             progressFill.offsetMin = progressFill.offsetMax = Vector2.zero;
 
             TeamName(board.transform, away, C.TeamName(m.awayId), TextAlignmentOptions.Left);
-            Ui.Crest(board.transform, away, 130);
+            Ui.TeamBadge(board.transform, m.awayId, 130);
         }
 
         static readonly Color FrameColour = new Color(0.93f, 0.95f, 0.92f, 0.3f);
@@ -207,7 +207,9 @@ namespace RiseToGlory.Game
 
             if (m.leagueRound < 0)
             {
-                Ui.Label(panel.transform, "The other ties are played tonight too. Results in the news.", 18, Ui.Muted);
+                Ui.Label(panel.transform, m.international
+                    ? "The rest of the international games are played too. Results on the hub."
+                    : "The other ties are played tonight too. Results in the news.", 18, Ui.Muted);
                 return;
             }
             var list = Ui.Scroll(panel.transform, 4);

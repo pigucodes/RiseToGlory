@@ -147,14 +147,22 @@ namespace RiseToGlory.Game
             icon.gameObject.AddComponent<Tooltip>().text = TooltipText(g);
 
             Ui.Size(Ui.Display(cell, g.name, 22, Ui.Text, TextAlignmentOptions.Center), 250, 28);
-            string seasons = string.Join(", ", g.wins.Select(t => $"{t.seasonYear % 100:00}/{(t.seasonYear + 1) % 100:00}"));
-            if (seasons.Length > 34) seasons = $"{g.wins.Count} times, last {g.wins.Last().seasonYear}/{(g.wins.Last().seasonYear + 1) % 100:00}";
+            bool summer = g.kind == "international";   // dated by the summer it's played in
+            string seasons = summer
+                ? string.Join(", ", g.wins.Select(t => $"{t.seasonYear + 1}"))
+                : string.Join(", ", g.wins.Select(t => $"{t.seasonYear % 100:00}/{(t.seasonYear + 1) % 100:00}"));
+            if (seasons.Length > 34) seasons = summer
+                ? $"{g.wins.Count} times, last {g.wins.Last().seasonYear + 1}"
+                : $"{g.wins.Count} times, last {g.wins.Last().seasonYear}/{(g.wins.Last().seasonYear + 1) % 100:00}";
             Ui.Size(Ui.Label(cell, seasons, 15, Ui.Muted, FontStyles.Normal, TextAlignmentOptions.Center), 250, 24);
         }
 
         string TooltipText(Group g)
         {
-            var lines = g.wins.Select(t => $"{t.seasonYear}/{(t.seasonYear + 1) % 100:00}  {C.ClubName(t.clubId)}");
+            // Summer tournaments are dated by the summer they're played in
+            var lines = g.wins.Select(t => t.kind == "international"
+                ? $"{t.seasonYear + 1}  {C.ClubName(t.clubId)}"
+                : $"{t.seasonYear}/{(t.seasonYear + 1) % 100:00}  {C.ClubName(t.clubId)}");
             return $"<b>{g.name}</b>  x{g.wins.Count}\n" + string.Join("\n", lines);
         }
 
@@ -162,10 +170,11 @@ namespace RiseToGlory.Game
         {
             switch (kind)
             {
-                case "continental": return 0;
-                case "league": return 1;
-                case "cup": return 2;
-                default: return 3;
+                case "international": return 0;
+                case "continental": return 1;
+                case "league": return 2;
+                case "cup": return 3;
+                default: return 4;
             }
         }
 

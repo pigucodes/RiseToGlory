@@ -1,0 +1,624 @@
+{
+ "league": {
+  "id": "eng-2",
+  "name": "Second Division",
+  "country": "England",
+  "flag": "gb-eng",
+  "trophy": "",
+  "academyPathway": false,
+  "tier": 2,
+  "season": "1978-79",
+  "promotionSpots": 3,
+  "relegationSpots": 0,
+  "youthLeagueName": "FA Youth League",
+  "reserveLeagueName": "Central League",
+  "maxRounds": 0,
+  "wageMultiplier": 0
+ },
+ "clubs": [
+  {
+   "id": "WOL",
+   "name": "Wolverhampton Wanderers",
+   "shortName": "Wolves",
+   "strength": 77,
+   "reputation": 65,
+   "academy": 74,
+   "primaryColour": "#FDB913",
+   "secondaryColour": "#231F20",
+   "crest": "WOL",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "BUR",
+   "name": "Burnley",
+   "shortName": "Burnley",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#6C1D45",
+   "secondaryColour": "#99D6EA",
+   "crest": "BUR",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1980,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1990,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "BIR",
+   "name": "Birmingham City",
+   "shortName": "Birmingham",
+   "strength": 73,
+   "reputation": 55,
+   "academy": 70,
+   "primaryColour": "#0000FF",
+   "secondaryColour": "#FFFFFF",
+   "crest": "BIR",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 73,
+     "reputation": 55,
+     "academy": 70
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "SHU",
+   "name": "Sheffield United",
+   "shortName": "Sheff Utd",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#EE2737",
+   "secondaryColour": "#FFFFFF",
+   "crest": "SHU",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1980,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "SUN",
+   "name": "Sunderland",
+   "shortName": "Sunderland",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#EB172B",
+   "secondaryColour": "#FFFFFF",
+   "crest": "SUN",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "CRY",
+   "name": "Crystal Palace",
+   "shortName": "Palace",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#1B458F",
+   "secondaryColour": "#C4122E",
+   "crest": "CRY",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "BRC",
+   "name": "Bristol City",
+   "shortName": "Bristol City",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#E21A23",
+   "secondaryColour": "#FFFFFF",
+   "crest": "BRC",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1980,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1990,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "FUL",
+   "name": "Fulham",
+   "shortName": "Fulham",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#000000",
+   "crest": "FUL",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1980,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1990,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    }
+   ]
+  },
+  {
+   "id": "BOL",
+   "name": "Bolton Wanderers",
+   "shortName": "Bolton",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#263C7E",
+   "crest": "BOL",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1980,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "BPL",
+   "name": "Blackpool",
+   "shortName": "Blackpool",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#F68712",
+   "secondaryColour": "#FFFFFF",
+   "crest": "BPL",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1980,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    },
+    {
+     "from": 1990,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    }
+   ]
+  },
+  {
+   "id": "PNE",
+   "name": "Preston North End",
+   "shortName": "Preston",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#002B5C",
+   "crest": "PNE",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1980,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1990,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    }
+   ]
+  },
+  {
+   "id": "CHA",
+   "name": "Charlton Athletic",
+   "shortName": "Charlton",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#D4021D",
+   "secondaryColour": "#FFFFFF",
+   "crest": "CHA",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "CAR",
+   "name": "Cardiff City",
+   "shortName": "Cardiff",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#0070B5",
+   "secondaryColour": "#FFFFFF",
+   "crest": "CAR",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1980,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1990,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    }
+   ]
+  },
+  {
+   "id": "HUL",
+   "name": "Hull City",
+   "shortName": "Hull",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#F5A12D",
+   "secondaryColour": "#000000",
+   "crest": "HUL",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1980,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1990,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    }
+   ]
+  },
+  {
+   "id": "OXF",
+   "name": "Oxford United",
+   "shortName": "Oxford",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#FFD100",
+   "secondaryColour": "#001D5E",
+   "crest": "OXF",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1980,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1990,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "MIL",
+   "name": "Millwall",
+   "shortName": "Millwall",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#001D5E",
+   "secondaryColour": "#FFFFFF",
+   "crest": "MIL",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "POR",
+   "name": "Portsmouth",
+   "shortName": "Portsmouth",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#001489",
+   "secondaryColour": "#FFFFFF",
+   "crest": "POR",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  }
+ ],
+ "decades": [
+  {
+   "from": 1970,
+   "clubIds": [
+    "WOL",
+    "LEI",
+    "BUR",
+    "BIR",
+    "SHU",
+    "SOU",
+    "SUN",
+    "CRY",
+    "BRC",
+    "FUL",
+    "BLB",
+    "BOL",
+    "BPL",
+    "PNE",
+    "CHA",
+    "LUT",
+    "CAR",
+    "HUL",
+    "OXF",
+    "MIL"
+   ]
+  },
+  {
+   "from": 1980,
+   "clubIds": [
+    "LEE",
+    "DER",
+    "WOL",
+    "BIR",
+    "SHU",
+    "SUN",
+    "CRY",
+    "BRC",
+    "FUL",
+    "BLB",
+    "BOL",
+    "STK",
+    "MID",
+    "LEI",
+    "CHA",
+    "PNE",
+    "OXF",
+    "MIL",
+    "POR",
+    "BUR"
+   ]
+  },
+  {
+   "from": 1990,
+   "clubIds": [
+    "IPS",
+    "WBA",
+    "NOR",
+    "LUT",
+    "WAT",
+    "QPR",
+    "STK",
+    "BIR",
+    "SHU",
+    "SUN",
+    "CRY",
+    "WOL",
+    "BOL",
+    "CHA",
+    "PNE",
+    "OXF",
+    "MIL",
+    "POR",
+    "BRC",
+    "FUL"
+   ]
+  }
+ ]
+}

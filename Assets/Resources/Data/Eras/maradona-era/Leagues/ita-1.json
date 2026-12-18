@@ -1,0 +1,862 @@
+{
+ "league": {
+  "id": "ita-1",
+  "name": "Serie A",
+  "country": "Italy",
+  "flag": "it",
+  "trophy": "",
+  "academyPathway": true,
+  "tier": 1,
+  "season": "1978-79",
+  "promotionSpots": 0,
+  "relegationSpots": 0,
+  "youthLeagueName": "Campionato Primavera",
+  "reserveLeagueName": "Serie A reserves",
+  "maxRounds": 0,
+  "wageMultiplier": 0
+ },
+ "clubs": [
+  {
+   "id": "JUV",
+   "name": "Juventus",
+   "shortName": "Juventus",
+   "strength": 86,
+   "reputation": 88,
+   "academy": 83,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "JUV",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 86,
+     "reputation": 88,
+     "academy": 83
+    },
+    {
+     "from": 1980,
+     "strength": 88,
+     "reputation": 94,
+     "academy": 85
+    },
+    {
+     "from": 1990,
+     "strength": 87,
+     "reputation": 91,
+     "academy": 84
+    }
+   ]
+  },
+  {
+   "id": "INT",
+   "name": "Inter",
+   "shortName": "Inter",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#0068A8",
+   "secondaryColour": "#000000",
+   "crest": "INT",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1980,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1990,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    }
+   ]
+  },
+  {
+   "id": "ACM",
+   "name": "AC Milan",
+   "shortName": "Milan",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#FB090B",
+   "secondaryColour": "#000000",
+   "crest": "ACM",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1980,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    },
+    {
+     "from": 1990,
+     "strength": 89,
+     "reputation": 96,
+     "academy": 86
+    }
+   ]
+  },
+  {
+   "id": "ROM",
+   "name": "Roma",
+   "shortName": "Roma",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#8E1F2F",
+   "secondaryColour": "#F0BC42",
+   "crest": "ROM",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1980,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1990,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "LAZ",
+   "name": "Lazio",
+   "shortName": "Lazio",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#87D8F7",
+   "secondaryColour": "#FFFFFF",
+   "crest": "LAZ",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1980,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1990,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    }
+   ]
+  },
+  {
+   "id": "FIO",
+   "name": "Fiorentina",
+   "shortName": "Fiorentina",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#482E92",
+   "secondaryColour": "#FFFFFF",
+   "crest": "FIO",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1980,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1990,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "NAP",
+   "name": "Napoli",
+   "shortName": "Napoli",
+   "strength": 79,
+   "reputation": 70,
+   "academy": 76,
+   "primaryColour": "#12A0D7",
+   "secondaryColour": "#FFFFFF",
+   "crest": "NAP",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    },
+    {
+     "from": 1980,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    },
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "TOR",
+   "name": "Torino",
+   "shortName": "Torino",
+   "strength": 82,
+   "reputation": 78,
+   "academy": 79,
+   "primaryColour": "#8B1A10",
+   "secondaryColour": "#FFFFFF",
+   "crest": "TOR",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1980,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "BOG",
+   "name": "Bologna",
+   "shortName": "Bologna",
+   "strength": 75,
+   "reputation": 60,
+   "academy": 72,
+   "primaryColour": "#1A2F48",
+   "secondaryColour": "#A21C26",
+   "crest": "BOG",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 1980,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "CAG",
+   "name": "Cagliari",
+   "shortName": "Cagliari",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#002350",
+   "secondaryColour": "#A70D18",
+   "crest": "CAG",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "HVE",
+   "name": "Hellas Verona",
+   "shortName": "Verona",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#FFE100",
+   "secondaryColour": "#002B5C",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1980,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "CES",
+   "name": "Cesena",
+   "shortName": "Cesena",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "PER",
+   "name": "Perugia",
+   "shortName": "Perugia",
+   "strength": 77,
+   "reputation": 65,
+   "academy": 74,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    },
+    {
+     "from": 1980,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1990,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "ASC",
+   "name": "Ascoli",
+   "shortName": "Ascoli",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1980,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1990,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "SAM",
+   "name": "Sampdoria",
+   "shortName": "Sampdoria",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#1B5497",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1980,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1990,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    }
+   ]
+  },
+  {
+   "id": "VIC",
+   "name": "Lanerossi Vicenza",
+   "shortName": "Vicenza",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1980,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "UDI",
+   "name": "Udinese",
+   "shortName": "Udinese",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "UDI",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1980,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "ATA",
+   "name": "Atalanta",
+   "shortName": "Atalanta",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#1E71B8",
+   "secondaryColour": "#000000",
+   "crest": "ATA",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1980,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "AVE",
+   "name": "Avellino",
+   "shortName": "Avellino",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1980,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1990,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    }
+   ]
+  },
+  {
+   "id": "COM",
+   "name": "Como",
+   "shortName": "Como",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFFFFF",
+   "crest": "COM",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1980,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1990,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "PIS",
+   "name": "Pisa",
+   "shortName": "Pisa",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#000000",
+   "secondaryColour": "#0055A4",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1980,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1990,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "PAR",
+   "name": "Parma",
+   "shortName": "Parma",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#0055A4",
+   "crest": "PAR",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1980,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1990,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    }
+   ]
+  },
+  {
+   "id": "FOG",
+   "name": "Foggia",
+   "shortName": "Foggia",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1980,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "PIA",
+   "name": "Piacenza",
+   "shortName": "Piacenza",
+   "strength": 60,
+   "reputation": 21,
+   "academy": 57,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1980,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "CRE",
+   "name": "Cremonese",
+   "shortName": "Cremonese",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#7F7F7F",
+   "crest": "CRE",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1980,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1990,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  }
+ ],
+ "decades": [
+  {
+   "from": 1970,
+   "clubIds": [
+    "JUV",
+    "INT",
+    "ACM",
+    "ROM",
+    "LAZ",
+    "FIO",
+    "NAP",
+    "TOR",
+    "BOG",
+    "CAG",
+    "HVE",
+    "CES",
+    "PER",
+    "ASC",
+    "SAM",
+    "VIC"
+   ]
+  },
+  {
+   "from": 1980,
+   "clubIds": [
+    "JUV",
+    "INT",
+    "ACM",
+    "ROM",
+    "LAZ",
+    "FIO",
+    "NAP",
+    "TOR",
+    "SAM",
+    "HVE",
+    "UDI",
+    "ATA",
+    "ASC",
+    "AVE",
+    "COM",
+    "PIS"
+   ]
+  },
+  {
+   "from": 1990,
+   "clubIds": [
+    "JUV",
+    "INT",
+    "ACM",
+    "ROM",
+    "LAZ",
+    "FIO",
+    "NAP",
+    "TOR",
+    "SAM",
+    "PAR",
+    "ATA",
+    "UDI",
+    "BOG",
+    "CAG",
+    "FOG",
+    "HVE",
+    "PIA",
+    "CRE"
+   ]
+  }
+ ]
+}

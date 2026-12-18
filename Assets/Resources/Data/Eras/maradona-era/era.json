@@ -1,0 +1,164 @@
+{
+ "id": "maradona-era",
+ "name": "The Maradona Era",
+ "tagline": "The Hand of God, Platini's France, Milan's Dutch masters and Liverpool's European nights.",
+ "theme": "maradona-era",
+ "startYear": 1978,
+ "money": [
+  {
+   "from": 1970,
+   "wages": 0.03,
+   "fees": 0.006
+  },
+  {
+   "from": 1980,
+   "wages": 0.08,
+   "fees": 0.025
+  },
+  {
+   "from": 1990,
+   "wages": 0.25,
+   "fees": 0.09
+  }
+ ],
+ "ballonDor": [
+  {
+   "from": 1970,
+   "rule": "europeans"
+  },
+  {
+   "from": 1995,
+   "rule": "european-clubs"
+  },
+  {
+   "from": 2007,
+   "rule": "anyone"
+  }
+ ],
+ "headlines": [
+  {
+   "year": 1978,
+   "text": "Argentina win the World Cup at home. Mario Kempes scores twice in the final."
+  },
+  {
+   "year": 1979,
+   "text": "Nottingham Forest, promoted two years ago, are champions of Europe."
+  },
+  {
+   "year": 1980,
+   "text": "West Germany win the European Championship in Italy."
+  },
+  {
+   "year": 1982,
+   "text": "Paolo Rossi's hat-trick knocks out Brazil. Italy win the World Cup in Spain."
+  },
+  {
+   "year": 1982,
+   "text": "Aston Villa win the European Cup in Rotterdam."
+  },
+  {
+   "year": 1984,
+   "text": "Maradona joins Napoli from Barcelona for a world-record fee."
+  },
+  {
+   "year": 1984,
+   "text": "Platini scores nine goals as France win the European Championship."
+  },
+  {
+   "year": 1985,
+   "text": "English clubs are banned from Europe after the Heysel disaster."
+  },
+  {
+   "year": 1986,
+   "text": "The Hand of God and the Goal of the Century. Argentina win the World Cup in Mexico."
+  },
+  {
+   "year": 1987,
+   "text": "Napoli win their first Scudetto, led by Maradona."
+  },
+  {
+   "year": 1988,
+   "text": "Van Basten's volley wins the European Championship for the Netherlands."
+  },
+  {
+   "year": 1989,
+   "text": "Milan's Dutch trio win the European Cup, 4-0 against Steaua."
+  },
+  {
+   "year": 1990,
+   "text": "West Germany win the World Cup in Italy. Germany will be one team again."
+  },
+  {
+   "year": 1990,
+   "text": "English clubs are allowed back into Europe."
+  },
+  {
+   "year": 1992,
+   "text": "The European Cup becomes the Champions League. The back-pass rule comes in."
+  },
+  {
+   "year": 1992,
+   "text": "Denmark, called up late, win the European Championship."
+  },
+  {
+   "year": 1994,
+   "text": "Brazil win a fourth World Cup on penalties in the United States."
+  },
+  {
+   "year": 1995,
+   "text": "The Bosman ruling: players can leave for free when their contracts end."
+  }
+ ],
+ "legends": [
+  {
+   "name": "Diego Maradona",
+   "nation": "Argentina",
+   "position": "CAM",
+   "birthYear": 1960,
+   "startYear": 1976,
+   "clubId": "AAAJ",
+   "peak": 96,
+   "legendName": "Diego Maradona"
+  },
+  {
+   "name": "Michel Platini",
+   "nation": "France",
+   "position": "CAM",
+   "birthYear": 1955,
+   "startYear": 1972,
+   "clubId": "ASNL",
+   "peak": 94,
+   "legendName": ""
+  },
+  {
+   "name": "Zico",
+   "nation": "Brazil",
+   "position": "CAM",
+   "birthYear": 1953,
+   "startYear": 1970,
+   "clubId": "FLA",
+   "peak": 93,
+   "legendName": ""
+  },
+  {
+   "name": "Karl-Heinz Rummenigge",
+   "nation": "West Germany",
+   "position": "ST",
+   "birthYear": 1955,
+   "startYear": 1972,
+   "clubId": "BAY",
+   "peak": 92,
+   "legendName": ""
+  },
+  {
+   "name": "Marco van Basten",
+   "nation": "Netherlands",
+   "position": "ST",
+   "birthYear": 1964,
+   "startYear": 1981,
+   "clubId": "AJA",
+   "peak": 94,
+   "legendName": "Marco van Basten"
+  }
+ ]
+}

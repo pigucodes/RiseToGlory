@@ -1,0 +1,767 @@
+{
+ "league": {
+  "id": "por-1",
+  "name": "Primeira Divisão",
+  "country": "Portugal",
+  "flag": "pt",
+  "trophy": "",
+  "academyPathway": true,
+  "tier": 1,
+  "season": "1978-79",
+  "promotionSpots": 0,
+  "relegationSpots": 0,
+  "youthLeagueName": "Portuguese youth league",
+  "reserveLeagueName": "Portuguese reserve league",
+  "maxRounds": 0,
+  "wageMultiplier": 0
+ },
+ "clubs": [
+  {
+   "id": "BEN",
+   "name": "Benfica",
+   "shortName": "Benfica",
+   "strength": 84,
+   "reputation": 83,
+   "academy": 81,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    },
+    {
+     "from": 1980,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    },
+    {
+     "from": 1990,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "FCP",
+   "name": "FC Porto",
+   "shortName": "Porto",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1980,
+     "strength": 86,
+     "reputation": 88,
+     "academy": 83
+    },
+    {
+     "from": 1990,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    }
+   ]
+  },
+  {
+   "id": "SCP",
+   "name": "Sporting CP",
+   "shortName": "Sporting",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "SCP",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1980,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1990,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "BOA",
+   "name": "Boavista",
+   "shortName": "Boavista",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1980,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "VFC",
+   "name": "Vitória de Setúbal",
+   "shortName": "Setúbal",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "VSC",
+   "name": "Vitória de Guimarães",
+   "shortName": "Guimarães",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1980,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "BEL",
+   "name": "Belenenses",
+   "shortName": "Belenenses",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1980,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1990,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "ACA",
+   "name": "Académica",
+   "shortName": "Académica",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "SCBR",
+   "name": "Sporting Braga",
+   "shortName": "Braga",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1980,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1990,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "CUF",
+   "name": "CUF Barreiro",
+   "shortName": "CUF",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1980,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1990,
+     "strength": 56,
+     "reputation": 15,
+     "academy": 53
+    }
+   ]
+  },
+  {
+   "id": "FAR",
+   "name": "Farense",
+   "shortName": "Farense",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1980,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "EST",
+   "name": "Estoril",
+   "shortName": "Estoril",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#0055A4",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1980,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1990,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "BMA",
+   "name": "Beira-Mar",
+   "shortName": "Beira-Mar",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFDD00",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1980,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1990,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "VZM",
+   "name": "Varzim",
+   "shortName": "Varzim",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1980,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1990,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    }
+   ]
+  },
+  {
+   "id": "LXS",
+   "name": "Leixões",
+   "shortName": "Leixões",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1980,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1990,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    }
+   ]
+  },
+  {
+   "id": "ATL",
+   "name": "Atlético CP",
+   "shortName": "Atlético",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1980,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    },
+    {
+     "from": 1990,
+     "strength": 56,
+     "reputation": 15,
+     "academy": 53
+    }
+   ]
+  },
+  {
+   "id": "GDC",
+   "name": "Desportivo de Chaves",
+   "shortName": "Chaves",
+   "strength": 60,
+   "reputation": 21,
+   "academy": 57,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#0055A4",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "CSM",
+   "name": "Marítimo",
+   "shortName": "Marítimo",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#009A44",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "PORT",
+   "name": "Portimonense",
+   "shortName": "Portimonense",
+   "strength": 60,
+   "reputation": 21,
+   "academy": 57,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    }
+   ]
+  },
+  {
+   "id": "SAL",
+   "name": "Salgueiros",
+   "shortName": "Salgueiros",
+   "strength": 58,
+   "reputation": 16,
+   "academy": 55,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "SAL",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    },
+    {
+     "from": 1980,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1990,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "UDL",
+   "name": "União de Leiria",
+   "shortName": "Leiria",
+   "strength": 58,
+   "reputation": 16,
+   "academy": 55,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    },
+    {
+     "from": 1980,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1990,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "RAV",
+   "name": "Rio Ave",
+   "shortName": "Rio Ave",
+   "strength": 58,
+   "reputation": 16,
+   "academy": 55,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    },
+    {
+     "from": 1980,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1990,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  }
+ ],
+ "decades": [
+  {
+   "from": 1970,
+   "clubIds": [
+    "BEN",
+    "SCP",
+    "FCP",
+    "BOA",
+    "VFC",
+    "VSC",
+    "BEL",
+    "ACA",
+    "SCBR",
+    "CUF",
+    "FAR",
+    "EST",
+    "BMA",
+    "VZM",
+    "LXS",
+    "ATL"
+   ]
+  },
+  {
+   "from": 1980,
+   "clubIds": [
+    "BEN",
+    "FCP",
+    "SCP",
+    "BOA",
+    "VSC",
+    "SCBR",
+    "VFC",
+    "BEL",
+    "GDC",
+    "CSM",
+    "PORT",
+    "ACA",
+    "FAR",
+    "VZM",
+    "EST",
+    "BMA"
+   ]
+  },
+  {
+   "from": 1990,
+   "clubIds": [
+    "BEN",
+    "FCP",
+    "SCP",
+    "BOA",
+    "VSC",
+    "SCBR",
+    "VFC",
+    "BEL",
+    "GDC",
+    "CSM",
+    "FAR",
+    "SAL",
+    "UDL",
+    "RAV",
+    "BMA",
+    "EST"
+   ]
+  }
+ ]
+}

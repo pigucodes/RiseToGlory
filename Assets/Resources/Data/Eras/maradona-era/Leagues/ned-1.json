@@ -1,0 +1,767 @@
+{
+ "league": {
+  "id": "ned-1",
+  "name": "Eredivisie",
+  "country": "Netherlands",
+  "flag": "nl",
+  "trophy": "",
+  "academyPathway": true,
+  "tier": 1,
+  "season": "1978-79",
+  "promotionSpots": 0,
+  "relegationSpots": 0,
+  "youthLeagueName": "Dutch youth league",
+  "reserveLeagueName": "Dutch reserve league",
+  "maxRounds": 0,
+  "wageMultiplier": 0
+ },
+ "clubs": [
+  {
+   "id": "AJA",
+   "name": "Ajax",
+   "shortName": "Ajax",
+   "strength": 88,
+   "reputation": 94,
+   "academy": 85,
+   "primaryColour": "#D2122E",
+   "secondaryColour": "#FFFFFF",
+   "crest": "AJA",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 88,
+     "reputation": 94,
+     "academy": 85
+    },
+    {
+     "from": 1980,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    },
+    {
+     "from": 1990,
+     "strength": 88,
+     "reputation": 94,
+     "academy": 85
+    }
+   ]
+  },
+  {
+   "id": "FEY",
+   "name": "Feyenoord",
+   "shortName": "Feyenoord",
+   "strength": 82,
+   "reputation": 78,
+   "academy": 79,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1980,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1990,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "PSV",
+   "name": "PSV Eindhoven",
+   "shortName": "PSV",
+   "strength": 84,
+   "reputation": 83,
+   "academy": 81,
+   "primaryColour": "#ED1C24",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    },
+    {
+     "from": 1980,
+     "strength": 86,
+     "reputation": 88,
+     "academy": 83
+    },
+    {
+     "from": 1990,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    }
+   ]
+  },
+  {
+   "id": "TWE",
+   "name": "Twente",
+   "shortName": "Twente",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1980,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "AZ",
+   "name": "AZ '67",
+   "shortName": "AZ",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1980,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1990,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "SPR",
+   "name": "Sparta Rotterdam",
+   "shortName": "Sparta",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1980,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1990,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "ADO",
+   "name": "ADO Den Haag",
+   "shortName": "ADO",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#009A44",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1980,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1990,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    }
+   ]
+  },
+  {
+   "id": "ROD",
+   "name": "Roda JC",
+   "shortName": "Roda",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1980,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "NAC",
+   "name": "NAC Breda",
+   "shortName": "NAC",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1980,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "UTR",
+   "name": "FC Utrecht",
+   "shortName": "Utrecht",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1980,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "GAE",
+   "name": "Go Ahead Eagles",
+   "shortName": "Go Ahead",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFDD00",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1980,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1990,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    }
+   ]
+  },
+  {
+   "id": "NEC",
+   "name": "NEC Nijmegen",
+   "shortName": "NEC",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#009A44",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1980,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1990,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "HAA",
+   "name": "Haarlem",
+   "shortName": "Haarlem",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1980,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1990,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    }
+   ]
+  },
+  {
+   "id": "MVV",
+   "name": "MVV Maastricht",
+   "shortName": "MVV",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "TEL",
+   "name": "Telstar",
+   "shortName": "Telstar",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1980,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1990,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    }
+   ]
+  },
+  {
+   "id": "WIL",
+   "name": "Willem II",
+   "shortName": "Willem II",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#0055A4",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1980,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1990,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "GRO",
+   "name": "FC Groningen",
+   "shortName": "Groningen",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1980,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "FOR",
+   "name": "Fortuna Sittard",
+   "shortName": "Fortuna",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#009A44",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1980,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "VIT",
+   "name": "Vitesse",
+   "shortName": "Vitesse",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1980,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1990,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "VOL",
+   "name": "FC Volendam",
+   "shortName": "Volendam",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#F68712",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1980,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1990,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "HEE",
+   "name": "Heerenveen",
+   "shortName": "Heerenveen",
+   "strength": 58,
+   "reputation": 16,
+   "academy": 55,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    },
+    {
+     "from": 1980,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "RKC",
+   "name": "RKC Waalwijk",
+   "shortName": "RKC",
+   "strength": 58,
+   "reputation": 16,
+   "academy": 55,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#0055A4",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1970,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    },
+    {
+     "from": 1980,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1990,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  }
+ ],
+ "decades": [
+  {
+   "from": 1970,
+   "clubIds": [
+    "AJA",
+    "FEY",
+    "PSV",
+    "TWE",
+    "AZ",
+    "SPR",
+    "ADO",
+    "ROD",
+    "NAC",
+    "UTR",
+    "GAE",
+    "NEC",
+    "HAA",
+    "MVV",
+    "TEL",
+    "WIL"
+   ]
+  },
+  {
+   "from": 1980,
+   "clubIds": [
+    "AJA",
+    "PSV",
+    "FEY",
+    "AZ",
+    "TWE",
+    "UTR",
+    "ROD",
+    "GRO",
+    "SPR",
+    "HAA",
+    "FOR",
+    "NAC",
+    "MVV",
+    "VIT",
+    "WIL",
+    "VOL"
+   ]
+  },
+  {
+   "from": 1990,
+   "clubIds": [
+    "AJA",
+    "PSV",
+    "FEY",
+    "VIT",
+    "TWE",
+    "HEE",
+    "ROD",
+    "UTR",
+    "GRO",
+    "WIL",
+    "NAC",
+    "NEC",
+    "SPR",
+    "VOL",
+    "FOR",
+    "RKC"
+   ]
+  }
+ ]
+}

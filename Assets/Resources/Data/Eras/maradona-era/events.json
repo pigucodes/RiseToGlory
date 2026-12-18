@@ -1,0 +1,126 @@
+{
+ "events": [
+  {
+   "id": "terrace_trouble",
+   "title": "Trouble on the Terraces",
+   "text": "Fighting broke out at the away end last week. The club wants players to speak at a community event to win back the families.",
+   "weight": 5,
+   "status": "any",
+   "minAge": 0,
+   "maxAge": 0,
+   "minYear": 0,
+   "maxYear": 1990,
+   "choices": [
+    {
+     "label": "Go along",
+     "result": "The kids love it and the papers notice.",
+     "effects": {
+      "reputation": 1,
+      "morale": 3
+     }
+    },
+    {
+     "label": "Stay out of it",
+     "result": "You keep your head down and train.",
+     "effects": {
+      "fitness": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "plastic_pitch",
+   "title": "Plastic Pitch",
+   "text": "This week's away game is on an artificial pitch. The ball bounces like a rubber ball and the surface burns.",
+   "weight": 5,
+   "status": "any",
+   "minAge": 0,
+   "maxAge": 0,
+   "minYear": 1981,
+   "maxYear": 1995,
+   "choices": [
+    {
+     "label": "Adapt your game",
+     "result": "Short passes and patience. You cope.",
+     "effects": {
+      "stats": [
+       {
+        "stat": "passing",
+        "amount": 1
+       }
+      ],
+      "fitness": -5
+     }
+    },
+    {
+     "label": "Play as normal",
+     "result": "You spend the game chasing bounces.",
+     "effects": {
+      "form": -0.1,
+      "fitness": -10
+     }
+    }
+   ]
+  },
+  {
+   "id": "shirt_sponsor",
+   "title": "Shirt Sponsor",
+   "text": "The club has signed its first shirt sponsor and wants players for the photoshoot.",
+   "weight": 4,
+   "status": "any",
+   "minAge": 0,
+   "maxAge": 0,
+   "minYear": 1977,
+   "maxYear": 1990,
+   "choices": [
+    {
+     "label": "Smile for the cameras",
+     "result": "Your face is on posters across the city.",
+     "effects": {
+      "reputation": 2
+     }
+    },
+    {
+     "label": "Skip it",
+     "result": "The commercial manager is not impressed.",
+     "effects": {
+      "morale": -2
+     }
+    }
+   ]
+  },
+  {
+   "id": "back_pass_rule",
+   "title": "The New Back-Pass Rule",
+   "text": "Keepers can't pick up back-passes any more. The coach wants extra work under pressure.",
+   "weight": 5,
+   "status": "any",
+   "minAge": 0,
+   "maxAge": 0,
+   "minYear": 1992,
+   "maxYear": 1994,
+   "choices": [
+    {
+     "label": "Do the extra drills",
+     "result": "You get used to playing quicker.",
+     "effects": {
+      "stats": [
+       {
+        "stat": "passing",
+        "amount": 1
+       }
+      ],
+      "fitness": -6
+     }
+    },
+    {
+     "label": "Trust your instincts",
+     "result": "You'll learn on the job.",
+     "effects": {
+      "morale": 1
+     }
+    }
+   ]
+  }
+ ]
+}

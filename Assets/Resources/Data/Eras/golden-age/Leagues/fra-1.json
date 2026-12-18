@@ -1,0 +1,798 @@
+{
+ "league": {
+  "id": "fra-1",
+  "name": "Division 1",
+  "country": "France",
+  "flag": "fr",
+  "trophy": "",
+  "academyPathway": true,
+  "tier": 1,
+  "season": "1958-59",
+  "promotionSpots": 0,
+  "relegationSpots": 0,
+  "youthLeagueName": "French youth league",
+  "reserveLeagueName": "CFA",
+  "maxRounds": 0,
+  "wageMultiplier": 0
+ },
+ "clubs": [
+  {
+   "id": "SDR",
+   "name": "Stade de Reims",
+   "shortName": "Reims",
+   "strength": 84,
+   "reputation": 83,
+   "academy": 81,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    },
+    {
+     "from": 1960,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1970,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "NIC",
+   "name": "OGC Nice",
+   "shortName": "Nice",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#000000",
+   "crest": "NIC",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "RCP",
+   "name": "Racing Paris",
+   "shortName": "Racing Paris",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#87CEEB",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    }
+   ]
+  },
+  {
+   "id": "ASSE",
+   "name": "AS Saint-Étienne",
+   "shortName": "Saint-Étienne",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1960,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1970,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    }
+   ]
+  },
+  {
+   "id": "MAR",
+   "name": "Olympique de Marseille",
+   "shortName": "Marseille",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#2FAEE0",
+   "crest": "MAR",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1960,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1970,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "LYO",
+   "name": "Olympique Lyonnais",
+   "shortName": "Lyon",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#DA0812",
+   "crest": "LYO",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "LIL",
+   "name": "Lille",
+   "shortName": "Lille",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#E01E13",
+   "secondaryColour": "#FFFFFF",
+   "crest": "LIL",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1960,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "RCL",
+   "name": "RC Lens",
+   "shortName": "Lens",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#FFE500",
+   "secondaryColour": "#E2001A",
+   "crest": "RCL",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "SED",
+   "name": "Sedan",
+   "shortName": "Sedan",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#009A44",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "ASM",
+   "name": "AS Monaco",
+   "shortName": "Monaco",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "ASM",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1960,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "NIM",
+   "name": "Nîmes Olympique",
+   "shortName": "Nîmes",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "TFC",
+   "name": "Toulouse",
+   "shortName": "Toulouse",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#5B2C83",
+   "secondaryColour": "#FFFFFF",
+   "crest": "TFC",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1960,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1970,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "RCS",
+   "name": "RC Strasbourg",
+   "shortName": "Strasbourg",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFFFFF",
+   "crest": "RCS",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "SOC",
+   "name": "Sochaux",
+   "shortName": "Sochaux",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#0055A4",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1960,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "ANG",
+   "name": "Angers",
+   "shortName": "Angers",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "ANG",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1960,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "VAF",
+   "name": "Valenciennes",
+   "shortName": "Valenciennes",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1960,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "FCNA",
+   "name": "FC Nantes",
+   "shortName": "Nantes",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#009A44",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1960,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1970,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    }
+   ]
+  },
+  {
+   "id": "GIR",
+   "name": "Girondins de Bordeaux",
+   "shortName": "Bordeaux",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#0A1F44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1960,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1970,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "ASNL",
+   "name": "AS Nancy-Lorraine",
+   "shortName": "Nancy",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1960,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "SCB",
+   "name": "SC Bastia",
+   "shortName": "Bastia",
+   "strength": 60,
+   "reputation": 21,
+   "academy": 57,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1960,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1970,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "FCM",
+   "name": "FC Metz",
+   "shortName": "Metz",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#7F1734",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1960,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1970,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "PSG",
+   "name": "Paris Saint-Germain",
+   "shortName": "PSG",
+   "strength": 60,
+   "reputation": 21,
+   "academy": 57,
+   "primaryColour": "#004170",
+   "secondaryColour": "#DA291C",
+   "crest": "PSG",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1960,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "REN",
+   "name": "Stade Rennais",
+   "shortName": "Rennes",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#000000",
+   "crest": "REN",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1960,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  }
+ ],
+ "decades": [
+  {
+   "from": 1950,
+   "clubIds": [
+    "SDR",
+    "NIC",
+    "RCP",
+    "ASSE",
+    "MAR",
+    "LYO",
+    "LIL",
+    "RCL",
+    "SED",
+    "ASM",
+    "NIM",
+    "TFC",
+    "RCS",
+    "SOC",
+    "ANG",
+    "VAF"
+   ]
+  },
+  {
+   "from": 1960,
+   "clubIds": [
+    "SDR",
+    "ASSE",
+    "FCNA",
+    "ASM",
+    "NIC",
+    "RCL",
+    "LYO",
+    "SED",
+    "RCS",
+    "SOC",
+    "MAR",
+    "GIR",
+    "VAF",
+    "ANG",
+    "RCP",
+    "NIM"
+   ]
+  },
+  {
+   "from": 1970,
+   "clubIds": [
+    "ASSE",
+    "FCNA",
+    "MAR",
+    "NIC",
+    "GIR",
+    "ASM",
+    "LYO",
+    "RCL",
+    "ASNL",
+    "SOC",
+    "SCB",
+    "FCM",
+    "PSG",
+    "RCS",
+    "LIL",
+    "REN"
+   ]
+  }
+ ]
+}

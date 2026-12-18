@@ -1,0 +1,128 @@
+{
+ "events": [
+  {
+   "id": "national_service",
+   "title": "National Service",
+   "text": "Your call-up papers for National Service have arrived. The club can try to get you posted near home so you can keep playing.",
+   "weight": 5,
+   "status": "any",
+   "minAge": 18,
+   "maxAge": 0,
+   "minYear": 0,
+   "maxYear": 1960,
+   "choices": [
+    {
+     "label": "Ask the club to pull strings",
+     "result": "You're posted to a barracks an hour away and play when you can.",
+     "effects": {
+      "fitness": -5,
+      "morale": -3
+     }
+    },
+    {
+     "label": "Serve and play for the Army side",
+     "result": "Army football is rough, but it toughens you up.",
+     "effects": {
+      "stats": [
+       {
+        "stat": "physical",
+        "amount": 1
+       }
+      ],
+      "morale": -5
+     }
+    }
+   ]
+  },
+  {
+   "id": "maximum_wage",
+   "title": "The Maximum Wage",
+   "text": "The players' union is fighting to scrap the maximum wage. Senior players want everyone to back the strike threat.",
+   "weight": 5,
+   "status": "pro",
+   "minAge": 0,
+   "maxAge": 0,
+   "minYear": 0,
+   "maxYear": 1961,
+   "choices": [
+    {
+     "label": "Back the union",
+     "result": "The dressing room respects you for standing with them.",
+     "effects": {
+      "morale": 6,
+      "reputation": 1
+     }
+    },
+    {
+     "label": "Keep your head down",
+     "result": "The club appreciates it. Some teammates don't.",
+     "effects": {
+      "morale": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "floodlit_friendly",
+   "title": "Floodlit Friendly",
+   "text": "The club has new floodlights and has arranged a glamour midweek friendly against famous foreign opposition.",
+   "weight": 5,
+   "status": "any",
+   "minAge": 0,
+   "maxAge": 0,
+   "minYear": 0,
+   "maxYear": 1966,
+   "choices": [
+    {
+     "label": "Play and show off",
+     "result": "The crowd loves it, and so do the scouts.",
+     "effects": {
+      "reputation": 2,
+      "fitness": -8,
+      "morale": 4
+     }
+    },
+    {
+     "label": "Ask to rest",
+     "result": "You watch from the stand as the lights come on.",
+     "effects": {
+      "fitness": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "muddy_pitch",
+   "title": "Mudbath",
+   "text": "It has rained all week and the pitch is a mudbath. The heavy leather ball weighs a ton.",
+   "weight": 6,
+   "status": "any",
+   "minAge": 0,
+   "maxAge": 0,
+   "minYear": 0,
+   "maxYear": 1985,
+   "choices": [
+    {
+     "label": "Get stuck in",
+     "result": "You're covered head to toe, and the fans love it.",
+     "effects": {
+      "stats": [
+       {
+        "stat": "physical",
+        "amount": 1
+       }
+      ],
+      "fitness": -10
+     }
+    },
+    {
+     "label": "Keep it simple",
+     "result": "You stay on your feet and keep the ball moving.",
+     "effects": {
+      "form": 0.1
+     }
+    }
+   ]
+  }
+ ]
+}

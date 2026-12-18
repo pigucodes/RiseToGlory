@@ -1,0 +1,686 @@
+{
+ "league": {
+  "id": "eng-1",
+  "name": "First Division",
+  "country": "England",
+  "flag": "gb-eng",
+  "trophy": "",
+  "academyPathway": true,
+  "tier": 1,
+  "season": "1958-59",
+  "promotionSpots": 0,
+  "relegationSpots": 2,
+  "youthLeagueName": "Northern Intermediate League",
+  "reserveLeagueName": "Central League",
+  "maxRounds": 0,
+  "wageMultiplier": 0
+ },
+ "clubs": [
+  {
+   "id": "MUN",
+   "name": "Manchester United",
+   "shortName": "Man United",
+   "strength": 86,
+   "reputation": 88,
+   "academy": 83,
+   "primaryColour": "#DA291C",
+   "secondaryColour": "#FFFFFF",
+   "crest": "MUN",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 86,
+     "reputation": 88,
+     "academy": 83
+    },
+    {
+     "from": 1960,
+     "strength": 85,
+     "reputation": 86,
+     "academy": 82
+    },
+    {
+     "from": 1970,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "WOL",
+   "name": "Wolverhampton Wanderers",
+   "shortName": "Wolves",
+   "strength": 86,
+   "reputation": 88,
+   "academy": 83,
+   "primaryColour": "#FDB913",
+   "secondaryColour": "#231F20",
+   "crest": "WOL",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 86,
+     "reputation": 88,
+     "academy": 83
+    },
+    {
+     "from": 1960,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1970,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    }
+   ]
+  },
+  {
+   "id": "TOT",
+   "name": "Tottenham Hotspur",
+   "shortName": "Spurs",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#132257",
+   "crest": "TOT",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1960,
+     "strength": 85,
+     "reputation": 86,
+     "academy": 82
+    },
+    {
+     "from": 1970,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    }
+   ]
+  },
+  {
+   "id": "BUR",
+   "name": "Burnley",
+   "shortName": "Burnley",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#6C1D45",
+   "secondaryColour": "#99D6EA",
+   "crest": "BUR",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1960,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "ARS",
+   "name": "Arsenal",
+   "shortName": "Arsenal",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#EF0107",
+   "secondaryColour": "#FFFFFF",
+   "crest": "ARS",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1960,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1970,
+     "strength": 81,
+     "reputation": 75,
+     "academy": 78
+    }
+   ]
+  },
+  {
+   "id": "EVE",
+   "name": "Everton",
+   "shortName": "Everton",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#003399",
+   "secondaryColour": "#FFFFFF",
+   "crest": "EVE",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1960,
+     "strength": 83,
+     "reputation": 81,
+     "academy": 80
+    },
+    {
+     "from": 1970,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    }
+   ]
+  },
+  {
+   "id": "LEE",
+   "name": "Leeds United",
+   "shortName": "Leeds",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#1D428A",
+   "crest": "LEE",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1960,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    },
+    {
+     "from": 1970,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    }
+   ]
+  },
+  {
+   "id": "WBA",
+   "name": "West Bromwich Albion",
+   "shortName": "West Brom",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#122F67",
+   "secondaryColour": "#FFFFFF",
+   "crest": "WBA",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1960,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    },
+    {
+     "from": 1970,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "MCI",
+   "name": "Manchester City",
+   "shortName": "Man City",
+   "strength": 77,
+   "reputation": 65,
+   "academy": 74,
+   "primaryColour": "#6CABDD",
+   "secondaryColour": "#FFFFFF",
+   "crest": "MCI",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    },
+    {
+     "from": 1960,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1970,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "CHE",
+   "name": "Chelsea",
+   "shortName": "Chelsea",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#034694",
+   "secondaryColour": "#FFFFFF",
+   "crest": "CHE",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1960,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1970,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "NFO",
+   "name": "Nottingham Forest",
+   "shortName": "Forest",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#DD0000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "NFO",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    }
+   ]
+  },
+  {
+   "id": "NEW",
+   "name": "Newcastle United",
+   "shortName": "Newcastle",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#241F20",
+   "secondaryColour": "#FFFFFF",
+   "crest": "NEW",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "SHW",
+   "name": "Sheffield Wednesday",
+   "shortName": "Sheff Wed",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#0E00F0",
+   "secondaryColour": "#FFFFFF",
+   "crest": "SHW",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1960,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    },
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "LEI",
+   "name": "Leicester City",
+   "shortName": "Leicester",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#003090",
+   "secondaryColour": "#FDBE11",
+   "crest": "LEI",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1960,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "LIV",
+   "name": "Liverpool",
+   "shortName": "Liverpool",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#C8102E",
+   "secondaryColour": "#FFFFFF",
+   "crest": "LIV",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1960,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    },
+    {
+     "from": 1970,
+     "strength": 87,
+     "reputation": 91,
+     "academy": 84
+    }
+   ]
+  },
+  {
+   "id": "WHU",
+   "name": "West Ham United",
+   "shortName": "West Ham",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#7A263A",
+   "secondaryColour": "#1BB1E7",
+   "crest": "WHU",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1960,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "STK",
+   "name": "Stoke City",
+   "shortName": "Stoke",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#E03A3E",
+   "secondaryColour": "#FFFFFF",
+   "crest": "STK",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1960,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "IPS",
+   "name": "Ipswich Town",
+   "shortName": "Ipswich",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#3A64A3",
+   "secondaryColour": "#FFFFFF",
+   "crest": "IPS",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1960,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    },
+    {
+     "from": 1970,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    }
+   ]
+  },
+  {
+   "id": "AVL",
+   "name": "Aston Villa",
+   "shortName": "Aston Villa",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#670E36",
+   "secondaryColour": "#95BFE5",
+   "crest": "AVL",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1960,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1970,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  }
+ ],
+ "decades": [
+  {
+   "from": 1950,
+   "clubIds": [
+    "MUN",
+    "WOL",
+    "TOT",
+    "BUR",
+    "ARS",
+    "EVE",
+    "LEE",
+    "BLB",
+    "WBA",
+    "MCI",
+    "CHE",
+    "NFO",
+    "AVL",
+    "NEW",
+    "PNE",
+    "BOL",
+    "SHW",
+    "BPL",
+    "LEI",
+    "BIR"
+   ]
+  },
+  {
+   "from": 1960,
+   "clubIds": [
+    "MUN",
+    "TOT",
+    "LIV",
+    "LEE",
+    "EVE",
+    "ARS",
+    "MCI",
+    "CHE",
+    "WOL",
+    "BUR",
+    "WBA",
+    "NFO",
+    "NEW",
+    "SHW",
+    "LEI",
+    "WHU",
+    "STK",
+    "IPS",
+    "FUL",
+    "SUN"
+   ]
+  },
+  {
+   "from": 1970,
+   "clubIds": [
+    "LIV",
+    "NFO",
+    "DER",
+    "LEE",
+    "IPS",
+    "ARS",
+    "MCI",
+    "EVE",
+    "TOT",
+    "MUN",
+    "AVL",
+    "WBA",
+    "QPR",
+    "WHU",
+    "STK",
+    "NEW",
+    "MID",
+    "COV",
+    "NOR",
+    "CHE"
+   ]
+  }
+ ]
+}

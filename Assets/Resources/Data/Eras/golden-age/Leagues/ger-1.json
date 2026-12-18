@@ -1,0 +1,767 @@
+{
+ "league": {
+  "id": "ger-1",
+  "name": "Bundesliga",
+  "country": "West Germany",
+  "flag": "de-west",
+  "trophy": "",
+  "academyPathway": true,
+  "tier": 1,
+  "season": "1958-59",
+  "promotionSpots": 0,
+  "relegationSpots": 0,
+  "youthLeagueName": "West German youth league",
+  "reserveLeagueName": "Amateurliga",
+  "maxRounds": 0,
+  "wageMultiplier": 0
+ },
+ "clubs": [
+  {
+   "id": "HSV",
+   "name": "Hamburger SV",
+   "shortName": "Hamburg",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#0A3F86",
+   "crest": "HSV",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1960,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1970,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    }
+   ]
+  },
+  {
+   "id": "KOE",
+   "name": "1. FC Köln",
+   "shortName": "Köln",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#ED1C24",
+   "crest": "KOE",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1960,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    },
+    {
+     "from": 1970,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    }
+   ]
+  },
+  {
+   "id": "FCK",
+   "name": "1. FC Kaiserslautern",
+   "shortName": "Kaiserslautern",
+   "strength": 82,
+   "reputation": 78,
+   "academy": 79,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "name": "Schalke 04",
+   "shortName": "Schalke",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#004D9D",
+   "secondaryColour": "#FFFFFF",
+   "crest": "S04",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "BVB",
+   "name": "Borussia Dortmund",
+   "shortName": "Dortmund",
+   "strength": 82,
+   "reputation": 78,
+   "academy": 79,
+   "primaryColour": "#FDE100",
+   "secondaryColour": "#000000",
+   "crest": "BVB",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1960,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1970,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "SGE",
+   "name": "Eintracht Frankfurt",
+   "shortName": "Frankfurt",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#E1000F",
+   "secondaryColour": "#000000",
+   "crest": "SGE",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1960,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1970,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "FCN",
+   "name": "1. FC Nürnberg",
+   "shortName": "Nürnberg",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#AA1124",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1960,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "VFB",
+   "name": "VfB Stuttgart",
+   "shortName": "Stuttgart",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#E32219",
+   "crest": "VFB",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1960,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1970,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "KSC",
+   "name": "Karlsruher SC",
+   "shortName": "Karlsruhe",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1960,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1970,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "RWE",
+   "name": "Rot-Weiss Essen",
+   "shortName": "RW Essen",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1960,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1970,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "BAY",
+   "name": "Bayern Munich",
+   "shortName": "Bayern",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#DC052D",
+   "secondaryColour": "#FFFFFF",
+   "crest": "BAY",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1960,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    },
+    {
+     "from": 1970,
+     "strength": 88,
+     "reputation": 94,
+     "academy": 85
+    }
+   ]
+  },
+  {
+   "id": "SVW",
+   "name": "Werder Bremen",
+   "shortName": "Werder",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#1D9053",
+   "secondaryColour": "#FFFFFF",
+   "crest": "SVW",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1960,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1970,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "F95",
+   "name": "Fortuna Düsseldorf",
+   "shortName": "Düsseldorf",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1960,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1970,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    }
+   ]
+  },
+  {
+   "id": "MSV",
+   "name": "MSV Duisburg",
+   "shortName": "Duisburg",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1960,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "H96",
+   "name": "Hannover 96",
+   "shortName": "Hannover",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#C3002F",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "FCS",
+   "name": "1. FC Saarbrücken",
+   "shortName": "Saarbrücken",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1960,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "BMG",
+   "name": "Borussia Mönchengladbach",
+   "shortName": "Gladbach",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#000000",
+   "crest": "BMG",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1960,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1970,
+     "strength": 88,
+     "reputation": 94,
+     "academy": 85
+    }
+   ]
+  },
+  {
+   "id": "TSV",
+   "name": "1860 Munich",
+   "shortName": "1860",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#87CEEB",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1960,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "EBS",
+   "name": "Eintracht Braunschweig",
+   "shortName": "Braunschweig",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#0055A4",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1960,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "AAC",
+   "name": "Alemannia Aachen",
+   "shortName": "Aachen",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "BOC",
+   "name": "VfL Bochum",
+   "shortName": "Bochum",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#005CA9",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1960,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1970,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "BSC",
+   "name": "Hertha BSC",
+   "shortName": "Hertha",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#005CA9",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1960,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1970,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  }
+ ],
+ "decades": [
+  {
+   "from": 1950,
+   "clubIds": [
+    "HSV",
+    "KOE",
+    "FCK",
+    "S04",
+    "BVB",
+    "SGE",
+    "FCN",
+    "VFB",
+    "KSC",
+    "RWE",
+    "BAY",
+    "SVW",
+    "F95",
+    "MSV",
+    "H96",
+    "FCS"
+   ]
+  },
+  {
+   "from": 1960,
+   "clubIds": [
+    "BAY",
+    "BMG",
+    "BVB",
+    "KOE",
+    "FCN",
+    "HSV",
+    "SVW",
+    "S04",
+    "TSV",
+    "EBS",
+    "MSV",
+    "SGE",
+    "VFB",
+    "FCK",
+    "H96",
+    "AAC"
+   ]
+  },
+  {
+   "from": 1970,
+   "clubIds": [
+    "BAY",
+    "BMG",
+    "HSV",
+    "KOE",
+    "BVB",
+    "S04",
+    "SGE",
+    "VFB",
+    "SVW",
+    "F95",
+    "FCK",
+    "MSV",
+    "BOC",
+    "BSC",
+    "EBS",
+    "FCN"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,841 @@
+{
+ "league": {
+  "id": "eng-2",
+  "name": "Second Division",
+  "country": "England",
+  "flag": "gb-eng",
+  "trophy": "",
+  "academyPathway": false,
+  "tier": 2,
+  "season": "1958-59",
+  "promotionSpots": 2,
+  "relegationSpots": 0,
+  "youthLeagueName": "Northern Intermediate League",
+  "reserveLeagueName": "Central League",
+  "maxRounds": 0,
+  "wageMultiplier": 0
+ },
+ "clubs": [
+  {
+   "id": "BLB",
+   "name": "Blackburn Rovers",
+   "shortName": "Blackburn",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#009EE0",
+   "secondaryColour": "#FFFFFF",
+   "crest": "BLB",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "BIR",
+   "name": "Birmingham City",
+   "shortName": "Birmingham",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#0000FF",
+   "secondaryColour": "#FFFFFF",
+   "crest": "BIR",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1960,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1970,
+     "strength": 73,
+     "reputation": 55,
+     "academy": 70
+    }
+   ]
+  },
+  {
+   "id": "PNE",
+   "name": "Preston North End",
+   "shortName": "Preston",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#002B5C",
+   "crest": "PNE",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1960,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "BOL",
+   "name": "Bolton Wanderers",
+   "shortName": "Bolton",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#263C7E",
+   "crest": "BOL",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1960,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "BPL",
+   "name": "Blackpool",
+   "shortName": "Blackpool",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#F68712",
+   "secondaryColour": "#FFFFFF",
+   "crest": "BPL",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1960,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "DER",
+   "name": "Derby County",
+   "shortName": "Derby",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#000000",
+   "crest": "DER",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1960,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1970,
+     "strength": 83,
+     "reputation": 81,
+     "academy": 80
+    }
+   ]
+  },
+  {
+   "id": "QPR",
+   "name": "Queens Park Rangers",
+   "shortName": "QPR",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#1D5BA4",
+   "secondaryColour": "#FFFFFF",
+   "crest": "QPR",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1960,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1970,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "MID",
+   "name": "Middlesbrough",
+   "shortName": "Boro",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#E11B22",
+   "secondaryColour": "#FFFFFF",
+   "crest": "MID",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1960,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1970,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "COV",
+   "name": "Coventry City",
+   "shortName": "Coventry",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#59CBE8",
+   "secondaryColour": "#FFFFFF",
+   "crest": "COV",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1960,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1970,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "NOR",
+   "name": "Norwich City",
+   "shortName": "Norwich",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#FFF200",
+   "secondaryColour": "#00A650",
+   "crest": "NOR",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1960,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "SHU",
+   "name": "Sheffield United",
+   "shortName": "Sheff Utd",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#EE2737",
+   "secondaryColour": "#FFFFFF",
+   "crest": "SHU",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "FUL",
+   "name": "Fulham",
+   "shortName": "Fulham",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#000000",
+   "crest": "FUL",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "SOU",
+   "name": "Southampton",
+   "shortName": "Southampton",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#D71920",
+   "secondaryColour": "#FFFFFF",
+   "crest": "SOU",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1960,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1970,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "SUN",
+   "name": "Sunderland",
+   "shortName": "Sunderland",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#EB172B",
+   "secondaryColour": "#FFFFFF",
+   "crest": "SUN",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1960,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "CAR",
+   "name": "Cardiff City",
+   "shortName": "Cardiff",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#0070B5",
+   "secondaryColour": "#FFFFFF",
+   "crest": "CAR",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1960,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "POR",
+   "name": "Portsmouth",
+   "shortName": "Portsmouth",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#001489",
+   "secondaryColour": "#FFFFFF",
+   "crest": "POR",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1960,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "HUL",
+   "name": "Hull City",
+   "shortName": "Hull",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#F5A12D",
+   "secondaryColour": "#000000",
+   "crest": "HUL",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1960,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "CHA",
+   "name": "Charlton Athletic",
+   "shortName": "Charlton",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#D4021D",
+   "secondaryColour": "#FFFFFF",
+   "crest": "CHA",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1960,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "LUT",
+   "name": "Luton Town",
+   "shortName": "Luton",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#F78F1E",
+   "secondaryColour": "#002D62",
+   "crest": "LUT",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1960,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1970,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "BRC",
+   "name": "Bristol City",
+   "shortName": "Bristol City",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#E21A23",
+   "secondaryColour": "#FFFFFF",
+   "crest": "BRC",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1960,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "SWA",
+   "name": "Swansea Town",
+   "shortName": "Swansea",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#000000",
+   "crest": "SWA",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1960,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1970,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    }
+   ]
+  },
+  {
+   "id": "CRY",
+   "name": "Crystal Palace",
+   "shortName": "Palace",
+   "strength": 58,
+   "reputation": 16,
+   "academy": 55,
+   "primaryColour": "#1B458F",
+   "secondaryColour": "#C4122E",
+   "crest": "CRY",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    },
+    {
+     "from": 1960,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1970,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "OXF",
+   "name": "Oxford United",
+   "shortName": "Oxford",
+   "strength": 56,
+   "reputation": 15,
+   "academy": 53,
+   "primaryColour": "#FFD100",
+   "secondaryColour": "#001D5E",
+   "crest": "OXF",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 56,
+     "reputation": 15,
+     "academy": 53
+    },
+    {
+     "from": 1960,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "MIL",
+   "name": "Millwall",
+   "shortName": "Millwall",
+   "strength": 60,
+   "reputation": 21,
+   "academy": 57,
+   "primaryColour": "#001D5E",
+   "secondaryColour": "#FFFFFF",
+   "crest": "MIL",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1960,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1970,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  }
+ ],
+ "decades": [
+  {
+   "from": 1950,
+   "clubIds": [
+    "LIV",
+    "WHU",
+    "STK",
+    "SHU",
+    "FUL",
+    "IPS",
+    "DER",
+    "QPR",
+    "SOU",
+    "COV",
+    "MID",
+    "NOR",
+    "SUN",
+    "CAR",
+    "POR",
+    "HUL",
+    "CHA",
+    "LUT",
+    "BRC",
+    "SWA"
+   ]
+  },
+  {
+   "from": 1960,
+   "clubIds": [
+    "BLB",
+    "AVL",
+    "PNE",
+    "BOL",
+    "BPL",
+    "BIR",
+    "SHU",
+    "DER",
+    "QPR",
+    "SOU",
+    "COV",
+    "MID",
+    "NOR",
+    "CAR",
+    "POR",
+    "HUL",
+    "CHA",
+    "LUT",
+    "BRC",
+    "CRY"
+   ]
+  },
+  {
+   "from": 1970,
+   "clubIds": [
+    "WOL",
+    "LEI",
+    "BUR",
+    "BIR",
+    "SHU",
+    "SOU",
+    "SUN",
+    "CRY",
+    "BRC",
+    "FUL",
+    "BLB",
+    "BOL",
+    "BPL",
+    "PNE",
+    "CHA",
+    "LUT",
+    "CAR",
+    "HUL",
+    "OXF",
+    "MIL"
+   ]
+  }
+ ]
+}

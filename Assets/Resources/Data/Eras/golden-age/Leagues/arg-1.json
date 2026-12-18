@@ -1,0 +1,705 @@
+{
+ "league": {
+  "id": "arg-1",
+  "name": "Primera División",
+  "country": "Argentina",
+  "flag": "ar",
+  "trophy": "",
+  "academyPathway": true,
+  "tier": 1,
+  "season": "1958-59",
+  "promotionSpots": 0,
+  "relegationSpots": 0,
+  "youthLeagueName": "Divisiones inferiores",
+  "reserveLeagueName": "Reserva",
+  "maxRounds": 0,
+  "wageMultiplier": 0
+ },
+ "clubs": [
+  {
+   "id": "CABJ",
+   "name": "Boca Juniors",
+   "shortName": "Boca",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFDD00",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1960,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1970,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    }
+   ]
+  },
+  {
+   "id": "CARP",
+   "name": "River Plate",
+   "shortName": "River",
+   "strength": 84,
+   "reputation": 83,
+   "academy": 81,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#E2001A",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    },
+    {
+     "from": 1960,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1970,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    }
+   ]
+  },
+  {
+   "id": "CAI",
+   "name": "Independiente",
+   "shortName": "Independiente",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1960,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1970,
+     "strength": 86,
+     "reputation": 88,
+     "academy": 83
+    }
+   ]
+  },
+  {
+   "id": "RACA",
+   "name": "Racing Club",
+   "shortName": "Racing",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#87CEEB",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 1960,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "CASL",
+   "name": "San Lorenzo",
+   "shortName": "San Lorenzo",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#E2001A",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1960,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 1970,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "EDLP",
+   "name": "Estudiantes",
+   "shortName": "Estudiantes",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1960,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 1970,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "VEL",
+   "name": "Vélez Sarsfield",
+   "shortName": "Vélez",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#0055A4",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1960,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "HUR",
+   "name": "Huracán",
+   "shortName": "Huracán",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#E2001A",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1960,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1970,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "ROS",
+   "name": "Rosario Central",
+   "shortName": "Rosario Central",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFDD00",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "NOB",
+   "name": "Newell's Old Boys",
+   "shortName": "Newell's",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1960,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 1970,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "AAAJ",
+   "name": "Argentinos Juniors",
+   "shortName": "Argentinos",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1960,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1970,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "GIM",
+   "name": "Gimnasia La Plata",
+   "shortName": "Gimnasia",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#0A2A66",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1960,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "LAN",
+   "name": "Lanús",
+   "shortName": "Lanús",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#7A0019",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1960,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "BANF",
+   "name": "Banfield",
+   "shortName": "Banfield",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1960,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "PLA",
+   "name": "Platense",
+   "shortName": "Platense",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#7F4F24",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1960,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1970,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "ATLA",
+   "name": "Atlanta",
+   "shortName": "Atlanta",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#0055A4",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 1960,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 1970,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    }
+   ]
+  },
+  {
+   "id": "CHAC",
+   "name": "Chacarita Juniors",
+   "shortName": "Chacarita",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1960,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 1970,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "TAL",
+   "name": "Talleres",
+   "shortName": "Talleres",
+   "strength": 60,
+   "reputation": 21,
+   "academy": 57,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 1960,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1970,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "QUI",
+   "name": "Quilmes",
+   "shortName": "Quilmes",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#0A2A66",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1960,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "FER",
+   "name": "Ferro Carril Oeste",
+   "shortName": "Ferro",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1950,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 1960,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 1970,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  }
+ ],
+ "decades": [
+  {
+   "from": 1950,
+   "clubIds": [
+    "CABJ",
+    "CARP",
+    "CAI",
+    "RACA",
+    "CASL",
+    "EDLP",
+    "VEL",
+    "HUR",
+    "ROS",
+    "NOB",
+    "AAAJ",
+    "GIM",
+    "LAN",
+    "BANF",
+    "PLA",
+    "ATLA"
+   ]
+  },
+  {
+   "from": 1960,
+   "clubIds": [
+    "CABJ",
+    "CARP",
+    "CAI",
+    "RACA",
+    "CASL",
+    "EDLP",
+    "VEL",
+    "HUR",
+    "ROS",
+    "NOB",
+    "AAAJ",
+    "GIM",
+    "LAN",
+    "BANF",
+    "PLA",
+    "CHAC"
+   ]
+  },
+  {
+   "from": 1970,
+   "clubIds": [
+    "CABJ",
+    "CARP",
+    "CAI",
+    "RACA",
+    "CASL",
+    "EDLP",
+    "VEL",
+    "HUR",
+    "ROS",
+    "NOB",
+    "AAAJ",
+    "GIM",
+    "CHAC",
+    "TAL",
+    "QUI",
+    "FER"
+   ]
+  }
+ ]
+}

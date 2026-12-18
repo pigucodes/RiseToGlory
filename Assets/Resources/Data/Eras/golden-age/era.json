@@ -1,0 +1,176 @@
+{
+ "id": "golden-age",
+ "name": "The Golden Age",
+ "tagline": "Pelé's World Cup, Real Madrid's five European Cups, Total Football and the Bundesliga's birth.",
+ "theme": "golden-age",
+ "startYear": 1958,
+ "money": [
+  {
+   "from": 1950,
+   "wages": 0.004,
+   "fees": 0.001
+  },
+  {
+   "from": 1960,
+   "wages": 0.008,
+   "fees": 0.002
+  },
+  {
+   "from": 1970,
+   "wages": 0.03,
+   "fees": 0.006
+  }
+ ],
+ "ballonDor": [
+  {
+   "from": 1950,
+   "rule": "europeans"
+  },
+  {
+   "from": 1995,
+   "rule": "european-clubs"
+  },
+  {
+   "from": 2007,
+   "rule": "anyone"
+  }
+ ],
+ "headlines": [
+  {
+   "year": 1958,
+   "text": "Pelé, 17, scores twice in the final as Brazil win the World Cup in Sweden."
+  },
+  {
+   "year": 1958,
+   "text": "Manchester United rebuild after the Munich air disaster."
+  },
+  {
+   "year": 1960,
+   "text": "Real Madrid win a fifth European Cup in a row, 7-3 against Eintracht Frankfurt at Hampden Park."
+  },
+  {
+   "year": 1961,
+   "text": "The maximum wage is scrapped in England. Johnny Haynes becomes the first £100-a-week footballer."
+  },
+  {
+   "year": 1962,
+   "text": "Brazil keep the World Cup in Chile. Garrincha is the star after Pelé is injured."
+  },
+  {
+   "year": 1963,
+   "text": "The Bundesliga kicks off in West Germany."
+  },
+  {
+   "year": 1966,
+   "text": "England win the World Cup at Wembley. Geoff Hurst scores a hat-trick in the final."
+  },
+  {
+   "year": 1966,
+   "text": "Eusébio's nine goals make him the World Cup's top scorer."
+  },
+  {
+   "year": 1967,
+   "text": "Celtic's Lisbon Lions become the first British club to win the European Cup."
+  },
+  {
+   "year": 1968,
+   "text": "Manchester United win the European Cup, ten years after Munich."
+  },
+  {
+   "year": 1970,
+   "text": "Brazil win a third World Cup in Mexico and keep the Jules Rimet trophy for good."
+  },
+  {
+   "year": 1971,
+   "text": "Ajax win the first of three European Cups in a row."
+  },
+  {
+   "year": 1974,
+   "text": "West Germany win the World Cup at home. Cruyff's Netherlands show the world Total Football."
+  },
+  {
+   "year": 1976,
+   "text": "Bayern Munich complete a hat-trick of European Cups."
+  },
+  {
+   "year": 1977,
+   "text": "Pelé plays his last game, for the New York Cosmos."
+  },
+  {
+   "year": 1978,
+   "text": "Argentina win their first World Cup, at home."
+  }
+ ],
+ "legends": [
+  {
+   "name": "Pelé",
+   "nation": "Brazil",
+   "position": "ST",
+   "birthYear": 1940,
+   "startYear": 1956,
+   "clubId": "SAN",
+   "peak": 96,
+   "legendName": "Pelé"
+  },
+  {
+   "name": "Eusébio",
+   "nation": "Portugal",
+   "position": "ST",
+   "birthYear": 1942,
+   "startYear": 1958,
+   "clubId": "BEN",
+   "peak": 93,
+   "legendName": "Eusébio"
+  },
+  {
+   "name": "Johan Cruyff",
+   "nation": "Netherlands",
+   "position": "CAM",
+   "birthYear": 1947,
+   "startYear": 1963,
+   "clubId": "AJA",
+   "peak": 95,
+   "legendName": "Johan Cruyff"
+  },
+  {
+   "name": "Franz Beckenbauer",
+   "nation": "West Germany",
+   "position": "CB",
+   "birthYear": 1945,
+   "startYear": 1961,
+   "clubId": "BAY",
+   "peak": 93,
+   "legendName": "Franz Beckenbauer"
+  },
+  {
+   "name": "Gerd Müller",
+   "nation": "West Germany",
+   "position": "ST",
+   "birthYear": 1945,
+   "startYear": 1961,
+   "clubId": "BAY",
+   "peak": 92,
+   "legendName": "Gerd Müller"
+  },
+  {
+   "name": "Bobby Charlton",
+   "nation": "England",
+   "position": "CM",
+   "birthYear": 1937,
+   "startYear": 1953,
+   "clubId": "MUN",
+   "peak": 91,
+   "legendName": ""
+  },
+  {
+   "name": "George Best",
+   "nation": "Northern Ireland",
+   "position": "RW",
+   "birthYear": 1946,
+   "startYear": 1962,
+   "clubId": "MUN",
+   "peak": 92,
+   "legendName": ""
+  }
+ ]
+}

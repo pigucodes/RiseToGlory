@@ -1,0 +1,160 @@
+{
+ "id": "samba-stars",
+ "name": "Samba Stars",
+ "tagline": "R9, Ronaldinho and Kaká, Zidane's Galácticos, Henry's Invincibles and the Champions League's golden nights.",
+ "theme": "samba-stars",
+ "startYear": 1996,
+ "money": [
+  {
+   "from": 1990,
+   "wages": 0.25,
+   "fees": 0.09
+  },
+  {
+   "from": 2000,
+   "wages": 0.6,
+   "fees": 0.35
+  },
+  {
+   "from": 2010,
+   "wages": 0.85,
+   "fees": 0.7
+  }
+ ],
+ "ballonDor": [
+  {
+   "from": 1990,
+   "rule": "europeans"
+  },
+  {
+   "from": 1995,
+   "rule": "european-clubs"
+  },
+  {
+   "from": 2007,
+   "rule": "anyone"
+  }
+ ],
+ "headlines": [
+  {
+   "year": 1996,
+   "text": "Football comes home? Germany win the European Championship at Wembley with a golden goal."
+  },
+  {
+   "year": 1996,
+   "text": "Ronaldo, 20, joins Barcelona from PSV and is named World Player of the Year."
+  },
+  {
+   "year": 1997,
+   "text": "Ronaldo moves to Inter for a world-record fee."
+  },
+  {
+   "year": 1998,
+   "text": "Zidane heads twice in the final. France win the World Cup at home."
+  },
+  {
+   "year": 1999,
+   "text": "Manchester United win the Treble with two stoppage-time goals in Barcelona."
+  },
+  {
+   "year": 2000,
+   "text": "Figo crosses the divide from Barcelona to Real Madrid. Zidane follows for a record fee."
+  },
+  {
+   "year": 2002,
+   "text": "Ronaldo's eight goals win Brazil a fifth World Cup in Korea and Japan."
+  },
+  {
+   "year": 2003,
+   "text": "Roman Abramovich buys Chelsea."
+  },
+  {
+   "year": 2004,
+   "text": "Greece shock Portugal to win the European Championship. Arsenal go the season unbeaten."
+  },
+  {
+   "year": 2005,
+   "text": "Liverpool come back from 3-0 down to win the Champions League in Istanbul."
+  },
+  {
+   "year": 2006,
+   "text": "Italy win the World Cup in Germany. Zidane's last game ends with a red card."
+  },
+  {
+   "year": 2007,
+   "text": "The Ballon d'Or is open to players from every continent. Kaká wins it."
+  },
+  {
+   "year": 2008,
+   "text": "Spain win the European Championship: the start of an era."
+  },
+  {
+   "year": 2010,
+   "text": "Spain win the World Cup in South Africa."
+  },
+  {
+   "year": 2014,
+   "text": "Germany win the World Cup in Brazil after a 7-1 semi-final."
+  },
+  {
+   "year": 2016,
+   "text": "Leicester City win the Premier League at 5000-1."
+  },
+  {
+   "year": 2018,
+   "text": "VAR comes to the World Cup. France win it in Russia."
+  }
+ ],
+ "legends": [
+  {
+   "name": "Ronaldo Nazário",
+   "nation": "Brazil",
+   "position": "ST",
+   "birthYear": 1976,
+   "startYear": 1993,
+   "clubId": "CRU",
+   "peak": 96,
+   "legendName": "Ronaldo Nazário"
+  },
+  {
+   "name": "Ronaldinho",
+   "nation": "Brazil",
+   "position": "LW",
+   "birthYear": 1980,
+   "startYear": 1997,
+   "clubId": "GRE",
+   "peak": 95,
+   "legendName": "Ronaldinho"
+  },
+  {
+   "name": "Thierry Henry",
+   "nation": "France",
+   "position": "ST",
+   "birthYear": 1977,
+   "startYear": 1994,
+   "clubId": "ASM",
+   "peak": 93,
+   "legendName": "Thierry Henry"
+  },
+  {
+   "name": "Kaká",
+   "nation": "Brazil",
+   "position": "CAM",
+   "birthYear": 1982,
+   "startYear": 1999,
+   "clubId": "SAO",
+   "peak": 92,
+   "legendName": "Kaká"
+  },
+  {
+   "name": "Zinedine Zidane",
+   "nation": "France",
+   "position": "CAM",
+   "birthYear": 1972,
+   "startYear": 1988,
+   "clubId": "CAN",
+   "peak": 95,
+   "legendName": "Zinedine Zidane"
+  }
+ ]
+}

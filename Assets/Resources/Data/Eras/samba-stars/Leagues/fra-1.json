@@ -1,0 +1,959 @@
+{
+ "league": {
+  "id": "fra-1",
+  "name": "Division 1",
+  "country": "France",
+  "flag": "fr",
+  "trophy": "Ligue1",
+  "academyPathway": true,
+  "tier": 1,
+  "season": "1996-97",
+  "promotionSpots": 0,
+  "relegationSpots": 0,
+  "youthLeagueName": "Championnat National U19",
+  "reserveLeagueName": "CFA",
+  "maxRounds": 0,
+  "wageMultiplier": 0
+ },
+ "clubs": [
+  {
+   "id": "MAR",
+   "name": "Olympique de Marseille",
+   "shortName": "Marseille",
+   "strength": 82,
+   "reputation": 78,
+   "academy": 79,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#2FAEE0",
+   "crest": "MAR",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 2000,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    },
+    {
+     "from": 2010,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "PSG",
+   "name": "Paris Saint-Germain",
+   "shortName": "PSG",
+   "strength": 82,
+   "reputation": 78,
+   "academy": 79,
+   "primaryColour": "#004170",
+   "secondaryColour": "#DA291C",
+   "crest": "PSG",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 2000,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 2010,
+     "strength": 88,
+     "reputation": 94,
+     "academy": 85
+    }
+   ]
+  },
+  {
+   "id": "ASM",
+   "name": "AS Monaco",
+   "shortName": "Monaco",
+   "strength": 82,
+   "reputation": 78,
+   "academy": 79,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "ASM",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 2000,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 2010,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    }
+   ]
+  },
+  {
+   "id": "AUX",
+   "name": "AJ Auxerre",
+   "shortName": "Auxerre",
+   "strength": 79,
+   "reputation": 70,
+   "academy": 76,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#0055A4",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "FCNA",
+   "name": "FC Nantes",
+   "shortName": "Nantes",
+   "strength": 79,
+   "reputation": 70,
+   "academy": 76,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#009A44",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    },
+    {
+     "from": 2000,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2010,
+     "strength": 73,
+     "reputation": 55,
+     "academy": 70
+    }
+   ]
+  },
+  {
+   "id": "GIR",
+   "name": "Girondins de Bordeaux",
+   "shortName": "Bordeaux",
+   "strength": 79,
+   "reputation": 70,
+   "academy": 76,
+   "primaryColour": "#0A1F44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    },
+    {
+     "from": 2000,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 2010,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    }
+   ]
+  },
+  {
+   "id": "LYO",
+   "name": "Olympique Lyonnais",
+   "shortName": "Lyon",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#DA0812",
+   "crest": "LYO",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 2000,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    },
+    {
+     "from": 2010,
+     "strength": 81,
+     "reputation": 75,
+     "academy": 78
+    }
+   ]
+  },
+  {
+   "id": "RCL",
+   "name": "RC Lens",
+   "shortName": "Lens",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#FFE500",
+   "secondaryColour": "#E2001A",
+   "crest": "RCL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "FCM",
+   "name": "FC Metz",
+   "shortName": "Metz",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#7F1734",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "RCS",
+   "name": "RC Strasbourg",
+   "shortName": "Strasbourg",
+   "strength": 75,
+   "reputation": 60,
+   "academy": 72,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFFFFF",
+   "crest": "RCS",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 2000,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2010,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "LIL",
+   "name": "Lille",
+   "shortName": "Lille",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#E01E13",
+   "secondaryColour": "#FFFFFF",
+   "crest": "LIL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2000,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 2010,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    }
+   ]
+  },
+  {
+   "id": "REN",
+   "name": "Stade Rennais",
+   "shortName": "Rennes",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#000000",
+   "crest": "REN",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2000,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    },
+    {
+     "from": 2010,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "MTP",
+   "name": "Montpellier",
+   "shortName": "Montpellier",
+   "strength": 75,
+   "reputation": 60,
+   "academy": 72,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#F68712",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "SCB",
+   "name": "SC Bastia",
+   "shortName": "Bastia",
+   "strength": 75,
+   "reputation": 60,
+   "academy": 72,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 2000,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2010,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "CAN",
+   "name": "AS Cannes",
+   "shortName": "Cannes",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2000,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 2010,
+     "strength": 56,
+     "reputation": 15,
+     "academy": 53
+    }
+   ]
+  },
+  {
+   "id": "LEH",
+   "name": "Le Havre",
+   "shortName": "Le Havre",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#87CEEB",
+   "secondaryColour": "#0055A4",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2000,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 2010,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "ASSE",
+   "name": "AS Saint-Étienne",
+   "shortName": "Saint-Étienne",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2000,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2010,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "GUI",
+   "name": "En Avant Guingamp",
+   "shortName": "Guingamp",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "TFC",
+   "name": "Toulouse",
+   "shortName": "Toulouse",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#5B2C83",
+   "secondaryColour": "#FFFFFF",
+   "crest": "TFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 73,
+     "reputation": 55,
+     "academy": 70
+    }
+   ]
+  },
+  {
+   "id": "SOC",
+   "name": "Sochaux",
+   "shortName": "Sochaux",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#FFDD00",
+   "secondaryColour": "#0055A4",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2000,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2010,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "NIC",
+   "name": "OGC Nice",
+   "shortName": "Nice",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#000000",
+   "crest": "NIC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2000,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2010,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    }
+   ]
+  },
+  {
+   "id": "FCL",
+   "name": "FC Lorient",
+   "shortName": "Lorient",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#F68712",
+   "secondaryColour": "#000000",
+   "crest": "FCL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 2000,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2010,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "ASNL",
+   "name": "AS Nancy-Lorraine",
+   "shortName": "Nancy",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 2000,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2010,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "VAF",
+   "name": "Valenciennes",
+   "shortName": "Valenciennes",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 2000,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2010,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "CAE",
+   "name": "Stade Malherbe Caen",
+   "shortName": "Caen",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#E2001A",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "DIJ",
+   "name": "Dijon",
+   "shortName": "Dijon",
+   "strength": 58,
+   "reputation": 16,
+   "academy": 55,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    },
+    {
+     "from": 2000,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 2010,
+     "strength": 71,
+     "reputation": 49,
+     "academy": 68
+    }
+   ]
+  },
+  {
+   "id": "AMI",
+   "name": "Amiens",
+   "shortName": "Amiens",
+   "strength": 58,
+   "reputation": 16,
+   "academy": 55,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    },
+    {
+     "from": 2000,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 2010,
+     "strength": 71,
+     "reputation": 49,
+     "academy": 68
+    }
+   ]
+  },
+  {
+   "id": "ANG",
+   "name": "Angers",
+   "shortName": "Angers",
+   "strength": 60,
+   "reputation": 21,
+   "academy": 57,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "ANG",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 2000,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 2010,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  }
+ ],
+ "decades": [
+  {
+   "from": 1990,
+   "clubIds": [
+    "MAR",
+    "PSG",
+    "ASM",
+    "AUX",
+    "FCNA",
+    "GIR",
+    "LYO",
+    "RCL",
+    "FCM",
+    "RCS",
+    "LIL",
+    "REN",
+    "MTP",
+    "SCB",
+    "CAN",
+    "LEH",
+    "ASSE",
+    "GUI"
+   ]
+  },
+  {
+   "from": 2000,
+   "clubIds": [
+    "LYO",
+    "MAR",
+    "PSG",
+    "ASM",
+    "GIR",
+    "LIL",
+    "REN",
+    "AUX",
+    "TFC",
+    "FCNA",
+    "RCL",
+    "SOC",
+    "NIC",
+    "FCL",
+    "ASSE",
+    "RCS",
+    "ASNL",
+    "VAF"
+   ]
+  },
+  {
+   "from": 2010,
+   "clubIds": [
+    "PSG",
+    "ASM",
+    "LYO",
+    "MAR",
+    "LIL",
+    "REN",
+    "GIR",
+    "ASSE",
+    "NIC",
+    "MTP",
+    "FCNA",
+    "TFC",
+    "FCL",
+    "GUI",
+    "CAE",
+    "DIJ",
+    "AMI",
+    "ANG"
+   ]
+  }
+ ]
+}

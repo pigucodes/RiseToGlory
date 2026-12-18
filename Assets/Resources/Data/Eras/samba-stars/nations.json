@@ -1,0 +1,2166 @@
+{
+ "nations": [
+  {
+   "name": "England",
+   "code": "gb-eng",
+   "strength": 80,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 80
+    },
+    {
+     "from": 2000,
+     "strength": 82
+    },
+    {
+     "from": 2010,
+     "strength": 82
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Scotland",
+   "code": "gb-sct",
+   "strength": 74,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74
+    },
+    {
+     "from": 2000,
+     "strength": 70
+    },
+    {
+     "from": 2010,
+     "strength": 70
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Wales",
+   "code": "gb-wls",
+   "strength": 69,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 69
+    },
+    {
+     "from": 2000,
+     "strength": 67
+    },
+    {
+     "from": 2010,
+     "strength": 72
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Northern Ireland",
+   "code": "gb-nir",
+   "strength": 64,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 64
+    },
+    {
+     "from": 2000,
+     "strength": 62
+    },
+    {
+     "from": 2010,
+     "strength": 66
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Republic of Ireland",
+   "code": "ie",
+   "strength": 77,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 77
+    },
+    {
+     "from": 2000,
+     "strength": 74
+    },
+    {
+     "from": 2010,
+     "strength": 71
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "France",
+   "code": "fr",
+   "strength": 82,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 82
+    },
+    {
+     "from": 2000,
+     "strength": 87
+    },
+    {
+     "from": 2010,
+     "strength": 86
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "West Germany",
+   "code": "de-west",
+   "strength": 85,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 85
+    },
+    {
+     "from": 2000,
+     "strength": 85
+    },
+    {
+     "from": 2010,
+     "strength": 85
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 1990,
+   "successor": "Germany"
+  },
+  {
+   "name": "East Germany",
+   "code": "dd",
+   "strength": 72,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 72
+    },
+    {
+     "from": 2000,
+     "strength": 72
+    },
+    {
+     "from": 2010,
+     "strength": 72
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 1990,
+   "successor": "Germany"
+  },
+  {
+   "name": "Germany",
+   "code": "de",
+   "strength": 85,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 85
+    },
+    {
+     "from": 2000,
+     "strength": 82
+    },
+    {
+     "from": 2010,
+     "strength": 87
+    }
+   ],
+   "fromYear": 1991,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Italy",
+   "code": "it",
+   "strength": 85,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 85
+    },
+    {
+     "from": 2000,
+     "strength": 85
+    },
+    {
+     "from": 2010,
+     "strength": 81
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Spain",
+   "code": "es",
+   "strength": 80,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 80
+    },
+    {
+     "from": 2000,
+     "strength": 82
+    },
+    {
+     "from": 2010,
+     "strength": 88
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Portugal",
+   "code": "pt",
+   "strength": 78,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 78
+    },
+    {
+     "from": 2000,
+     "strength": 83
+    },
+    {
+     "from": 2010,
+     "strength": 84
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Netherlands",
+   "code": "nl",
+   "strength": 83,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 83
+    },
+    {
+     "from": 2000,
+     "strength": 83
+    },
+    {
+     "from": 2010,
+     "strength": 84
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Belgium",
+   "code": "be",
+   "strength": 79,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 79
+    },
+    {
+     "from": 2000,
+     "strength": 74
+    },
+    {
+     "from": 2010,
+     "strength": 84
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Switzerland",
+   "code": "ch",
+   "strength": 74,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74
+    },
+    {
+     "from": 2000,
+     "strength": 75
+    },
+    {
+     "from": 2010,
+     "strength": 77
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Austria",
+   "code": "at",
+   "strength": 70,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70
+    },
+    {
+     "from": 2000,
+     "strength": 68
+    },
+    {
+     "from": 2010,
+     "strength": 74
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Hungary",
+   "code": "hu",
+   "strength": 64,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 64
+    },
+    {
+     "from": 2000,
+     "strength": 63
+    },
+    {
+     "from": 2010,
+     "strength": 67
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Czechoslovakia",
+   "code": "cs",
+   "strength": 76,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76
+    },
+    {
+     "from": 2000,
+     "strength": 76
+    },
+    {
+     "from": 2010,
+     "strength": 76
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 1993,
+   "successor": "Czechia"
+  },
+  {
+   "name": "Czechia",
+   "code": "cz",
+   "strength": 79,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 79
+    },
+    {
+     "from": 2000,
+     "strength": 79
+    },
+    {
+     "from": 2010,
+     "strength": 74
+    }
+   ],
+   "fromYear": 1994,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Soviet Union",
+   "code": "su",
+   "strength": 79,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 79
+    },
+    {
+     "from": 2000,
+     "strength": 79
+    },
+    {
+     "from": 2010,
+     "strength": 79
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 1991,
+   "successor": "Russia"
+  },
+  {
+   "name": "Russia",
+   "code": "ru",
+   "strength": 74,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74
+    },
+    {
+     "from": 2000,
+     "strength": 76
+    },
+    {
+     "from": 2010,
+     "strength": 74
+    }
+   ],
+   "fromYear": 1992,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Yugoslavia",
+   "code": "yu",
+   "strength": 78,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 78
+    },
+    {
+     "from": 2000,
+     "strength": 78
+    },
+    {
+     "from": 2010,
+     "strength": 78
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 1991,
+   "successor": "Serbia"
+  },
+  {
+   "name": "Serbia",
+   "code": "rs",
+   "strength": 76,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76
+    },
+    {
+     "from": 2000,
+     "strength": 76
+    },
+    {
+     "from": 2010,
+     "strength": 75
+    }
+   ],
+   "fromYear": 1992,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Croatia",
+   "code": "hr",
+   "strength": 82,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 82
+    },
+    {
+     "from": 2000,
+     "strength": 80
+    },
+    {
+     "from": 2010,
+     "strength": 84
+    }
+   ],
+   "fromYear": 1991,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Ukraine",
+   "code": "ua",
+   "strength": 74,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74
+    },
+    {
+     "from": 2000,
+     "strength": 76
+    },
+    {
+     "from": 2010,
+     "strength": 74
+    }
+   ],
+   "fromYear": 1992,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Slovakia",
+   "code": "sk",
+   "strength": 68,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 68
+    },
+    {
+     "from": 2000,
+     "strength": 72
+    },
+    {
+     "from": 2010,
+     "strength": 72
+    }
+   ],
+   "fromYear": 1994,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Slovenia",
+   "code": "si",
+   "strength": 68,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 68
+    },
+    {
+     "from": 2000,
+     "strength": 70
+    },
+    {
+     "from": 2010,
+     "strength": 68
+    }
+   ],
+   "fromYear": 1992,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Poland",
+   "code": "pl",
+   "strength": 70,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70
+    },
+    {
+     "from": 2000,
+     "strength": 74
+    },
+    {
+     "from": 2010,
+     "strength": 77
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Romania",
+   "code": "ro",
+   "strength": 79,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 79
+    },
+    {
+     "from": 2000,
+     "strength": 72
+    },
+    {
+     "from": 2010,
+     "strength": 70
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Bulgaria",
+   "code": "bg",
+   "strength": 77,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 77
+    },
+    {
+     "from": 2000,
+     "strength": 68
+    },
+    {
+     "from": 2010,
+     "strength": 64
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Sweden",
+   "code": "se",
+   "strength": 79,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 79
+    },
+    {
+     "from": 2000,
+     "strength": 78
+    },
+    {
+     "from": 2010,
+     "strength": 75
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Denmark",
+   "code": "dk",
+   "strength": 79,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 79
+    },
+    {
+     "from": 2000,
+     "strength": 77
+    },
+    {
+     "from": 2010,
+     "strength": 77
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Norway",
+   "code": "no",
+   "strength": 76,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76
+    },
+    {
+     "from": 2000,
+     "strength": 69
+    },
+    {
+     "from": 2010,
+     "strength": 66
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Finland",
+   "code": "fi",
+   "strength": 63,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 63
+    },
+    {
+     "from": 2000,
+     "strength": 66
+    },
+    {
+     "from": 2010,
+     "strength": 64
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Greece",
+   "code": "gr",
+   "strength": 67,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 67
+    },
+    {
+     "from": 2000,
+     "strength": 77
+    },
+    {
+     "from": 2010,
+     "strength": 74
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Turkey",
+   "code": "tr",
+   "strength": 70,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70
+    },
+    {
+     "from": 2000,
+     "strength": 79
+    },
+    {
+     "from": 2010,
+     "strength": 74
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Albania",
+   "code": "al",
+   "strength": 60,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 60
+    },
+    {
+     "from": 2000,
+     "strength": 64
+    },
+    {
+     "from": 2010,
+     "strength": 68
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Luxembourg",
+   "code": "lu",
+   "strength": 52,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 52
+    },
+    {
+     "from": 2000,
+     "strength": 54
+    },
+    {
+     "from": 2010,
+     "strength": 56
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Iceland",
+   "code": "is",
+   "strength": 63,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 63
+    },
+    {
+     "from": 2000,
+     "strength": 65
+    },
+    {
+     "from": 2010,
+     "strength": 73
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Cyprus",
+   "code": "cy",
+   "strength": 58,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 58
+    },
+    {
+     "from": 2000,
+     "strength": 62
+    },
+    {
+     "from": 2010,
+     "strength": 62
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Malta",
+   "code": "mt",
+   "strength": 54,
+   "confederation": "UEFA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 54
+    },
+    {
+     "from": 2000,
+     "strength": 54
+    },
+    {
+     "from": 2010,
+     "strength": 54
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Brazil",
+   "code": "br",
+   "strength": 88,
+   "confederation": "CONMEBOL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 88
+    },
+    {
+     "from": 2000,
+     "strength": 88
+    },
+    {
+     "from": 2010,
+     "strength": 84
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Argentina",
+   "code": "ar",
+   "strength": 85,
+   "confederation": "CONMEBOL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 85
+    },
+    {
+     "from": 2000,
+     "strength": 86
+    },
+    {
+     "from": 2010,
+     "strength": 85
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Uruguay",
+   "code": "uy",
+   "strength": 74,
+   "confederation": "CONMEBOL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74
+    },
+    {
+     "from": 2000,
+     "strength": 74
+    },
+    {
+     "from": 2010,
+     "strength": 81
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Paraguay",
+   "code": "py",
+   "strength": 74,
+   "confederation": "CONMEBOL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74
+    },
+    {
+     "from": 2000,
+     "strength": 76
+    },
+    {
+     "from": 2010,
+     "strength": 72
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Chile",
+   "code": "cl",
+   "strength": 72,
+   "confederation": "CONMEBOL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 72
+    },
+    {
+     "from": 2000,
+     "strength": 70
+    },
+    {
+     "from": 2010,
+     "strength": 80
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Peru",
+   "code": "pe",
+   "strength": 66,
+   "confederation": "CONMEBOL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 66
+    },
+    {
+     "from": 2000,
+     "strength": 66
+    },
+    {
+     "from": 2010,
+     "strength": 72
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Colombia",
+   "code": "co",
+   "strength": 78,
+   "confederation": "CONMEBOL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 78
+    },
+    {
+     "from": 2000,
+     "strength": 74
+    },
+    {
+     "from": 2010,
+     "strength": 80
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Bolivia",
+   "code": "bo",
+   "strength": 68,
+   "confederation": "CONMEBOL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 68
+    },
+    {
+     "from": 2000,
+     "strength": 62
+    },
+    {
+     "from": 2010,
+     "strength": 62
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Ecuador",
+   "code": "ec",
+   "strength": 68,
+   "confederation": "CONMEBOL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 68
+    },
+    {
+     "from": 2000,
+     "strength": 72
+    },
+    {
+     "from": 2010,
+     "strength": 74
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Venezuela",
+   "code": "ve",
+   "strength": 58,
+   "confederation": "CONMEBOL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 58
+    },
+    {
+     "from": 2000,
+     "strength": 64
+    },
+    {
+     "from": 2010,
+     "strength": 68
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Mexico",
+   "code": "mx",
+   "strength": 76,
+   "confederation": "CONCACAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76
+    },
+    {
+     "from": 2000,
+     "strength": 78
+    },
+    {
+     "from": 2010,
+     "strength": 78
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "United States",
+   "code": "us",
+   "strength": 72,
+   "confederation": "CONCACAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 72
+    },
+    {
+     "from": 2000,
+     "strength": 75
+    },
+    {
+     "from": 2010,
+     "strength": 75
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Costa Rica",
+   "code": "cr",
+   "strength": 70,
+   "confederation": "CONCACAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70
+    },
+    {
+     "from": 2000,
+     "strength": 72
+    },
+    {
+     "from": 2010,
+     "strength": 75
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Honduras",
+   "code": "hn",
+   "strength": 66,
+   "confederation": "CONCACAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 66
+    },
+    {
+     "from": 2000,
+     "strength": 66
+    },
+    {
+     "from": 2010,
+     "strength": 68
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "El Salvador",
+   "code": "sv",
+   "strength": 58,
+   "confederation": "CONCACAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 58
+    },
+    {
+     "from": 2000,
+     "strength": 58
+    },
+    {
+     "from": 2010,
+     "strength": 58
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Haiti",
+   "code": "ht",
+   "strength": 56,
+   "confederation": "CONCACAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 56
+    },
+    {
+     "from": 2000,
+     "strength": 56
+    },
+    {
+     "from": 2010,
+     "strength": 58
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Canada",
+   "code": "ca",
+   "strength": 62,
+   "confederation": "CONCACAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 62
+    },
+    {
+     "from": 2000,
+     "strength": 62
+    },
+    {
+     "from": 2010,
+     "strength": 66
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Jamaica",
+   "code": "jm",
+   "strength": 66,
+   "confederation": "CONCACAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 66
+    },
+    {
+     "from": 2000,
+     "strength": 64
+    },
+    {
+     "from": 2010,
+     "strength": 64
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Trinidad and Tobago",
+   "code": "tt",
+   "strength": 64,
+   "confederation": "CONCACAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 64
+    },
+    {
+     "from": 2000,
+     "strength": 66
+    },
+    {
+     "from": 2010,
+     "strength": 62
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Cuba",
+   "code": "cu",
+   "strength": 56,
+   "confederation": "CONCACAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 56
+    },
+    {
+     "from": 2000,
+     "strength": 56
+    },
+    {
+     "from": 2010,
+     "strength": 54
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Guatemala",
+   "code": "gt",
+   "strength": 58,
+   "confederation": "CONCACAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 58
+    },
+    {
+     "from": 2000,
+     "strength": 60
+    },
+    {
+     "from": 2010,
+     "strength": 58
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Panama",
+   "code": "pa",
+   "strength": 58,
+   "confederation": "CONCACAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 58
+    },
+    {
+     "from": 2000,
+     "strength": 62
+    },
+    {
+     "from": 2010,
+     "strength": 68
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Egypt",
+   "code": "eg",
+   "strength": 70,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70
+    },
+    {
+     "from": 2000,
+     "strength": 74
+    },
+    {
+     "from": 2010,
+     "strength": 72
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Morocco",
+   "code": "ma",
+   "strength": 74,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74
+    },
+    {
+     "from": 2000,
+     "strength": 74
+    },
+    {
+     "from": 2010,
+     "strength": 78
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Tunisia",
+   "code": "tn",
+   "strength": 70,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70
+    },
+    {
+     "from": 2000,
+     "strength": 74
+    },
+    {
+     "from": 2010,
+     "strength": 72
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Algeria",
+   "code": "dz",
+   "strength": 66,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 66
+    },
+    {
+     "from": 2000,
+     "strength": 68
+    },
+    {
+     "from": 2010,
+     "strength": 74
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Ghana",
+   "code": "gh",
+   "strength": 70,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70
+    },
+    {
+     "from": 2000,
+     "strength": 76
+    },
+    {
+     "from": 2010,
+     "strength": 74
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Nigeria",
+   "code": "ng",
+   "strength": 78,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 78
+    },
+    {
+     "from": 2000,
+     "strength": 76
+    },
+    {
+     "from": 2010,
+     "strength": 76
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Cameroon",
+   "code": "cm",
+   "strength": 78,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 78
+    },
+    {
+     "from": 2000,
+     "strength": 78
+    },
+    {
+     "from": 2010,
+     "strength": 74
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Ivory Coast",
+   "code": "ci",
+   "strength": 70,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70
+    },
+    {
+     "from": 2000,
+     "strength": 78
+    },
+    {
+     "from": 2010,
+     "strength": 78
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Senegal",
+   "code": "sn",
+   "strength": 66,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 66
+    },
+    {
+     "from": 2000,
+     "strength": 76
+    },
+    {
+     "from": 2010,
+     "strength": 80
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "DR Congo",
+   "code": "cd",
+   "strength": 64,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 64
+    },
+    {
+     "from": 2000,
+     "strength": 64
+    },
+    {
+     "from": 2010,
+     "strength": 68
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Sudan",
+   "code": "sd",
+   "strength": 54,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 54
+    },
+    {
+     "from": 2000,
+     "strength": 54
+    },
+    {
+     "from": 2010,
+     "strength": 54
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Zambia",
+   "code": "zm",
+   "strength": 70,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70
+    },
+    {
+     "from": 2000,
+     "strength": 64
+    },
+    {
+     "from": 2010,
+     "strength": 68
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Guinea",
+   "code": "gn",
+   "strength": 62,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 62
+    },
+    {
+     "from": 2000,
+     "strength": 66
+    },
+    {
+     "from": 2010,
+     "strength": 66
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Mali",
+   "code": "ml",
+   "strength": 64,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 64
+    },
+    {
+     "from": 2000,
+     "strength": 70
+    },
+    {
+     "from": 2010,
+     "strength": 70
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "South Africa",
+   "code": "za",
+   "strength": 70,
+   "confederation": "CAF",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70
+    },
+    {
+     "from": 2000,
+     "strength": 70
+    },
+    {
+     "from": 2010,
+     "strength": 66
+    }
+   ],
+   "fromYear": 1992,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Japan",
+   "code": "jp",
+   "strength": 72,
+   "confederation": "AFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 72
+    },
+    {
+     "from": 2000,
+     "strength": 76
+    },
+    {
+     "from": 2010,
+     "strength": 77
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "South Korea",
+   "code": "kr",
+   "strength": 72,
+   "confederation": "AFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 72
+    },
+    {
+     "from": 2000,
+     "strength": 76
+    },
+    {
+     "from": 2010,
+     "strength": 76
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "North Korea",
+   "code": "kp",
+   "strength": 58,
+   "confederation": "AFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 58
+    },
+    {
+     "from": 2000,
+     "strength": 60
+    },
+    {
+     "from": 2010,
+     "strength": 60
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Iran",
+   "code": "ir",
+   "strength": 70,
+   "confederation": "AFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70
+    },
+    {
+     "from": 2000,
+     "strength": 72
+    },
+    {
+     "from": 2010,
+     "strength": 74
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Israel",
+   "code": "il",
+   "strength": 66,
+   "confederation": "AFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 66
+    },
+    {
+     "from": 2000,
+     "strength": 68
+    },
+    {
+     "from": 2010,
+     "strength": 66
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Saudi Arabia",
+   "code": "sa",
+   "strength": 70,
+   "confederation": "AFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70
+    },
+    {
+     "from": 2000,
+     "strength": 70
+    },
+    {
+     "from": 2010,
+     "strength": 68
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Kuwait",
+   "code": "kw",
+   "strength": 62,
+   "confederation": "AFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 62
+    },
+    {
+     "from": 2000,
+     "strength": 60
+    },
+    {
+     "from": 2010,
+     "strength": 56
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Iraq",
+   "code": "iq",
+   "strength": 64,
+   "confederation": "AFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 64
+    },
+    {
+     "from": 2000,
+     "strength": 66
+    },
+    {
+     "from": 2010,
+     "strength": 62
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "China",
+   "code": "cn",
+   "strength": 66,
+   "confederation": "AFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 66
+    },
+    {
+     "from": 2000,
+     "strength": 66
+    },
+    {
+     "from": 2010,
+     "strength": 64
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "India",
+   "code": "in",
+   "strength": 52,
+   "confederation": "AFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 52
+    },
+    {
+     "from": 2000,
+     "strength": 52
+    },
+    {
+     "from": 2010,
+     "strength": 54
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Indonesia",
+   "code": "id",
+   "strength": 56,
+   "confederation": "AFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 56
+    },
+    {
+     "from": 2000,
+     "strength": 58
+    },
+    {
+     "from": 2010,
+     "strength": 58
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Thailand",
+   "code": "th",
+   "strength": 60,
+   "confederation": "AFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 60
+    },
+    {
+     "from": 2000,
+     "strength": 60
+    },
+    {
+     "from": 2010,
+     "strength": 58
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "United Arab Emirates",
+   "code": "ae",
+   "strength": 66,
+   "confederation": "AFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 66
+    },
+    {
+     "from": 2000,
+     "strength": 62
+    },
+    {
+     "from": 2010,
+     "strength": 64
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Qatar",
+   "code": "qa",
+   "strength": 62,
+   "confederation": "AFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 62
+    },
+    {
+     "from": 2000,
+     "strength": 62
+    },
+    {
+     "from": 2010,
+     "strength": 68
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "Australia",
+   "code": "au",
+   "strength": 70,
+   "confederation": "OFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70
+    },
+    {
+     "from": 2000,
+     "strength": 74
+    },
+    {
+     "from": 2010,
+     "strength": 74
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  },
+  {
+   "name": "New Zealand",
+   "code": "nz",
+   "strength": 62,
+   "confederation": "OFC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 62
+    },
+    {
+     "from": 2000,
+     "strength": 62
+    },
+    {
+     "from": 2010,
+     "strength": 62
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0,
+   "successor": ""
+  }
+ ]
+}

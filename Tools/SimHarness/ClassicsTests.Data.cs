@@ -25,7 +25,8 @@ static partial class ClassicsTests
         foreach (var e in Eras)
         {
             var db = Program.LoadEra(dataDir, e.id);
-            if (db == null) { Console.WriteLine($"ClassicsTests: era {e.id} not present yet"); continue; }
+            Check(db != null, $"era {e.id} has data in Data/Eras/{e.id}");
+            if (db == null) continue;
             found++;
             int before = failures;
             ValidateEra(db, e.id, e.start, e.decades, dataDir);

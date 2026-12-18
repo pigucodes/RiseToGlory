@@ -1,0 +1,1182 @@
+{
+ "league": {
+  "id": "eng-1",
+  "name": "Premier League",
+  "country": "England",
+  "flag": "gb-eng",
+  "trophy": "PremierLeague",
+  "academyPathway": true,
+  "tier": 1,
+  "season": "1996-97",
+  "promotionSpots": 0,
+  "relegationSpots": 3,
+  "youthLeagueName": "FA Premier Academy League",
+  "reserveLeagueName": "Premier Reserve League",
+  "maxRounds": 0,
+  "wageMultiplier": 0
+ },
+ "clubs": [
+  {
+   "id": "MUN",
+   "name": "Manchester United",
+   "shortName": "Man United",
+   "strength": 88,
+   "reputation": 94,
+   "academy": 85,
+   "primaryColour": "#DA291C",
+   "secondaryColour": "#FFFFFF",
+   "crest": "MUN",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 88,
+     "reputation": 94,
+     "academy": 85
+    },
+    {
+     "from": 2000,
+     "strength": 88,
+     "reputation": 94,
+     "academy": 85
+    },
+    {
+     "from": 2010,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    }
+   ]
+  },
+  {
+   "id": "ARS",
+   "name": "Arsenal",
+   "shortName": "Arsenal",
+   "strength": 85,
+   "reputation": 86,
+   "academy": 82,
+   "primaryColour": "#EF0107",
+   "secondaryColour": "#FFFFFF",
+   "crest": "ARS",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 85,
+     "reputation": 86,
+     "academy": 82
+    },
+    {
+     "from": 2000,
+     "strength": 86,
+     "reputation": 88,
+     "academy": 83
+    },
+    {
+     "from": 2010,
+     "strength": 83,
+     "reputation": 81,
+     "academy": 80
+    }
+   ]
+  },
+  {
+   "id": "LIV",
+   "name": "Liverpool",
+   "shortName": "Liverpool",
+   "strength": 82,
+   "reputation": 78,
+   "academy": 79,
+   "primaryColour": "#C8102E",
+   "secondaryColour": "#FFFFFF",
+   "crest": "LIV",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 2000,
+     "strength": 85,
+     "reputation": 86,
+     "academy": 82
+    },
+    {
+     "from": 2010,
+     "strength": 85,
+     "reputation": 86,
+     "academy": 82
+    }
+   ]
+  },
+  {
+   "id": "CHE",
+   "name": "Chelsea",
+   "shortName": "Chelsea",
+   "strength": 81,
+   "reputation": 75,
+   "academy": 78,
+   "primaryColour": "#034694",
+   "secondaryColour": "#FFFFFF",
+   "crest": "CHE",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 81,
+     "reputation": 75,
+     "academy": 78
+    },
+    {
+     "from": 2000,
+     "strength": 87,
+     "reputation": 91,
+     "academy": 84
+    },
+    {
+     "from": 2010,
+     "strength": 85,
+     "reputation": 86,
+     "academy": 82
+    }
+   ]
+  },
+  {
+   "id": "NEW",
+   "name": "Newcastle United",
+   "shortName": "Newcastle",
+   "strength": 83,
+   "reputation": 81,
+   "academy": 80,
+   "primaryColour": "#241F20",
+   "secondaryColour": "#FFFFFF",
+   "crest": "NEW",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 83,
+     "reputation": 81,
+     "academy": 80
+    },
+    {
+     "from": 2000,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    },
+    {
+     "from": 2010,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "LEE",
+   "name": "Leeds United",
+   "shortName": "Leeds",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#1D428A",
+   "crest": "LEE",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 2000,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    },
+    {
+     "from": 2010,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "AVL",
+   "name": "Aston Villa",
+   "shortName": "Aston Villa",
+   "strength": 79,
+   "reputation": 70,
+   "academy": 76,
+   "primaryColour": "#670E36",
+   "secondaryColour": "#95BFE5",
+   "crest": "AVL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    },
+    {
+     "from": 2000,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 2010,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "TOT",
+   "name": "Tottenham Hotspur",
+   "shortName": "Spurs",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#132257",
+   "crest": "TOT",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 2000,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 2010,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    }
+   ]
+  },
+  {
+   "id": "BLB",
+   "name": "Blackburn Rovers",
+   "shortName": "Blackburn",
+   "strength": 81,
+   "reputation": 75,
+   "academy": 78,
+   "primaryColour": "#009EE0",
+   "secondaryColour": "#FFFFFF",
+   "crest": "BLB",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 81,
+     "reputation": 75,
+     "academy": 78
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "EVE",
+   "name": "Everton",
+   "shortName": "Everton",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#003399",
+   "secondaryColour": "#FFFFFF",
+   "crest": "EVE",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2000,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    },
+    {
+     "from": 2010,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    }
+   ]
+  },
+  {
+   "id": "WHU",
+   "name": "West Ham United",
+   "shortName": "West Ham",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#7A263A",
+   "secondaryColour": "#1BB1E7",
+   "crest": "WHU",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    }
+   ]
+  },
+  {
+   "id": "MID",
+   "name": "Middlesbrough",
+   "shortName": "Boro",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#E11B22",
+   "secondaryColour": "#FFFFFF",
+   "crest": "MID",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2000,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    },
+    {
+     "from": 2010,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "SHW",
+   "name": "Sheffield Wednesday",
+   "shortName": "Sheff Wed",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#0E00F0",
+   "secondaryColour": "#FFFFFF",
+   "crest": "SHW",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2000,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 2010,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "COV",
+   "name": "Coventry City",
+   "shortName": "Coventry",
+   "strength": 75,
+   "reputation": 60,
+   "academy": 72,
+   "primaryColour": "#59CBE8",
+   "secondaryColour": "#FFFFFF",
+   "crest": "COV",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 2000,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 2010,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    }
+   ]
+  },
+  {
+   "id": "SOU",
+   "name": "Southampton",
+   "shortName": "Southampton",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#D71920",
+   "secondaryColour": "#FFFFFF",
+   "crest": "SOU",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2000,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2010,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "DER",
+   "name": "Derby County",
+   "shortName": "Derby",
+   "strength": 75,
+   "reputation": 60,
+   "academy": 72,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#000000",
+   "crest": "DER",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "LEI",
+   "name": "Leicester City",
+   "shortName": "Leicester",
+   "strength": 75,
+   "reputation": 60,
+   "academy": 72,
+   "primaryColour": "#003090",
+   "secondaryColour": "#FDBE11",
+   "crest": "LEI",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    }
+   ]
+  },
+  {
+   "id": "WIM",
+   "name": "Wimbledon",
+   "shortName": "Wimbledon",
+   "strength": 75,
+   "reputation": 60,
+   "academy": 72,
+   "primaryColour": "#0000AA",
+   "secondaryColour": "#FFFF00",
+   "crest": "WIM",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 2000,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 2010,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    }
+   ]
+  },
+  {
+   "id": "NFO",
+   "name": "Nottingham Forest",
+   "shortName": "Forest",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#DD0000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "NFO",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2000,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 2010,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "SUN",
+   "name": "Sunderland",
+   "shortName": "Sunderland",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#EB172B",
+   "secondaryColour": "#FFFFFF",
+   "crest": "SUN",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2000,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2010,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "MCI",
+   "name": "Manchester City",
+   "shortName": "Man City",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#6CABDD",
+   "secondaryColour": "#FFFFFF",
+   "crest": "MCI",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2000,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    },
+    {
+     "from": 2010,
+     "strength": 88,
+     "reputation": 94,
+     "academy": 85
+    }
+   ]
+  },
+  {
+   "id": "BOL",
+   "name": "Bolton Wanderers",
+   "shortName": "Bolton",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#263C7E",
+   "crest": "BOL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2000,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    },
+    {
+     "from": 2010,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "FUL",
+   "name": "Fulham",
+   "shortName": "Fulham",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#000000",
+   "crest": "FUL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "POR",
+   "name": "Portsmouth",
+   "shortName": "Portsmouth",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#001489",
+   "secondaryColour": "#FFFFFF",
+   "crest": "POR",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    }
+   ]
+  },
+  {
+   "id": "CHA",
+   "name": "Charlton Athletic",
+   "shortName": "Charlton",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#D4021D",
+   "secondaryColour": "#FFFFFF",
+   "crest": "CHA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "BIR",
+   "name": "Birmingham City",
+   "shortName": "Birmingham",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#0000FF",
+   "secondaryColour": "#FFFFFF",
+   "crest": "BIR",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2000,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 2010,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "WIG",
+   "name": "Wigan Athletic",
+   "shortName": "Wigan",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#1D59AF",
+   "secondaryColour": "#FFFFFF",
+   "crest": "WIG",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 2000,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 2010,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "WBA",
+   "name": "West Bromwich Albion",
+   "shortName": "West Brom",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#122F67",
+   "secondaryColour": "#FFFFFF",
+   "crest": "WBA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2000,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2010,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    }
+   ]
+  },
+  {
+   "id": "CRY",
+   "name": "Crystal Palace",
+   "shortName": "Palace",
+   "strength": 71,
+   "reputation": 49,
+   "academy": 68,
+   "primaryColour": "#1B458F",
+   "secondaryColour": "#C4122E",
+   "crest": "CRY",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 71,
+     "reputation": 49,
+     "academy": 68
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "STK",
+   "name": "Stoke City",
+   "shortName": "Stoke",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#E03A3E",
+   "secondaryColour": "#FFFFFF",
+   "crest": "STK",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "SWA",
+   "name": "Swansea City",
+   "shortName": "Swansea",
+   "strength": 60,
+   "reputation": 21,
+   "academy": 57,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#000000",
+   "crest": "SWA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 2000,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 2010,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "BOU",
+   "name": "AFC Bournemouth",
+   "shortName": "Bournemouth",
+   "strength": 60,
+   "reputation": 21,
+   "academy": 57,
+   "primaryColour": "#DA291C",
+   "secondaryColour": "#000000",
+   "crest": "BOU",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 2000,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 2010,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    }
+   ]
+  },
+  {
+   "id": "WAT",
+   "name": "Watford",
+   "shortName": "Watford",
+   "strength": 69,
+   "reputation": 44,
+   "academy": 66,
+   "primaryColour": "#FBEE23",
+   "secondaryColour": "#ED2127",
+   "crest": "WAT",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 69,
+     "reputation": 44,
+     "academy": 66
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    }
+   ]
+  },
+  {
+   "id": "BUR",
+   "name": "Burnley",
+   "shortName": "Burnley",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#6C1D45",
+   "secondaryColour": "#99D6EA",
+   "crest": "BUR",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    }
+   ]
+  },
+  {
+   "id": "NOR",
+   "name": "Norwich City",
+   "shortName": "Norwich",
+   "strength": 71,
+   "reputation": 49,
+   "academy": 68,
+   "primaryColour": "#FFF200",
+   "secondaryColour": "#00A650",
+   "crest": "NOR",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 71,
+     "reputation": 49,
+     "academy": 68
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  }
+ ],
+ "decades": [
+  {
+   "from": 1990,
+   "clubIds": [
+    "MUN",
+    "ARS",
+    "LIV",
+    "CHE",
+    "NEW",
+    "LEE",
+    "AVL",
+    "TOT",
+    "BLB",
+    "EVE",
+    "WHU",
+    "MID",
+    "SHW",
+    "COV",
+    "SOU",
+    "DER",
+    "LEI",
+    "WIM",
+    "NFO",
+    "SUN"
+   ]
+  },
+  {
+   "from": 2000,
+   "clubIds": [
+    "MUN",
+    "ARS",
+    "CHE",
+    "LIV",
+    "NEW",
+    "TOT",
+    "AVL",
+    "EVE",
+    "MCI",
+    "BLB",
+    "BOL",
+    "WHU",
+    "FUL",
+    "MID",
+    "POR",
+    "CHA",
+    "BIR",
+    "WIG",
+    "SUN",
+    "WBA"
+   ]
+  },
+  {
+   "from": 2010,
+   "clubIds": [
+    "MCI",
+    "MUN",
+    "CHE",
+    "ARS",
+    "LIV",
+    "TOT",
+    "EVE",
+    "LEI",
+    "SOU",
+    "WHU",
+    "CRY",
+    "NEW",
+    "WBA",
+    "STK",
+    "SWA",
+    "BOU",
+    "WAT",
+    "BUR",
+    "NOR",
+    "AVL"
+   ]
+  }
+ ]
+}

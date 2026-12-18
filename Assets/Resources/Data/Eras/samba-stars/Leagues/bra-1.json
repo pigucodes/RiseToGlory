@@ -1,0 +1,872 @@
+{
+ "league": {
+  "id": "bra-1",
+  "name": "Campeonato Brasileiro",
+  "country": "Brazil",
+  "flag": "br",
+  "trophy": "",
+  "academyPathway": true,
+  "tier": 1,
+  "season": "1996-97",
+  "promotionSpots": 0,
+  "relegationSpots": 0,
+  "youthLeagueName": "Brasileirão Sub-20",
+  "reserveLeagueName": "Aspirantes",
+  "maxRounds": 0,
+  "wageMultiplier": 0
+ },
+ "clubs": [
+  {
+   "id": "PAL",
+   "name": "Palmeiras",
+   "shortName": "Palmeiras",
+   "strength": 82,
+   "reputation": 78,
+   "academy": 79,
+   "primaryColour": "#006437",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "SAO",
+   "name": "São Paulo",
+   "shortName": "São Paulo",
+   "strength": 82,
+   "reputation": 78,
+   "academy": 79,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#E2001A",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 2000,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 2010,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "COR",
+   "name": "Corinthians",
+   "shortName": "Corinthians",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 2000,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    },
+    {
+     "from": 2010,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "SAN",
+   "name": "Santos",
+   "shortName": "Santos",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 2000,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 2010,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "FLA",
+   "name": "Flamengo",
+   "shortName": "Flamengo",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    }
+   ]
+  },
+  {
+   "id": "FLU",
+   "name": "Fluminense",
+   "shortName": "Fluminense",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#7A0019",
+   "secondaryColour": "#009A44",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "VAS",
+   "name": "Vasco da Gama",
+   "shortName": "Vasco",
+   "strength": 82,
+   "reputation": 78,
+   "academy": 79,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 2000,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2010,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "BOT",
+   "name": "Botafogo",
+   "shortName": "Botafogo",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2000,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2010,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "CRU",
+   "name": "Cruzeiro",
+   "shortName": "Cruzeiro",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 2000,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 2010,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    }
+   ]
+  },
+  {
+   "id": "CAM",
+   "name": "Atlético Mineiro",
+   "shortName": "Atlético-MG",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "CAM",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2000,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2010,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    }
+   ]
+  },
+  {
+   "id": "GRE",
+   "name": "Grêmio",
+   "shortName": "Grêmio",
+   "strength": 81,
+   "reputation": 75,
+   "academy": 78,
+   "primaryColour": "#0D80BF",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 81,
+     "reputation": 75,
+     "academy": 78
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    }
+   ]
+  },
+  {
+   "id": "INTB",
+   "name": "Internacional",
+   "shortName": "Internacional",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2000,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 2010,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "GUA",
+   "name": "Guarani",
+   "shortName": "Guarani",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2000,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 2010,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    }
+   ]
+  },
+  {
+   "id": "CAP",
+   "name": "Athletico Paranaense",
+   "shortName": "Athletico",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "LUSA",
+   "name": "Portuguesa",
+   "shortName": "Portuguesa",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#009A44",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2000,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 2010,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    }
+   ]
+  },
+  {
+   "id": "BAH",
+   "name": "Bahia",
+   "shortName": "Bahia",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#E2001A",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2000,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 2010,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "SPT",
+   "name": "Sport Recife",
+   "shortName": "Sport",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2000,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2010,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "GOI",
+   "name": "Goiás",
+   "shortName": "Goiás",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2000,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2010,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "CFC",
+   "name": "Coritiba",
+   "shortName": "Coritiba",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2000,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2010,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  },
+  {
+   "id": "JUVB",
+   "name": "Juventude",
+   "shortName": "Juventude",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2000,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 2010,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    }
+   ]
+  },
+  {
+   "id": "FIG",
+   "name": "Figueirense",
+   "shortName": "Figueirense",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 2000,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2010,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "PON",
+   "name": "Ponte Preta",
+   "shortName": "Ponte Preta",
+   "strength": 68,
+   "reputation": 42,
+   "academy": 65,
+   "primaryColour": "#000000",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "ECV",
+   "name": "Vitória",
+   "shortName": "Vitória",
+   "strength": 72,
+   "reputation": 52,
+   "academy": 69,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#000000",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "PRC",
+   "name": "Paraná Clube",
+   "shortName": "Paraná",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#0055A4",
+   "secondaryColour": "#E2001A",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    }
+   ]
+  },
+  {
+   "id": "CHAP",
+   "name": "Chapecoense",
+   "shortName": "Chapecoense",
+   "strength": 56,
+   "reputation": 15,
+   "academy": 53,
+   "primaryColour": "#009A44",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 56,
+     "reputation": 15,
+     "academy": 53
+    },
+    {
+     "from": 2000,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 2010,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    }
+   ]
+  }
+ ],
+ "decades": [
+  {
+   "from": 1990,
+   "clubIds": [
+    "PAL",
+    "SAO",
+    "COR",
+    "SAN",
+    "FLA",
+    "FLU",
+    "VAS",
+    "BOT",
+    "CRU",
+    "CAM",
+    "GRE",
+    "INTB",
+    "GUA",
+    "CAP",
+    "LUSA",
+    "BAH",
+    "SPT",
+    "GOI",
+    "CFC",
+    "JUVB"
+   ]
+  },
+  {
+   "from": 2000,
+   "clubIds": [
+    "SAO",
+    "SAN",
+    "COR",
+    "PAL",
+    "FLA",
+    "FLU",
+    "VAS",
+    "BOT",
+    "CRU",
+    "CAM",
+    "GRE",
+    "INTB",
+    "CAP",
+    "SPT",
+    "GOI",
+    "FIG",
+    "CFC",
+    "PON",
+    "ECV",
+    "PRC"
+   ]
+  },
+  {
+   "from": 2010,
+   "clubIds": [
+    "COR",
+    "PAL",
+    "SAN",
+    "FLA",
+    "SAO",
+    "CAM",
+    "GRE",
+    "INTB",
+    "CRU",
+    "FLU",
+    "VAS",
+    "BOT",
+    "CAP",
+    "CHAP",
+    "BAH",
+    "SPT",
+    "CFC",
+    "ECV",
+    "FIG",
+    "PON"
+   ]
+  }
+ ]
+}

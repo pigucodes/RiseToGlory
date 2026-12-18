@@ -226,8 +226,8 @@ def write(era_id, era, leagues, cups, events):
     print(era_id, "written:", len(ids), "clubs")
 
 
-def league(id, name, country, flag, tier, season, youth, reserve, promo=0, releg=0):
-    return {"id": id, "name": name, "country": country, "flag": flag, "trophy": "", "academyPathway": tier == 1,
+def league(id, name, country, flag, tier, season, youth, reserve, promo=0, releg=0, trophy=""):
+    return {"id": id, "name": name, "country": country, "flag": flag, "trophy": trophy, "academyPathway": tier == 1,
             "tier": tier, "season": season, "promotionSpots": promo, "relegationSpots": releg,
             "youthLeagueName": youth, "reserveLeagueName": reserve, "maxRounds": 0, "wageMultiplier": 0}
 

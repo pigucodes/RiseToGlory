@@ -1,0 +1,221 @@
+{
+ "cups": [
+  {
+   "id": "fa-cup",
+   "name": "FA Cup",
+   "trophy": "FACup",
+   "country": "England",
+   "leagueIds": [
+    "eng-1",
+    "eng-2"
+   ],
+   "qualifiers": [],
+   "startFraction": 0.25,
+   "endFraction": 0.92,
+   "prestige": 1.1,
+   "names": [],
+   "fromYear": 0,
+   "untilYear": 0
+  },
+  {
+   "id": "league-cup",
+   "name": "League Cup",
+   "trophy": "SuperCup",
+   "country": "England",
+   "leagueIds": [
+    "eng-1",
+    "eng-2"
+   ],
+   "qualifiers": [],
+   "startFraction": 0.03,
+   "endFraction": 0.62,
+   "prestige": 0.8,
+   "names": [],
+   "fromYear": 0,
+   "untilYear": 0
+  },
+  {
+   "id": "copa-del-rey",
+   "name": "Copa del Rey",
+   "trophy": "SuperCup",
+   "country": "Spain",
+   "leagueIds": [
+    "esp-1"
+   ],
+   "qualifiers": [],
+   "startFraction": 0.3,
+   "endFraction": 0.9,
+   "prestige": 1.0,
+   "names": [],
+   "fromYear": 0,
+   "untilYear": 0
+  },
+  {
+   "id": "coppa-italia",
+   "name": "Coppa Italia",
+   "trophy": "SuperCup",
+   "country": "Italy",
+   "leagueIds": [
+    "ita-1"
+   ],
+   "qualifiers": [],
+   "startFraction": 0.2,
+   "endFraction": 0.9,
+   "prestige": 0.9,
+   "names": [],
+   "fromYear": 0,
+   "untilYear": 0
+  },
+  {
+   "id": "dfb-pokal",
+   "name": "DFB-Pokal",
+   "trophy": "SuperCup",
+   "country": "Germany",
+   "leagueIds": [
+    "ger-1"
+   ],
+   "qualifiers": [],
+   "startFraction": 0.05,
+   "endFraction": 0.9,
+   "prestige": 1.0,
+   "names": [],
+   "fromYear": 0,
+   "untilYear": 0
+  },
+  {
+   "id": "coupe-de-france",
+   "name": "Coupe de France",
+   "trophy": "SuperCup",
+   "country": "France",
+   "leagueIds": [
+    "fra-1"
+   ],
+   "qualifiers": [],
+   "startFraction": 0.35,
+   "endFraction": 0.9,
+   "prestige": 0.9,
+   "names": [],
+   "fromYear": 0,
+   "untilYear": 0
+  },
+  {
+   "id": "knvb-cup",
+   "name": "KNVB Cup",
+   "trophy": "SuperCup",
+   "country": "Netherlands",
+   "leagueIds": [
+    "ned-1"
+   ],
+   "qualifiers": [],
+   "startFraction": 0.3,
+   "endFraction": 0.9,
+   "prestige": 0.8,
+   "names": [],
+   "fromYear": 0,
+   "untilYear": 0
+  },
+  {
+   "id": "taca",
+   "name": "Taça de Portugal",
+   "trophy": "SuperCup",
+   "country": "Portugal",
+   "leagueIds": [
+    "por-1"
+   ],
+   "qualifiers": [],
+   "startFraction": 0.3,
+   "endFraction": 0.9,
+   "prestige": 0.8,
+   "names": [],
+   "fromYear": 0,
+   "untilYear": 0
+  },
+  {
+   "id": "copa-do-brasil",
+   "name": "Copa do Brasil",
+   "trophy": "SuperCup",
+   "country": "Brazil",
+   "leagueIds": [
+    "bra-1"
+   ],
+   "qualifiers": [],
+   "startFraction": 0.3,
+   "endFraction": 0.9,
+   "prestige": 0.8,
+   "names": [],
+   "fromYear": 0,
+   "untilYear": 0
+  },
+  {
+   "id": "european-cup",
+   "name": "European Cup",
+   "trophy": "UCL",
+   "country": "Europe",
+   "leagueIds": [],
+   "qualifiers": [
+    {
+     "leagueId": "eng-1",
+     "spots": 4
+    },
+    {
+     "leagueId": "esp-1",
+     "spots": 4
+    },
+    {
+     "leagueId": "ita-1",
+     "spots": 4
+    },
+    {
+     "leagueId": "ger-1",
+     "spots": 3
+    },
+    {
+     "leagueId": "fra-1",
+     "spots": 3
+    },
+    {
+     "leagueId": "ned-1",
+     "spots": 2
+    },
+    {
+     "leagueId": "por-1",
+     "spots": 2
+    }
+   ],
+   "startFraction": 0.45,
+   "endFraction": 0.97,
+   "prestige": 2.0,
+   "names": [
+    {
+     "from": 1992,
+     "name": "Champions League"
+    }
+   ],
+   "fromYear": 0,
+   "untilYear": 0
+  },
+  {
+   "id": "libertadores",
+   "name": "Copa Libertadores",
+   "trophy": "",
+   "country": "South America",
+   "leagueIds": [],
+   "qualifiers": [
+    {
+     "leagueId": "bra-1",
+     "spots": 4
+    },
+    {
+     "leagueId": "arg-1",
+     "spots": 4
+    }
+   ],
+   "startFraction": 0.45,
+   "endFraction": 0.97,
+   "prestige": 1.8,
+   "names": [],
+   "fromYear": 0,
+   "untilYear": 0
+  }
+ ]
+}

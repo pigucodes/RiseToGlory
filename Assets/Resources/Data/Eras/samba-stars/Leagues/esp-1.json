@@ -1,0 +1,897 @@
+{
+ "league": {
+  "id": "esp-1",
+  "name": "La Liga",
+  "country": "Spain",
+  "flag": "es",
+  "trophy": "LaLiga",
+  "academyPathway": true,
+  "tier": 1,
+  "season": "1996-97",
+  "promotionSpots": 0,
+  "relegationSpots": 0,
+  "youthLeagueName": "División de Honor Juvenil",
+  "reserveLeagueName": "Segunda División B",
+  "maxRounds": 0,
+  "wageMultiplier": 0
+ },
+ "clubs": [
+  {
+   "id": "RMA",
+   "name": "Real Madrid",
+   "shortName": "Real Madrid",
+   "strength": 87,
+   "reputation": 91,
+   "academy": 84,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#FEBE10",
+   "crest": "RMA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 87,
+     "reputation": 91,
+     "academy": 84
+    },
+    {
+     "from": 2000,
+     "strength": 87,
+     "reputation": 91,
+     "academy": 84
+    },
+    {
+     "from": 2010,
+     "strength": 89,
+     "reputation": 96,
+     "academy": 86
+    }
+   ]
+  },
+  {
+   "id": "BCN",
+   "name": "FC Barcelona",
+   "shortName": "Barcelona",
+   "strength": 86,
+   "reputation": 88,
+   "academy": 83,
+   "primaryColour": "#A50044",
+   "secondaryColour": "#004D98",
+   "crest": "BCN",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 86,
+     "reputation": 88,
+     "academy": 83
+    },
+    {
+     "from": 2000,
+     "strength": 87,
+     "reputation": 91,
+     "academy": 84
+    },
+    {
+     "from": 2010,
+     "strength": 90,
+     "reputation": 99,
+     "academy": 87
+    }
+   ]
+  },
+  {
+   "id": "ATM",
+   "name": "Atlético Madrid",
+   "shortName": "Atlético",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#CB3524",
+   "secondaryColour": "#FFFFFF",
+   "crest": "ATM",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 86,
+     "reputation": 88,
+     "academy": 83
+    }
+   ]
+  },
+  {
+   "id": "VAL",
+   "name": "Valencia",
+   "shortName": "Valencia",
+   "strength": 80,
+   "reputation": 73,
+   "academy": 77,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#000000",
+   "crest": "VAL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 2000,
+     "strength": 84,
+     "reputation": 83,
+     "academy": 81
+    },
+    {
+     "from": 2010,
+     "strength": 79,
+     "reputation": 70,
+     "academy": 76
+    }
+   ]
+  },
+  {
+   "id": "DEP",
+   "name": "Deportivo La Coruña",
+   "shortName": "Deportivo",
+   "strength": 82,
+   "reputation": 78,
+   "academy": 79,
+   "primaryColour": "#0067B1",
+   "secondaryColour": "#FFFFFF",
+   "crest": "DEP",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 2000,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 2010,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "ATH",
+   "name": "Athletic Bilbao",
+   "shortName": "Athletic",
+   "strength": 77,
+   "reputation": 65,
+   "academy": 74,
+   "primaryColour": "#EE2523",
+   "secondaryColour": "#FFFFFF",
+   "crest": "ATH",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 77,
+     "reputation": 65,
+     "academy": 74
+    },
+    {
+     "from": 2000,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 2010,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "RSO",
+   "name": "Real Sociedad",
+   "shortName": "Real Sociedad",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#0067B1",
+   "secondaryColour": "#FFFFFF",
+   "crest": "RSO",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    }
+   ]
+  },
+  {
+   "id": "BET",
+   "name": "Real Betis",
+   "shortName": "Betis",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#00954C",
+   "secondaryColour": "#FFFFFF",
+   "crest": "BET",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "SEV",
+   "name": "Sevilla",
+   "shortName": "Sevilla",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#D81920",
+   "crest": "SEV",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2000,
+     "strength": 80,
+     "reputation": 73,
+     "academy": 77
+    },
+    {
+     "from": 2010,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    }
+   ]
+  },
+  {
+   "id": "CEL",
+   "name": "Celta Vigo",
+   "shortName": "Celta",
+   "strength": 78,
+   "reputation": 68,
+   "academy": 75,
+   "primaryColour": "#8AC3EE",
+   "secondaryColour": "#FFFFFF",
+   "crest": "CEL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 78,
+     "reputation": 68,
+     "academy": 75
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  },
+  {
+   "id": "ESP",
+   "name": "Espanyol",
+   "shortName": "Espanyol",
+   "strength": 75,
+   "reputation": 60,
+   "academy": 72,
+   "primaryColour": "#007FC8",
+   "secondaryColour": "#FFFFFF",
+   "crest": "ESP",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 2000,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 2010,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    }
+   ]
+  },
+  {
+   "id": "ZAR",
+   "name": "Real Zaragoza",
+   "shortName": "Zaragoza",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#0057B8",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    }
+   ]
+  },
+  {
+   "id": "TEN",
+   "name": "Tenerife",
+   "shortName": "Tenerife",
+   "strength": 75,
+   "reputation": 60,
+   "academy": 72,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#0055A4",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 2000,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 2010,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    }
+   ]
+  },
+  {
+   "id": "VLL",
+   "name": "Real Valladolid",
+   "shortName": "Valladolid",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#5B2C83",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2000,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2010,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    }
+   ]
+  },
+  {
+   "id": "OVI",
+   "name": "Real Oviedo",
+   "shortName": "Oviedo",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#0047AB",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2000,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 2010,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    }
+   ]
+  },
+  {
+   "id": "RAC",
+   "name": "Racing Santander",
+   "shortName": "Racing",
+   "strength": 74,
+   "reputation": 57,
+   "academy": 71,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#007A33",
+   "crest": "RAC",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2000,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2010,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    }
+   ]
+  },
+  {
+   "id": "MAL",
+   "name": "Mallorca",
+   "shortName": "Mallorca",
+   "strength": 76,
+   "reputation": 62,
+   "academy": 73,
+   "primaryColour": "#E20613",
+   "secondaryColour": "#000000",
+   "crest": "MAL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2000,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    },
+    {
+     "from": 2010,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "RAY",
+   "name": "Rayo Vallecano",
+   "shortName": "Rayo",
+   "strength": 73,
+   "reputation": 55,
+   "academy": 70,
+   "primaryColour": "#FFFFFF",
+   "secondaryColour": "#E53027",
+   "crest": "RAY",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 73,
+     "reputation": 55,
+     "academy": 70
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "VIL",
+   "name": "Villarreal",
+   "shortName": "Villarreal",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#FFE667",
+   "secondaryColour": "#005187",
+   "crest": "VIL",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2000,
+     "strength": 82,
+     "reputation": 78,
+     "academy": 79
+    },
+    {
+     "from": 2010,
+     "strength": 81,
+     "reputation": 75,
+     "academy": 78
+    }
+   ]
+  },
+  {
+   "id": "OSA",
+   "name": "Osasuna",
+   "shortName": "Osasuna",
+   "strength": 70,
+   "reputation": 47,
+   "academy": 67,
+   "primaryColour": "#D91A21",
+   "secondaryColour": "#0A346F",
+   "crest": "OSA",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2000,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    },
+    {
+     "from": 2010,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "GET",
+   "name": "Getafe",
+   "shortName": "Getafe",
+   "strength": 62,
+   "reputation": 26,
+   "academy": 59,
+   "primaryColour": "#005999",
+   "secondaryColour": "#FFFFFF",
+   "crest": "GET",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 2000,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2010,
+     "strength": 75,
+     "reputation": 60,
+     "academy": 72
+    }
+   ]
+  },
+  {
+   "id": "ALM",
+   "name": "Almería",
+   "shortName": "Almería",
+   "strength": 60,
+   "reputation": 21,
+   "academy": 57,
+   "primaryColour": "#E2001A",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 2000,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    },
+    {
+     "from": 2010,
+     "strength": 68,
+     "reputation": 42,
+     "academy": 65
+    }
+   ]
+  },
+  {
+   "id": "GRA",
+   "name": "Granada",
+   "shortName": "Granada",
+   "strength": 60,
+   "reputation": 21,
+   "academy": 57,
+   "primaryColour": "#E30613",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 60,
+     "reputation": 21,
+     "academy": 57
+    },
+    {
+     "from": 2000,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 2010,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "EIB",
+   "name": "Eibar",
+   "shortName": "Eibar",
+   "strength": 58,
+   "reputation": 16,
+   "academy": 55,
+   "primaryColour": "#0A346F",
+   "secondaryColour": "#A50044",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 58,
+     "reputation": 16,
+     "academy": 55
+    },
+    {
+     "from": 2000,
+     "strength": 62,
+     "reputation": 26,
+     "academy": 59
+    },
+    {
+     "from": 2010,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "LEV",
+   "name": "Levante",
+   "shortName": "Levante",
+   "strength": 64,
+   "reputation": 31,
+   "academy": 61,
+   "primaryColour": "#004D98",
+   "secondaryColour": "#A50044",
+   "crest": "LEV",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 64,
+     "reputation": 31,
+     "academy": 61
+    },
+    {
+     "from": 2000,
+     "strength": 70,
+     "reputation": 47,
+     "academy": 67
+    },
+    {
+     "from": 2010,
+     "strength": 74,
+     "reputation": 57,
+     "academy": 71
+    }
+   ]
+  },
+  {
+   "id": "MLG",
+   "name": "Málaga",
+   "shortName": "Málaga",
+   "strength": 66,
+   "reputation": 36,
+   "academy": 63,
+   "primaryColour": "#0090D0",
+   "secondaryColour": "#FFFFFF",
+   "crest": "",
+   "decades": [
+    {
+     "from": 1990,
+     "strength": 66,
+     "reputation": 36,
+     "academy": 63
+    },
+    {
+     "from": 2000,
+     "strength": 72,
+     "reputation": 52,
+     "academy": 69
+    },
+    {
+     "from": 2010,
+     "strength": 76,
+     "reputation": 62,
+     "academy": 73
+    }
+   ]
+  }
+ ],
+ "decades": [
+  {
+   "from": 1990,
+   "clubIds": [
+    "RMA",
+    "BCN",
+    "ATM",
+    "VAL",
+    "DEP",
+    "ATH",
+    "RSO",
+    "BET",
+    "SEV",
+    "CEL",
+    "ESP",
+    "ZAR",
+    "TEN",
+    "VLL",
+    "OVI",
+    "RAC",
+    "MAL",
+    "RAY"
+   ]
+  },
+  {
+   "from": 2000,
+   "clubIds": [
+    "RMA",
+    "BCN",
+    "VAL",
+    "VIL",
+    "SEV",
+    "ATM",
+    "DEP",
+    "BET",
+    "RSO",
+    "CEL",
+    "ESP",
+    "ZAR",
+    "MAL",
+    "OSA",
+    "ATH",
+    "RAC",
+    "GET",
+    "ALM"
+   ]
+  },
+  {
+   "from": 2010,
+   "clubIds": [
+    "RMA",
+    "BCN",
+    "ATM",
+    "SEV",
+    "VAL",
+    "VIL",
+    "ATH",
+    "RSO",
+    "BET",
+    "CEL",
+    "ESP",
+    "GRA",
+    "EIB",
+    "LEV",
+    "GET",
+    "MLG",
+    "RAY",
+    "OSA"
+   ]
+  }
+ ]
+}

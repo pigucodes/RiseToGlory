@@ -1,0 +1,115 @@
+{
+ "events": [
+  {
+   "id": "bosman_free",
+   "title": "The Bosman Ruling",
+   "text": "Your contract is running down and, since Bosman, you could leave for nothing. Your agent says big clubs are watching.",
+   "weight": 4,
+   "status": "pro",
+   "minAge": 0,
+   "maxAge": 0,
+   "minYear": 1996,
+   "maxYear": 2005,
+   "choices": [
+    {
+     "label": "Run it down",
+     "result": "Rumours swirl. The fans are not happy.",
+     "effects": {
+      "morale": -3,
+      "reputation": 2
+     }
+    },
+    {
+     "label": "Commit to the club",
+     "result": "The club is grateful and the fans sing your name.",
+     "effects": {
+      "morale": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "video_game_cover",
+   "title": "Video Game Cover",
+   "text": "A games company wants you in their new football game's TV advert.",
+   "weight": 4,
+   "status": "any",
+   "minAge": 0,
+   "maxAge": 0,
+   "minYear": 1997,
+   "maxYear": 0,
+   "choices": [
+    {
+     "label": "Do the advert",
+     "result": "Kids at school are playing as you.",
+     "effects": {
+      "reputation": 2,
+      "fitness": -3
+     }
+    },
+    {
+     "label": "Focus on football",
+     "result": "You keep your evenings for recovery.",
+     "effects": {
+      "fitness": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "text_leak",
+   "title": "Leaked Texts",
+   "text": "A teammate's texts about the manager have leaked to the tabloids, and you're named in them.",
+   "weight": 4,
+   "status": "any",
+   "minAge": 0,
+   "maxAge": 0,
+   "minYear": 2000,
+   "maxYear": 2012,
+   "choices": [
+    {
+     "label": "Back your teammate",
+     "result": "The squad closes ranks.",
+     "effects": {
+      "morale": 3
+     }
+    },
+    {
+     "label": "Apologise to the manager",
+     "result": "He appreciates it. The dressing room is divided.",
+     "effects": {
+      "morale": -2,
+      "reputation": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "var_review",
+   "title": "VAR Review",
+   "text": "Your goal has been chalked off by VAR for an offside measured in millimetres.",
+   "weight": 5,
+   "status": "any",
+   "minAge": 0,
+   "maxAge": 0,
+   "minYear": 2016,
+   "maxYear": 0,
+   "choices": [
+    {
+     "label": "Keep your cool",
+     "result": "You score again ten minutes later.",
+     "effects": {
+      "form": 0.1
+     }
+    },
+    {
+     "label": "Let the referee know",
+     "result": "A yellow card for dissent.",
+     "effects": {
+      "morale": -3
+     }
+    }
+   ]
+  }
+ ]
+}

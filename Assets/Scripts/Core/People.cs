@@ -275,6 +275,23 @@ namespace RiseToGlory.Core
             s.Changed();
         }
 
+        /// <summary>Bring a club's squad up to a minimum with youngsters from its academy (two keepers at least).</summary>
+        public static void FillSquad(PeopleState s, GameDatabase db, ClubData club, int seasonYear, Rng rng, int size)
+        {
+            if (s == null || club == null) return;
+            var names = NamePool.For(db);
+            float target = TargetLevel(s, club);
+            int guard = 0;
+            while (guard++ < 40)
+            {
+                var squad = s.Squad(club.id);
+                bool needKeeper = squad.Count(x => x.pos == "GK") < 2;
+                if (squad.Count >= size && !needKeeper) break;
+                s.players.Add(Youngster(s, club, needKeeper ? "GK" : null, seasonYear, target, names, rng));
+                s.Changed();
+            }
+        }
+
         /// <summary>The level a club aims to keep: its starting level, nudged by reputation changes.</summary>
         static float TargetLevel(PeopleState s, ClubData c)
         {

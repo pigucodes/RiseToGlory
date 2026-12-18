@@ -311,6 +311,9 @@ namespace RiseToGlory.Core
 
         public List<string> news = new List<string>();
 
-        public PeopleState people = new PeopleState();   // real squads (empty in the Classics eras and old saves until loaded)
+        public PeopleState people = new PeopleState();
+
+        public bool managerMode;                          // a manager career (Manager or Classics manager)
+        public ManagerState manager = new ManagerState();  // only meaningful when managerMode   // real squads (empty in the Classics eras and old saves until loaded)
     }
 }

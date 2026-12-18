@@ -24,6 +24,7 @@ namespace RiseToGlory.Core
         public int wage;         // £ per week (0 = work it out from the rating)
         public int contractEnd;  // season start year the contract runs to (0 = work it out)
         public int goals, apps;  // this season
+        public int injury;       // weeks out (manager mode)
 
         public Position Position => Enum.TryParse<Position>(pos, out var p) ? p : Position.CM;
         public int BirthYear => born != null && born.Length >= 4 && int.TryParse(born.Substring(0, 4), out var y) ? y : 2000;

@@ -73,7 +73,13 @@ namespace RiseToGlory.Core
         {
             var p = People;
             if (p == null) return;
-            Core.People.NewSeason(p, Db, rng, S.seasonYear);
+            bool managing = IsManager && !S.manager.unemployed;
+            Core.People.NewSeason(p, Db, rng, S.seasonYear, managing ? S.clubId : null);
+            if (managing)
+            {
+                foreach (var x in p.Squad(S.clubId)) x.injury = 0;
+                ManagerTopUp();
+            }
             foreach (var line in p.transferNews.Take(4)) AddNews(line);
         }
     }

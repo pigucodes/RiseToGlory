@@ -16,6 +16,8 @@ static class Program
     {
         if (args.Length > 1 && args[0] == "test" && args[1] == "squads")
             return SquadTests.Run(LoadDb(Path.Combine(DataDir)));
+        if (args.Length > 1 && args[0] == "test" && args[1] == "manager")
+            return ManagerTests.Run(LoadDb(DataDir));
         if (args.Length > 0 && args[0] == "test")
         {
             int visual = VisualTests.Run(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Assets", "Resources", "Data")));
@@ -34,7 +36,8 @@ static class Program
             int classics = ClassicsTests.Run(DataDir);
             int themes = ThemeTests.Run(root);
             int squads = SquadTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
-            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl | legacy | classics | themes | squads;
+            int manager = ManagerTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
+            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl | legacy | classics | themes | squads | manager;
         }
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;

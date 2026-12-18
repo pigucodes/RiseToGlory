@@ -274,6 +274,7 @@ namespace RiseToGlory.Core
 
         public List<TrainingOption> TrainingOptions()
         {
+            if (IsManager) return ManagerOptions();
             var list = new List<TrainingOption>();
             var p = S.player;
             if (p.injuryWeeks > 0)
@@ -312,6 +313,7 @@ namespace RiseToGlory.Core
         public void Train(string optionId)
         {
             if (S.phase != Phase.Training) return;
+            if (IsManager) { ManagerPrepare(optionId); return; }
             var options = TrainingOptions();
             var opt = options.FirstOrDefault(o => o.id == optionId) ?? options[0];
             var p = S.player;
@@ -485,6 +487,7 @@ namespace RiseToGlory.Core
             p.fitness = Clamp(p.fitness + 12, 0, 100);
             if (p.injuryWeeks > 0) p.injuryWeeks--;
             S.lastMatch = report;
+            if (IsManager) ManagerEndOfWeek();
             S.week++;
             AdvanceCalendar();
 
@@ -495,6 +498,7 @@ namespace RiseToGlory.Core
         /// <summary>Plays the player's own match. Fills the report and returns the score.</summary>
         void PlayOwnMatch(string homeId, string awayId, MatchReport report, out int homeGoals, out int awayGoals, string mySide = null)
         {
+            if (IsManager) { PlayManagerMatch(homeId, awayId, report, out homeGoals, out awayGoals, mySide ?? S.clubId); return; }
             var p = S.player;
             int ovr = Overall;
             mySide = mySide ?? S.clubId;
@@ -716,6 +720,7 @@ namespace RiseToGlory.Core
 
         void EndSeason()
         {
+            if (IsManager) { ManagerEndSeason(); return; }
             var p = S.player;
             S.offers.Clear();
             S.reviewNotes.Clear();
@@ -974,6 +979,7 @@ namespace RiseToGlory.Core
         {
             if (S.phase != Phase.SeasonReview || index < 0 || index >= S.offers.Count) return;
             var o = S.offers[index];
+            if (IsManager) { ManagerAcceptOffer(o); return; }
             int nextYear = S.seasonYear + 1;
             var p = S.player;
 
@@ -1012,6 +1018,7 @@ namespace RiseToGlory.Core
         public bool StayPut()
         {
             if (S.phase != Phase.SeasonReview || S.mustChooseOffer) return false;
+            if (IsManager) return ManagerStay();
             StartNextSeason();
             return true;
         }
@@ -1270,6 +1277,7 @@ namespace RiseToGlory.Core
         /// <summary>Golden Boot (league top scorer) and Ballon d'Or (best player), professionals only.</summary>
         void SeasonAwardsCheck()
         {
+            if (IsManager) return;
             if (S.status != CareerStatus.Professional) return;
             var p = S.player;
             var st = S.season;

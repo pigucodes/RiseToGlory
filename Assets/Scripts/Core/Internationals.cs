@@ -24,6 +24,7 @@ namespace RiseToGlory.Core
         {
             get
             {
+                if (IsManager) return string.IsNullOrEmpty(S.manager.nationJob) ? null : S.manager.nationJob;
                 var n = Db.NationByName(S.player.nation);
                 return n == null || !n.ExistsIn(S.seasonYear) ? null : NationTeams.Id(n.code);
             }
@@ -56,7 +57,7 @@ namespace RiseToGlory.Core
         }
 
         /// <summary>Would the national coach pick you right now?</summary>
-        public bool CalledUp =>
+        public bool CalledUp => IsManager ? MyNationTeam != null && S.status != CareerStatus.Retired :
             MyNationTeam != null && S.status != CareerStatus.Retired && S.player.age >= 17 &&
             S.player.injuryWeeks == 0 && Overall >= CallUpThreshold;
 

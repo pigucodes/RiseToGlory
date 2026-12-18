@@ -36,6 +36,25 @@ namespace RiseToGlory.Core
         public string primaryColour;
         public string secondaryColour;
         public string crest;     // crest image in Resources/Crests (empty = colour swatch)
+        public List<DecadeRating> decades = new List<DecadeRating>();   // Classics eras: values per decade (empty = fixed)
+    }
+
+    /// <summary>A club's level in one decade of a Classics era. A 0 field keeps the club's base value.</summary>
+    [Serializable]
+    public class DecadeRating
+    {
+        public int from;   // first year this applies
+        public int strength;
+        public int reputation;
+        public int academy;
+    }
+
+    /// <summary>Which clubs make up a league in one decade of a Classics era.</summary>
+    [Serializable]
+    public class LeagueDecade
+    {
+        public int from;
+        public List<string> clubIds = new List<string>();
     }
 
     [Serializable]
@@ -43,6 +62,7 @@ namespace RiseToGlory.Core
     {
         public LeagueInfo league;
         public List<ClubData> clubs = new List<ClubData>();
+        public List<LeagueDecade> decades = new List<LeagueDecade>();   // Classics eras: members per decade (empty = all clubs)
     }
 
     [Serializable]
@@ -65,6 +85,22 @@ namespace RiseToGlory.Core
         public float startFraction = 0.1f;   // where in the league season the first round falls (0-1)
         public float endFraction = 0.9f;     // where the final falls
         public float prestige = 1f;          // reputation weight of its matches
+        public List<CupName> names = new List<CupName>();   // later names, e.g. the European Cup became the Champions League in 1992
+
+        /// <summary>The cup's name in a season starting this year.</summary>
+        public string NameIn(int year)
+        {
+            CupName best = null;
+            foreach (var n in names) if (n.from <= year && (best == null || n.from > best.from)) best = n;
+            return best != null && !string.IsNullOrEmpty(best.name) ? best.name : name;
+        }
+    }
+
+    [Serializable]
+    public class CupName
+    {
+        public int from;
+        public string name;
     }
 
     [Serializable]
@@ -80,6 +116,19 @@ namespace RiseToGlory.Core
         public string code;   // flag file name in Resources/Flags (ISO 3166 / flagcdn code, e.g. "gb-eng")
         public int strength;          // national team level, on the club strength scale
         public string confederation;  // UEFA, CONMEBOL, CONCACAF, CAF, AFC or OFC
+        public List<NationDecade> decades = new List<NationDecade>();   // Classics eras: strength per decade
+        public int fromYear;       // first year it exists (0 = always)
+        public int untilYear;      // last year it exists (0 = still does), e.g. West Germany 1990
+        public string successor;   // who its players play for afterwards, e.g. "Germany"
+
+        public bool ExistsIn(int year) => (fromYear <= 0 || year >= fromYear) && (untilYear <= 0 || year <= untilYear);
+    }
+
+    [Serializable]
+    public class NationDecade
+    {
+        public int from;
+        public int strength;
     }
 
     /// <summary>How many places one confederation gets in a tournament.</summary>
@@ -102,6 +151,7 @@ namespace RiseToGlory.Core
         public List<int> years = new List<int>();                  // summers it's held; after the last, every `every` years
         public List<string> hosts = new List<string>();            // hosts[i] goes with years[i]
         public int every = 4;
+        public int lastYear;   // no tournament of this format after this year (0 = no limit)
         public int teams;
         public int groupSize = 4;
         public int advancePerGroup = 2;
@@ -110,6 +160,7 @@ namespace RiseToGlory.Core
 
         public bool HeldIn(int year)
         {
+            if (lastYear > 0 && year > lastYear) return false;
             if (years.Contains(year)) return true;
             if (years.Count == 0 || every <= 0) return false;
             int last = years[years.Count - 1];
@@ -194,6 +245,7 @@ namespace RiseToGlory.Core
         public int minOverall, maxOverall;    // 0 = no limit
         public int minMorale, maxMorale;      // 0 = no limit
         public float minForm, maxForm;        // 0 = no limit
+        public int minYear, maxYear;          // seasons it can happen in, 0 = no limit (keeps social media out of 1958)
         public List<EventChoice> choices = new List<EventChoice>();
     }
 
@@ -201,6 +253,83 @@ namespace RiseToGlory.Core
     public class EventsFile
     {
         public List<EventDef> events = new List<EventDef>();
+    }
+
+    // ---------- Classics eras (Resources/Data/Eras/<id>/era.json) ----------
+
+    /// <summary>Wages and transfer fees in one decade, as a fraction of today's.</summary>
+    [Serializable]
+    public class MoneyStep
+    {
+        public int from;
+        public float wages = 1f;
+        public float fees = 1f;
+    }
+
+    /// <summary>Who could win the Ballon d'Or from a year: "europeans", "european-clubs" or "anyone".</summary>
+    [Serializable]
+    public class BallonDorRule
+    {
+        public int from;
+        public string rule;
+    }
+
+    /// <summary>A real moment of the era, shown as news in its year.</summary>
+    [Serializable]
+    public class Headline
+    {
+        public int year;
+        public string text;
+    }
+
+    /// <summary>A real great you can start a Classics career as.</summary>
+    [Serializable]
+    public class PlayableLegend
+    {
+        public string name;
+        public string nation;
+        public string position;     // Position enum name, e.g. "ST"
+        public int birthYear;
+        public int startYear;       // the season they turned 16 or 17
+        public string clubId;       // their first club inside the era's leagues
+        public int peak;            // the overall they're on course for
+        public string legendName;   // their entry in legends.json (the legacy ladder)
+    }
+
+    /// <summary>A past era: its rules, money and greats. Its leagues, nations, cups and tournaments sit beside it.</summary>
+    [Serializable]
+    public class EraDef
+    {
+        public string id;
+        public string name;
+        public string tagline;
+        public string theme;
+        public int startYear;
+        public List<MoneyStep> money = new List<MoneyStep>();
+        public List<BallonDorRule> ballonDor = new List<BallonDorRule>();
+        public List<Headline> headlines = new List<Headline>();
+        public List<PlayableLegend> legends = new List<PlayableLegend>();
+
+        MoneyStep MoneyIn(int year)
+        {
+            MoneyStep best = null, first = null;
+            foreach (var m in money)
+            {
+                if (first == null || m.from < first.from) first = m;
+                if (m.from <= year && (best == null || m.from > best.from)) best = m;
+            }
+            return best ?? first;
+        }
+
+        public float WageScale(int year) => MoneyIn(year)?.wages ?? 1f;
+        public float FeeScale(int year) => MoneyIn(year)?.fees ?? 1f;
+
+        public string BallonDorRuleIn(int year)
+        {
+            BallonDorRule best = null;
+            foreach (var r in ballonDor) if (r.from <= year && (best == null || r.from > best.from)) best = r;
+            return best != null && !string.IsNullOrEmpty(best.rule) ? best.rule : "anyone";
+        }
     }
 
     /// <summary>All read-only game data. Built from JSON by the Unity layer (or the test harness).</summary>
@@ -222,8 +351,15 @@ namespace RiseToGlory.Core
         /// <summary>Flag code for a nation name, or null if none.</summary>
         public string FlagCode(string nation) => nation != null && flagCodes.TryGetValue(nation, out var c) ? c : null;
 
-        public GameDatabase(IEnumerable<LeagueFile> leagues, NationsFile nations, EventsFile events, CupsFile cups = null, TournamentsFile tournaments = null, LegendsFile legends = null)
+        /// <summary>The Classics era this data belongs to, or null for the present day.</summary>
+        public readonly EraDef Era;
+
+        readonly Dictionary<string, (int strength, int reputation, int academy)> clubBase = new Dictionary<string, (int, int, int)>();
+        readonly Dictionary<string, int> nationBase = new Dictionary<string, int>();
+
+        public GameDatabase(IEnumerable<LeagueFile> leagues, NationsFile nations, EventsFile events, CupsFile cups = null, TournamentsFile tournaments = null, LegendsFile legends = null, EraDef era = null)
         {
+            Era = era;
             foreach (var l in leagues)
             {
                 Leagues.Add(l);
@@ -258,6 +394,67 @@ namespace RiseToGlory.Core
                 Tournaments.AddRange(tournaments.tournaments);
                 InternationalWeeks.AddRange(tournaments.internationalWeeks);
             }
+        }
+
+        /// <summary>The entry in force in a year: the latest starting on or before it, else the earliest.</summary>
+        static T InForce<T>(List<T> list, Func<T, int> from, int year) where T : class
+        {
+            T best = null, first = null;
+            if (list == null) return null;
+            foreach (var x in list)
+            {
+                if (first == null || from(x) < from(first)) first = x;
+                if (from(x) <= year && (best == null || from(x) > from(best))) best = x;
+            }
+            return best ?? first;
+        }
+
+        /// <summary>Sets club and nation levels to their decade for this year. Depends only on the year, so it can run any time.</summary>
+        public void ApplyEraYear(int year)
+        {
+            foreach (var c in clubs.Values)
+            {
+                if (c.decades == null || c.decades.Count == 0) continue;
+                if (!clubBase.ContainsKey(c.id)) clubBase[c.id] = (c.strength, c.reputation, c.academy);
+                var b = clubBase[c.id];
+                var d = InForce(c.decades, x => x.from, year);
+                c.strength = d.strength > 0 ? d.strength : b.strength;
+                c.reputation = d.reputation > 0 ? d.reputation : b.reputation;
+                c.academy = d.academy > 0 ? d.academy : b.academy;
+            }
+            foreach (var n in NationList)
+            {
+                if (n.decades == null || n.decades.Count == 0) continue;
+                if (!nationBase.ContainsKey(n.name)) nationBase[n.name] = n.strength;
+                var d = InForce(n.decades, x => x.from, year);
+                n.strength = d.strength > 0 ? d.strength : nationBase[n.name];
+            }
+        }
+
+        /// <summary>The clubs in a league in a year: its decade list, or every club in its file.</summary>
+        public List<string> MembersAt(string leagueId, int year)
+        {
+            var file = LeagueFile(leagueId);
+            if (file == null) return new List<string>();
+            var d = InForce(file.decades, x => x.from, year);
+            return d != null ? new List<string>(d.clubIds) : file.clubs.ConvertAll(c => c.id);
+        }
+
+        public List<NationData> NationsIn(int year) => NationList.FindAll(n => n.ExistsIn(year));
+
+        /// <summary>The first year of the decade snapshot in force (0 for the present day).</summary>
+        public int SnapshotOf(int year)
+        {
+            if (Era == null) return 0;
+            int best = 0, first = int.MaxValue;
+            void Consider(int from)
+            {
+                if (from < first) first = from;
+                if (from <= year && from > best) best = from;
+            }
+            foreach (var c in clubs.Values) if (c.decades != null) foreach (var d in c.decades) Consider(d.from);
+            foreach (var l in Leagues) if (l.decades != null) foreach (var d in l.decades) Consider(d.from);
+            return best > 0 ? best : first == int.MaxValue ? 0 : first;
         }
 
         public NationData Nation(string code) => code == null ? null : NationList.Find(n => n.code == code);

@@ -10,6 +10,7 @@ using RiseToGlory.Core;
 static class Program
 {
     static readonly JsonSerializerOptions Json = new JsonSerializerOptions { IncludeFields = true, WriteIndented = false };
+    internal static readonly string DataDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Assets", "Resources", "Data"));
 
     static int Main(string[] args)
     {
@@ -28,7 +29,8 @@ static class Program
             int look = LookTests.Run(Environment.GetEnvironmentVariable("LOOK_PNG"));
             int intl = InternationalTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
             int legacy = LegacyTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
-            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl | legacy;
+            int classics = ClassicsTests.Run(DataDir);
+            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl | legacy | classics;
         }
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;

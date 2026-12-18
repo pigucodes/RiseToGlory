@@ -39,7 +39,7 @@ namespace RiseToGlory.Game
             {
                 var card = Ui.Panel(list, $"v{v.version}", first ? Ui.Panel2 : null, 8, 22);
                 card.GetComponent<UnityEngine.UI.VerticalLayoutGroup>().padding.left = 30;
-                var edge = Ui.Box(card.transform, first ? Ui.Accent : Ui.Hex(Palette.Track), "Edge");
+                var edge = Ui.Box(card.transform, first ? Ui.Accent : Ui.Panel3, "Edge");
                 edge.raycastTarget = false;
                 Ui.Pin(edge.rectTransform, left: true, thickness: 5);
 

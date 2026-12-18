@@ -21,7 +21,7 @@ namespace RiseToGlory.Game
             var crest = Ui.CrestSprite(C.Club);
             if (crest != null)
             {
-                var mark = Ui.Icon(page, crest, 620, new Color(1, 1, 1, 0.04f));
+                var mark = Ui.Icon(page, crest, 620, Ui.Tint(0.04f));
                 mark.GetComponent<UnityEngine.UI.LayoutElement>().ignoreLayout = true;
                 var mrt = mark.rectTransform;
                 mrt.anchorMin = mrt.anchorMax = new Vector2(0.47f, 0.46f);
@@ -605,7 +605,7 @@ namespace RiseToGlory.Game
             {
                 var r = table[i];
                 bool me = r.clubId == S.clubId;
-                var rowBox = Ui.Box(list, me ? Ui.Panel2 : new Color(1, 1, 1, i % 2 == 0 ? 0.025f : 0f), r.clubId);
+                var rowBox = Ui.Box(list, me ? Ui.Panel2 : Ui.Tint(i % 2 == 0 ? 0.025f : 0f), r.clubId);
                 if (me)
                 {
                     var edge = Ui.Box(rowBox.transform, Ui.Accent, "You");
@@ -655,7 +655,7 @@ namespace RiseToGlory.Game
                 {
                     var r = rows[i];
                     bool me = r.clubId == tour.playerTeam;
-                    var rowBox = Ui.Box(panel, me ? Ui.Panel2 : new Color(1, 1, 1, i % 2 == 0 ? 0.025f : 0f), r.clubId);
+                    var rowBox = Ui.Box(panel, me ? Ui.Panel2 : Ui.Tint(i % 2 == 0 ? 0.025f : 0f), r.clubId);
                     TableRowLayout(rowBox.transform, $"{i + 1}", C.ClubName(r.clubId), $"{r.played}", $"{r.goalsFor - r.goalsAgainst:+0;-0;0}", $"{r.points}", me ? Ui.Accent : Ui.Text, 19, me, r.clubId, true);
                 }
                 Ui.Label(panel, "The top two go through, with the best third-placed teams in bigger tournaments.", 16, Ui.Muted);
@@ -668,7 +668,7 @@ namespace RiseToGlory.Game
             {
                 string h = tour.knockout[i], a = tour.knockout[i + 1];
                 bool me = h == tour.playerTeam || a == tour.playerTeam;
-                var row = Ui.Box(list, me ? Ui.Panel2 : new Color(1, 1, 1, 0.025f), "Tie");
+                var row = Ui.Box(list, me ? Ui.Panel2 : Ui.Tint(0.025f), "Tie");
                 Ui.Row(row, 8, 6, TextAnchor.MiddleLeft);
                 Ui.TeamBadge(row.transform, h, 30);
                 Ui.Size(Ui.Label(row.transform, $"{C.ClubName(h)}  <color={Ui.ColourTag(Ui.Muted)}>v</color>  {C.ClubName(a)}", 18, me ? Ui.Accent : Ui.Text), -1, -1, 1);

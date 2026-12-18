@@ -20,6 +20,7 @@ namespace RiseToGlory.Game
         public override void Build(RectTransform root)
         {
             App.UseEra(chosen ?? "");
+            App.UseTheme(Themes.ClassicsMenu);   // the shelf of eras; each era's look starts once you're in it
             var page = Ui.Fill(Ui.Rect(root, "Eras"), 0);
             var col = Ui.Column(page, 18, 0, TextAnchor.UpperLeft);
             col.padding = new RectOffset(150, 150, 80, 80);

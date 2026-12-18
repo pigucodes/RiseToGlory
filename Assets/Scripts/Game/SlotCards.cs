@@ -20,7 +20,7 @@ namespace RiseToGlory.Game
                 int slot = firstSlot + i;
                 var save = SaveSystem.Peek(slot);
                 bool damaged = save == null && SaveSystem.HasSave(slot);   // file there but unreadable
-                var card = Ui.Box(parent, save != null ? Ui.Panel2 : new Color(1, 1, 1, 0.03f), $"Slot{slot}");
+                var card = Ui.Box(parent, save != null ? Ui.Panel2 : Ui.Tint(0.03f), $"Slot{slot}");
                 Ui.Row(card, 18, 0, TextAnchor.MiddleLeft).padding = new RectOffset(26, 16, 10, 10);
                 Ui.Size(card, -1, 112);
                 var btn = card.gameObject.AddComponent<Button>();

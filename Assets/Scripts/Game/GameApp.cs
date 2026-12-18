@@ -43,8 +43,32 @@ namespace RiseToGlory.Game
             return db ?? modernDb;
         }
 
-        /// <summary>Switch the world screens read from: "" for today, or a Classics era id.</summary>
-        public void UseEra(string eraId) => Db = DatabaseFor(eraId);
+        /// <summary>Switch the world screens read from, and the look and sound with it: "" for today (Floodlit), or a Classics era id.</summary>
+        public void UseEra(string eraId)
+        {
+            Db = DatabaseFor(eraId);
+            UseTheme(Themes.For(eraId));
+        }
+
+        Image background, backdrop, overlay;
+        bool fontsReady;
+
+        /// <summary>Draw and sound from now on in <paramref name="t"/> (null: Floodlit): colours, fonts, shapes, the
+        /// background behind every screen, the overlay over it, and the sound set. Takes effect on the next screen built.</summary>
+        public void UseTheme(ThemeDef t)
+        {
+            t ??= Themes.Floodlit;
+            Ui.UseTheme(t);
+            if (fontsReady) Fonts.Use(t);
+            Sfx.UseSet(t.soundSet);
+            if (background == null) return;   // the canvas isn't built yet; BuildCanvas applies the theme
+            background.color = Ui.Bg;
+            backdrop.sprite = Art.Background(t);
+            backdrop.enabled = backdrop.sprite != null;
+            overlay.sprite = Art.Overlay(t);
+            overlay.type = Image.Type.Tiled;
+            overlay.enabled = overlay.sprite != null;
+        }
         public Career Career { get; private set; }
         public ChangelogFile Changelog { get; private set; }
 
@@ -77,6 +101,7 @@ namespace RiseToGlory.Game
 #endif
             Sfx.Create(gameObject);
             Radio.Create(gameObject);
+            fontsReady = tmpReady;
             if (tmpReady) Fonts.Load();
             BuildCanvas();
             EnsureEventSystem();
@@ -97,13 +122,16 @@ namespace RiseToGlory.Game
             scaler.matchWidthOrHeight = 0.5f;
 
             var canvasRect = (RectTransform)canvasGo.transform;
-            var bg = Ui.Box(canvasRect, Ui.Bg, "Background");
-            Ui.Fill(bg.rectTransform);
-            var lines = Ui.Box(canvasRect, Color.white, "PitchLines");
-            lines.sprite = Art.PitchLines();
-            lines.raycastTarget = false;
-            Ui.Fill(lines.rectTransform);
+            background = Ui.Box(canvasRect, Ui.Bg, "Background");
+            Ui.Fill(background.rectTransform);
+            backdrop = Ui.Box(canvasRect, Color.white, "Backdrop");   // Floodlit: the pitch markings
+            backdrop.raycastTarget = false;
+            Ui.Fill(backdrop.rectTransform);
             screenRoot = Ui.Fill(Ui.Rect(canvasRect, "Screen"));
+            overlay = Ui.Box(canvasRect, Color.white, "Overlay");     // the Maradona Era's scanlines, over every screen
+            overlay.raycastTarget = false;
+            Ui.Fill(overlay.rectTransform);
+            UseTheme(Ui.Theme);
             BuildVersionLabel(canvasRect);
             TooltipLayer.Create(canvasRect);
         }

@@ -126,7 +126,9 @@ namespace RiseToGlory.Game
         void BuildScoreboard(Transform parent, MatchReport m)
         {
             // A stadium scoreboard: dark board, chalk frame (which flashes on goals), condensed numbers.
-            var board = Ui.Box(parent, new Color(0.02f, 0.035f, 0.028f, 0.96f), "Scoreboard");
+            // Floodlit's board is near-black glass; other themes use their own panel colour.
+            var board = Ui.Box(parent, Ui.Theme == Themes.Floodlit ? new Color(0.02f, 0.035f, 0.028f, 0.96f)
+                : new Color(Ui.PanelColor.r, Ui.PanelColor.g, Ui.PanelColor.b, 0.96f), "Scoreboard");
             var r = Ui.Row(board, 24, 16, TextAnchor.MiddleCenter);
             r.childForceExpandWidth = false;
             Ui.Size(board, -1, 220);
@@ -164,7 +166,7 @@ namespace RiseToGlory.Game
             Ui.TeamBadge(board.transform, m.awayId, 130);
         }
 
-        static readonly Color FrameColour = new Color(0.93f, 0.95f, 0.92f, 0.3f);
+        static Color FrameColour => Ui.Tint(0.3f);
         readonly List<Image> boardFrame = new List<Image>();
         Color flashColour = Color.white;
 

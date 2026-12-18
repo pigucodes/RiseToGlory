@@ -267,7 +267,7 @@ namespace RiseToGlory.Game
             {
                 var club = c;
                 bool selected = academyId == c.id;
-                var row = Ui.Box(list, selected ? Ui.Panel2 : new Color(1, 1, 1, 0.03f), c.id);
+                var row = Ui.Box(list, selected ? Ui.Panel2 : Ui.Tint(0.03f), c.id);
                 if (selected)
                 {
                     var edge = Ui.Box(row.transform, Ui.Accent, "Selected");

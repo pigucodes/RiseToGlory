@@ -68,7 +68,7 @@ namespace RiseToGlory.Game
             Ui.Size(right, 620, -1, 0, 1);
 
             var says = Ui.Panel(right, "Says", Ui.Panel2, 8, 22);
-            var edge = Ui.Box(says.transform, reply == null ? Ui.Hex(Palette.Track) : replyGood ? Ui.Good : Ui.Bad, "Edge");
+            var edge = Ui.Box(says.transform, reply == null ? Ui.Panel3 : replyGood ? Ui.Good : Ui.Bad, "Edge");
             edge.raycastTarget = false;
             Ui.Pin(edge.rectTransform, left: true, thickness: 5);
             Ui.Display(says.transform, "Your agent says", 18, Ui.Muted);

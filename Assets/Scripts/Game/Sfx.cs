@@ -71,6 +71,11 @@ namespace RiseToGlory.Game
         /// <summary>Play a sound, optionally after a delay in seconds.</summary>
         /// <param name="skipping">True when the player is skipping a match: whistles and crowd stay quiet if the
         /// "quiet when skipping" setting is on.</param>
+        /// <summary>Play the given theme's sound set from now on ("floodlit" is the game's own sounds).</summary>
+        public static void UseSet(string set)
+        {
+        }
+
         public static void Play(Sound s, float delay = 0f, float volumeScale = 1f, bool skipping = false)
         {
             if (instance == null) return;

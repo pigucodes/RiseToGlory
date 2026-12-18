@@ -12,6 +12,7 @@ namespace RiseToGlory.Game
         public override void Build(RectTransform root)
         {
             App.UseEra("");
+            App.UseTheme(Themes.ClassicsMenu);
             var page = Ui.Fill(Ui.Rect(root, "Classics"), 0);
             var col = Ui.Column(page, 16, 0, TextAnchor.UpperLeft);
             col.padding = new RectOffset(150, 150, 90, 90);

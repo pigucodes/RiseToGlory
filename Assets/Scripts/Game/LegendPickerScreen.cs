@@ -43,7 +43,7 @@ namespace RiseToGlory.Game
                 var legend = l;
                 var club = App.Db.Club(l.clubId);
                 bool chosen = pending == l;
-                var row = Ui.Box(list, chosen ? Ui.Panel2 : new Color(1, 1, 1, 0.03f), l.name);
+                var row = Ui.Box(list, chosen ? Ui.Panel2 : Ui.Tint(0.03f), l.name);
                 Ui.Row(row, 18, 0, TextAnchor.MiddleLeft).padding = new RectOffset(20, 16, 8, 8);
                 Ui.Size(row, -1, 84);
                 if (club != null) Ui.Crest(row.transform, club, 60);

@@ -92,7 +92,7 @@ namespace RiseToGlory.Game
 
         void LegendRow(Transform list, int place, LegendData l, int rating)
         {
-            var row = Ui.Box(list, new Color(1, 1, 1, place % 2 == 0 ? 0.025f : 0f), l.name);
+            var row = Ui.Box(list, Ui.Tint(place % 2 == 0 ? 0.025f : 0f), l.name);
             bool real = !string.IsNullOrEmpty(S.legendName) && S.legendName == l.name;
             LadderRow(row.transform, place, real ? l.name + " (real)" : l.name, l.position, rating, Ui.Text, false);
             row.gameObject.AddComponent<Tooltip>().text =

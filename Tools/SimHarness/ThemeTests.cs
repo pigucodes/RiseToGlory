@@ -25,6 +25,7 @@ static class ThemeTests
         EraThemesNamed(Path.Combine(root, "Assets", "Resources", "Data"));
         NotARecolour();
         FontFilesExist(Path.Combine(root, "Assets", "Resources", "Fonts"));
+        NoHardCodedWhite(Path.Combine(root, "Assets", "Scripts", "Game"));
         Console.WriteLine(failures == 0 ? "ThemeTests: all passed" : $"ThemeTests: {failures} failure(s)");
         return failures == 0 ? 0 : 1;
     }
@@ -121,5 +122,23 @@ static class ThemeTests
                 Check(File.Exists(Path.Combine(fontDir, f + ".ttf")), $"{t.id}: font {f}.ttf is in Resources/Fonts");
         foreach (var family in new[] { "PlayfairDisplay", "CourierPrime", "VT323", "Archivo", "RussoOne", "Exo2" })
             Check(File.Exists(Path.Combine(fontDir, $"OFL-{family}.txt")), $"licence OFL-{family}.txt is in Resources/Fonts");
+    }
+
+    /// <summary>Screens take their colours from the theme: a fixed light-on-dark colour vanishes on the Golden Age's cream.
+    /// Ui, Art and Sfx define the theme's look; the trophy cabinet's wooden shelves stay the same in every theme.</summary>
+    static void NoHardCodedWhite(string gameDir)
+    {
+        var exempt = new HashSet<string> { "Ui.cs", "Art.cs", "Sfx.cs", "TrophyCabinetScreen.cs" };
+        foreach (var file in Directory.GetFiles(gameDir, "*.cs"))
+        {
+            if (exempt.Contains(Path.GetFileName(file))) continue;
+            var lines = File.ReadAllLines(file);
+            for (int i = 0; i < lines.Length; i++)
+            {
+                var line = lines[i].Replace(" ", "");
+                if (line.Contains("newColor(1,1,1") || line.Contains("newColor(1f,1f,1f") || line.Contains("Palette."))
+                    Check(false, $"{Path.GetFileName(file)}:{i + 1} hard-codes a colour instead of using the theme: {lines[i].Trim()}");
+            }
+        }
     }
 }

@@ -45,6 +45,9 @@ static class ThemeTests
         Check(t.displayFont == "BarlowCondensed-SemiBold" && t.displayBoldFont == "BarlowCondensed-Bold" && t.bodyFont == "Barlow-Regular" && t.bodyBoldFont == "Barlow-Medium", "Floodlit fonts are Barlow");
         Check(t.displayUpper && Math.Abs(t.displaySpacing - 1.5f) < 0.001f, "Floodlit display text: capitals, spacing 1.5");
         Check(t.shape == "cut" && t.texture == "pitch" && t.soundSet == "floodlit", "Floodlit shape, texture and sounds unchanged");
+        Check(Math.Abs(t.displayScale - 1f) < 0.001f, "Floodlit display text is not rescaled");
+        foreach (var th in Themes.All) Check(th.displayScale >= 0.8f && th.displayScale <= 1.5f, $"{th.id}: display scale {th.displayScale} is between 0.8 and 1.5");
+        Check(Themes.MaradonaEra.displayScale >= 1.2f, "VT323 is drawn larger, as in the mockup");
     }
 
     static void AtLeast(ThemeDef t, string fg, string fgName, string bg, string bgName, double min)

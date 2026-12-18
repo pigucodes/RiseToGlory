@@ -26,6 +26,7 @@ namespace RiseToGlory.Core
         public string displayFont, displayBoldFont, bodyFont, bodyBoldFont;
         public bool displayUpper;          // headings and buttons in capitals
         public float displaySpacing;
+        public float displayScale = 1f;   // display text size relative to Barlow Condensed (pixel fonts draw small)
 
         public string shape;     // cut | programme | pixel | gloss
         public string texture;   // pitch | shelf | halftone | scanlines | stripes
@@ -84,7 +85,7 @@ namespace RiseToGlory.Core
             good = "#3CFF6E", bad = "#FF7A95", warn = "#FFB000", ghost = "#001466",
             statTiers = new[] { "#3CFF6E", "#B8FF5C", "#E8F0A0", "#FFB000", "#FF7A95" },
             displayFont = "VT323-Regular", displayBoldFont = "VT323-Regular", bodyFont = "Archivo-Regular", bodyBoldFont = "Archivo-SemiBold",
-            displayUpper = true, displaySpacing = 2f,
+            displayUpper = true, displaySpacing = 2f, displayScale = 1.3f,
             shape = "pixel", texture = "scanlines", soundSet = "synth",
         };
 

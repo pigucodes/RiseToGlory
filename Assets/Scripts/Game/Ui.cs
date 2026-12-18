@@ -12,35 +12,72 @@ namespace RiseToGlory.Game
     /// <summary>Theme colours and small helpers for building uGUI from code.</summary>
     public static class Ui
     {
-        // "Floodlit matchday" palette (see Core/Palette.cs). Accent is the floodlight signal colour.
-        public static readonly Color Bg = Hex(Palette.Night);
-        public static readonly Color PanelColor = Hex(Palette.Panel);
-        public static readonly Color Panel2 = Hex(Palette.Panel2);
-        public static readonly Color Panel3 = Hex(Palette.Track);
-        public static readonly Color Accent = Hex(Palette.Signal);
-        public static readonly Color Text = Hex(Palette.Chalk);
-        public static readonly Color Muted = Hex(Palette.ChalkDim);
-        public static readonly Color Good = Hex(Palette.Grass);
-        public static readonly Color Bad = Hex(Palette.Card);
-        public static readonly Color Warn = Hex(Palette.Amber);
-        public static readonly Color ButtonColor = Hex(Palette.Ghost);
-        public static readonly Color ButtonPrimary = Hex(Palette.Signal);
-        public static readonly Color Ink = Hex(Palette.SignalInk);
+        // The current theme's colours (see Core/Themes.cs). Floodlit, the modern game, is the "floodlit matchday"
+        // palette from Core/Palette.cs; each Classics era has its own. Screens are rebuilt every time they are shown,
+        // so a theme switch takes effect on the next screen.
+        sealed class Colours
+        {
+            public Color bg, panel, panel2, track, accent, text, muted, good, bad, warn, ghost, ink, edge;
+        }
+
+        static ThemeDef theme = Themes.Floodlit;
+        static Colours c = Parse(Themes.Floodlit);
+        static readonly Dictionary<string, Colours> parsed = new Dictionary<string, Colours>();
+
+        static Colours Parse(ThemeDef t) => new Colours
+        {
+            bg = Hex(t.bg), panel = Hex(t.panel), panel2 = Hex(t.panel2), track = Hex(t.track),
+            accent = Hex(t.accent), text = Hex(t.text), muted = Hex(t.muted), good = Hex(t.good), bad = Hex(t.bad),
+            warn = Hex(t.warn), ghost = Hex(t.ghost), ink = Hex(t.accentInk), edge = Hex(t.edge),
+        };
+
+        /// <summary>The theme the UI is drawn in.</summary>
+        public static ThemeDef Theme => theme;
+
+        /// <summary>Draw from now on in <paramref name="t"/> (null: Floodlit). Use GameApp.UseTheme, which also switches fonts, art and sounds.</summary>
+        public static void UseTheme(ThemeDef t)
+        {
+            theme = t ?? Themes.Floodlit;
+            if (!parsed.TryGetValue(theme.id, out c)) parsed[theme.id] = c = Parse(theme);
+        }
+
+        public static Color Bg => c.bg;
+        public static Color PanelColor => c.panel;
+        public static Color Panel2 => c.panel2;
+        public static Color Panel3 => c.track;
+        public static Color Accent => c.accent;
+        public static Color Text => c.text;
+        public static Color Muted => c.muted;
+        public static Color Good => c.good;
+        public static Color Bad => c.bad;
+        public static Color Warn => c.warn;
+        public static Color ButtonColor => c.ghost;
+        public static Color ButtonPrimary => c.accent;
+        public static Color Ink => c.ink;
+        public static Color Edge => c.edge;
+
+        /// <summary>The text colour at <paramref name="alpha"/>: row stripes and faint fills that work on dark and light themes.</summary>
+        public static Color Tint(float alpha) => new Color(c.text.r, c.text.g, c.text.b, alpha);
 
         public static Color Hex(string hex)
         {
             return ColorUtility.TryParseHtmlString(hex, out var c) ? c : Color.magenta;
         }
 
+        /// <summary>The theme's dark or light text, whichever reads on <paramref name="bg"/>.</summary>
         public static Color ReadableOn(Color bg)
         {
             float lum = 0.299f * bg.r + 0.587f * bg.g + 0.114f * bg.b;
-            return lum > 0.6f ? Ink : Text;
+            // On a light theme Text is the dark colour; pick by which of the two is darker, not by name.
+            float lumText = 0.299f * c.text.r + 0.587f * c.text.g + 0.114f * c.text.b;
+            float lumInk = 0.299f * c.ink.r + 0.587f * c.ink.g + 0.114f * c.ink.b;
+            Color dark = lumText < lumInk ? c.text : c.ink, light = lumText < lumInk ? c.ink : c.text;
+            return lum > 0.6f ? dark : light;
         }
 
         public static Color StatColour(int v)
         {
-            return Hex(Palette.StatColour(v));
+            return Hex(theme.StatColour(v));
         }
 
         public static string ColourTag(Color c) => "#" + ColorUtility.ToHtmlStringRGB(c);
@@ -111,15 +148,36 @@ namespace RiseToGlory.Game
         /// rather than a boxed card; pass a colour to get a solid fill instead.</summary>
         public static Image Panel(Transform parent, string name = "Panel", Color? colour = null, float spacing = 10, int pad = 18)
         {
-            var img = Box(parent, colour ?? new Color(PanelColor.r, PanelColor.g, PanelColor.b, 0.55f), name);
+            bool cut = theme.shape == "cut";
+            var img = Box(parent, colour ?? new Color(PanelColor.r, PanelColor.g, PanelColor.b, cut ? 0.55f : 0.94f), name);
             Column(img, spacing, pad);
-            if (colour == null)
+            if (!cut)
+            {
+                // Other themes draw panels as solid cards in their own shape, framed in the edge colour.
+                img.sprite = Art.Panel(theme.shape);
+                if (img.sprite != null) img.type = Image.Type.Sliced;
+                if (colour == null) Frame(img, Art.Panel(theme.shape, true), Edge);
+            }
+            else if (colour == null)
             {
                 var top = Box(img.transform, new Color(Text.r, Text.g, Text.b, 0.22f), "TopRule");
                 top.raycastTarget = false;
                 Pin(top.rectTransform, top: true, thickness: 1);
             }
             return img;
+        }
+
+        /// <summary>A shape's frame (border lines, shadow, gloss) over the whole of <paramref name="host"/>, outside its layout.</summary>
+        static Image Frame(Image host, Sprite sprite, Color colour, string name = "Frame")
+        {
+            var f = Box(host.transform, colour, name);
+            f.raycastTarget = false;
+            f.sprite = sprite;
+            f.type = Image.Type.Sliced;
+            f.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            Fill(f.rectTransform);
+            if (sprite == null) f.enabled = false;
+            return f;
         }
 
         public static void Clear(Transform t)
@@ -171,10 +229,15 @@ namespace RiseToGlory.Game
             if (onClick != null) btn.onClick.AddListener(() => onClick());
             Size(img, -1, height);
 
-            // Chalk line along the bottom of ghost buttons (hidden on primary ones).
-            var edge = Box(img.transform, new Color(Text.r, Text.g, Text.b, 0.16f), "Edge");
-            edge.raycastTarget = false;
-            Pin(edge.rectTransform, bottom: true, thickness: 1);
+            // Floodlit: a chalk line along the bottom of ghost buttons (hidden on primary ones). Other themes: the
+            // shape's frame, set by SetPrimary.
+            if (theme.shape == "cut")
+            {
+                var edge = Box(img.transform, new Color(Text.r, Text.g, Text.b, 0.16f), "Edge");
+                edge.raycastTarget = false;
+                Pin(edge.rectTransform, bottom: true, thickness: 1);
+            }
+            else Frame(img, null, Edge, "Edge");
 
             bool display = !label.Contains("\n") && StripTags(label).Length <= 40;
             var t = Label(img.transform, label, fontSize, ReadableOn(fill), FontStyles.Bold, TextAlignmentOptions.Center);
@@ -198,22 +261,31 @@ namespace RiseToGlory.Game
             var fill = primary ? ButtonPrimary : ghostColour ?? ButtonColor;
             if (!primary && fill == ButtonPrimary) fill = ButtonColor;
             img.color = fill;
-            img.sprite = primary ? Art.CutBoth() : null;
-            img.type = primary ? Image.Type.Sliced : Image.Type.Simple;
+            string shape = theme.shape;
+            img.sprite = primary ? Art.Primary(shape) : Art.Button(shape);
+            img.type = img.sprite != null ? Image.Type.Sliced : Image.Type.Simple;
             var edge = img.transform.Find("Edge");
-            if (edge != null) edge.gameObject.SetActive(!primary);
+            if (edge != null && shape == "cut") edge.gameObject.SetActive(!primary);
+            else if (edge != null && edge.TryGetComponent<Image>(out var frame))
+            {
+                frame.sprite = primary ? Art.Primary(shape, true) : Art.Button(shape, true);
+                frame.enabled = frame.sprite != null;
+                frame.color = primary && shape != "gloss" ? ReadableOn(fill) : Edge;
+            }
             var label = img.GetComponentInChildren<TextMeshProUGUI>();
             if (label != null) label.color = ReadableOn(fill);
         }
 
         static string StripTags(string s) => System.Text.RegularExpressions.Regex.Replace(s ?? "", "<[^>]*>", "");
 
-        /// <summary>Switch a label to the condensed display face, in capitals, auto-sizing down so it never overflows.</summary>
+        /// <summary>Switch a label to the theme's display face (Floodlit: condensed, in capitals), auto-sizing down so it never overflows.</summary>
         static void UseDisplay(TextMeshProUGUI t, float size)
         {
             if (Fonts.Display != null) t.font = Fonts.Display;
-            t.fontStyle = (t.fontStyle & ~FontStyles.Bold) | FontStyles.UpperCase;
-            t.characterSpacing = 1.5f;
+            t.fontStyle &= ~(FontStyles.Bold | FontStyles.UpperCase);
+            if (theme.displayUpper) t.fontStyle |= FontStyles.UpperCase;
+            t.characterSpacing = theme.displaySpacing;
+            size *= theme.displayScale;
             t.fontSize = size;
             t.enableAutoSizing = true;
             t.fontSizeMax = size;
@@ -252,7 +324,7 @@ namespace RiseToGlory.Game
             UseDisplay(t, size);
             if (bold && Fonts.DisplayBold != null) t.font = Fonts.DisplayBold;
             if (!upper) t.fontStyle &= ~FontStyles.UpperCase;
-            t.characterSpacing = upper ? 1.5f : 0.5f;
+            t.characterSpacing = upper ? theme.displaySpacing : 0.5f;
             return t;
         }
 
@@ -268,8 +340,8 @@ namespace RiseToGlory.Game
         /// <summary>The club's colour as a visible kit stripe on the night background, with a thin band of the second colour.</summary>
         public static Image KitStripe(Transform parent, ClubData club, float thickness = 6, bool vertical = false)
         {
-            string main = club != null ? ColourMath.StripeColour(club.primaryColour, club.secondaryColour) : Palette.ChalkDim;
-            string second = club != null ? ColourMath.StripeColour(club.secondaryColour, club.primaryColour) : main;
+            string main = club != null ? ColourMath.StripeColour(club.primaryColour, club.secondaryColour, theme.bg) : theme.muted;
+            string second = club != null ? ColourMath.StripeColour(club.secondaryColour, club.primaryColour, theme.bg) : main;
             var stripe = Box(parent, Hex(main), "KitStripe");
             stripe.raycastTarget = false;
             if (vertical) Size(stripe, thickness, -1); else Size(stripe, -1, thickness);
@@ -295,14 +367,18 @@ namespace RiseToGlory.Game
 
             var tabColour = cut ?? Accent;
             var tab = Box(row, tabColour, "Tab");
-            tab.sprite = Art.Cut();
-            tab.type = Image.Type.Sliced;
+            tab.sprite = Art.Tab(theme.shape);
+            tab.type = tab.sprite != null ? Image.Type.Sliced : Image.Type.Simple;
             tab.raycastTarget = false;
             var tabRow = Row(tab, 0, 0, TextAnchor.MiddleLeft);
-            tabRow.padding = new RectOffset(12, 26, 3, 3);
-            var label = Display(tab.transform, title, size, ReadableOn(tabColour));
+            // Floodlit's tab slants on the right; gloss tabs on both sides; programme and pixel tabs are square.
+            tabRow.padding = theme.shape == "cut" ? new RectOffset(12, 26, 3, 3)
+                : theme.shape == "gloss" ? new RectOffset(20, 20, 3, 3) : new RectOffset(10, 10, 4, 4);
+            // A programme heading sits between two rules on the page, so its title takes the tab colour itself.
+            var labelColour = theme.shape == "programme" ? tabColour : ReadableOn(tabColour);
+            var label = Display(tab.transform, title, size, labelColour);
             label.enableAutoSizing = false;
-            label.fontSize = size;
+            label.fontSize = size * theme.displayScale;
 
             if (!string.IsNullOrEmpty(sub))
                 Size(Label(row, sub, size * 0.85f, Muted), -1, -1, 1);

@@ -27,16 +27,25 @@ namespace RiseToGlory.Game
         Attributes custom;        // edited stats (secret mode), copied from the roll
         int customPotential;
 
-        public CreatePlayerScreen(int slot = 0, bool secret = false)
+        readonly string eraId;   // Classics era, or "" for the present day
+
+        public CreatePlayerScreen(int slot = 0, bool secret = false, string eraId = "")
         {
             this.slot = slot;
             this.secret = secret;
+            this.eraId = eraId ?? "";
         }
+
+        /// <summary>Nations you can be from: every nation today, or those that existed when the era starts.</summary>
+        System.Collections.Generic.List<string> NationNames => App.Db.Era != null
+            ? App.Db.NationsIn(StartYear()).Select(n => n.name).ToList()
+            : App.Db.Nations;
 
         static readonly Position[] Positions = (Position[])Enum.GetValues(typeof(Position));
 
         public override void Build(RectTransform root)
         {
+            App.UseEra(eraId);
             if (preview == null) Roll();
             if (look == null) look = PlayerLook.Random(seed);
 
@@ -45,7 +54,7 @@ namespace RiseToGlory.Game
 
             var header = Ui.Rect(page, "Header");
             Ui.Row(header, 20);
-            var title = Ui.Display(header, secret ? "Secret Career" : "New Career", 56, secret ? SecretsScreen.Colour : Ui.Accent, TextAlignmentOptions.Left, true, true);
+            var title = Ui.Display(header, secret ? "Secret Career" : App.Db.Era != null ? $"{App.Db.Era.name}, {App.Db.Era.startYear}" : "New Career", 56, secret ? SecretsScreen.Colour : Ui.Accent, TextAlignmentOptions.Left, true, true);
             Ui.Size(title, -1, -1, 1);
             Ui.Size(Ui.Button(header, "Back  (Esc)", Back, Ui.ButtonColor, 50, 20, null, Sound.Back), 200);
 
@@ -76,7 +85,8 @@ namespace RiseToGlory.Game
             var nationCol = Ui.Rect(twoCol, "Nation");
             Ui.Column(nationCol, 6);
             Ui.Label(nationCol, "Nationality", 18, Ui.Muted);
-            var nation = Ui.Dropdown(nationCol, App.Db.Nations, 50, App.Db.Nations.Select(n => Ui.FlagSprite(App.Db.FlagCode(n))).ToList());
+            var nations = NationNames;
+            var nation = Ui.Dropdown(nationCol, nations, 50, nations.Select(n => Ui.FlagSprite(App.Db.FlagCode(n))).ToList());
             nation.value = nationIndex;
             nation.onValueChanged.AddListener(i => { nationIndex = i; App.Show(this); });
 
@@ -108,7 +118,8 @@ namespace RiseToGlory.Game
             var ovr = Ui.Display(ovrCol, $"{Ratings.Overall(shown, position)}", 84, Ui.Accent, TextAlignmentOptions.Center, true, true);
             ovr.characterSpacing = -2;
             Ui.Display(ovrCol, position.ToString(), 22, Ui.Text, TextAlignmentOptions.Center, true, true);
-            Ui.Flag(top, Ui.FlagSprite(App.Db.FlagCode(App.Db.Nations.Count > 0 ? App.Db.Nations[Mathf.Clamp(nationIndex, 0, App.Db.Nations.Count - 1)] : null)), 40);
+            var names = NationNames;
+            Ui.Flag(top, Ui.FlagSprite(App.Db.FlagCode(names.Count > 0 ? names[Mathf.Clamp(nationIndex, 0, names.Count - 1)] : null)), 40);
             var info = Ui.Label(top,
                 $"<b>{(string.IsNullOrWhiteSpace(playerName) ? "Your player" : playerName)}</b>\n" +
                 $"<color={Ui.ColourTag(Ui.Muted)}>{Ratings.PositionName(position)} · age {age}</color>\n" +
@@ -216,6 +227,7 @@ namespace RiseToGlory.Game
         void Back()
         {
             if (secret) App.Show(new SecretsScreen());
+            else if (eraId != "") App.Show(new EraPickerScreen(slot, eraId));
             else App.ShowMainMenu();
         }
 
@@ -280,7 +292,8 @@ namespace RiseToGlory.Game
 
         void Roll(bool resetCustom = true)
         {
-            string nation = App.Db.Nations.Count > 0 ? App.Db.Nations[Mathf.Clamp(nationIndex, 0, App.Db.Nations.Count - 1)] : "England";
+            var names = NationNames;
+            string nation = names.Count > 0 ? names[Mathf.Clamp(nationIndex, 0, names.Count - 1)] : "England";
             preview = Career.RollPlayer(playerName, nation, position, age, seed);
             if (resetCustom || custom == null)
             {
@@ -303,6 +316,7 @@ namespace RiseToGlory.Game
 
         int StartYear()
         {
+            if (App.Db.Era != null) return App.Db.Era.startYear;
             var season = App.Db.TopLeague.league.season;
             return season != null && season.Length >= 4 && int.TryParse(season.Substring(0, 4), out var y) ? y : 2026;
         }

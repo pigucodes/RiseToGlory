@@ -127,6 +127,7 @@ namespace RiseToGlory.Game
             else if (kb.bKey.wasPressedThisFrame) current.OnRawKey("b");
             else if (kb.aKey.wasPressedThisFrame) current.OnRawKey("a");
             else if (kb.rKey.wasPressedThisFrame) current.OnRawKey("r");
+            else if (kb.cKey.wasPressedThisFrame) current.OnRawKey("c");
             if (current == null) return;
             if (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
             {

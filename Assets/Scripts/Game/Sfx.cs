@@ -57,7 +57,7 @@ namespace RiseToGlory.Game
             if (instance != null) return;
             instance = host.AddComponent<Sfx>();
             if (FindAnyObjectByType<AudioListener>() == null) host.AddComponent<AudioListener>();
-            instance.pool = new AudioSource[10];
+            instance.pool = new AudioSource[16];
             for (int i = 0; i < instance.pool.Length; i++)
             {
                 var src = host.AddComponent<AudioSource>();
@@ -135,14 +135,29 @@ namespace RiseToGlory.Game
             if (list.Count > 1 && lastVariant.TryGetValue(s, out var prev) && prev == idx) idx = (idx + 1 + rnd.Next(list.Count - 1)) % list.Count;
             lastVariant[s] = idx;
 
-            var src = pool[nextSource];
-            nextSource = (nextSource + 1) % pool.Length;
-            src.Stop();
+            var src = FreeSource();
             src.clip = list[idx];
             float pitchSpread = s == Sound.Goal || s == Sound.Chance || s == Sound.FullTime || s == Sound.Whistle ? 0.03f : 0.07f;
             src.pitch = 1f + (float)(rnd.NextDouble() * 2 - 1) * pitchSpread;
             src.volume = vol * BaseVolume(s) * volumeScale * (0.88f + (float)rnd.NextDouble() * 0.12f);
             if (delay > 0f) src.PlayDelayed(delay); else src.Play();
+        }
+
+        /// <summary>A source that isn't playing; failing that, the one nearest the end of its clip. Cutting a goal
+        /// roar off mid-wave (the old round robin did, when hovers came quickly) gives a hard click.</summary>
+        AudioSource FreeSource()
+        {
+            AudioSource best = null;
+            float bestLeft = float.MaxValue;
+            for (int i = 0; i < pool.Length; i++)
+            {
+                var src = pool[(nextSource + i) % pool.Length];
+                if (!src.isPlaying) { nextSource = (nextSource + i + 1) % pool.Length; return src; }
+                float left = src.clip == null ? 0 : src.clip.length - src.time;
+                if (left < bestLeft) { bestLeft = left; best = src; }
+            }
+            best.Stop();
+            return best;
         }
 
         static float BaseVolume(Sound s)
@@ -153,7 +168,7 @@ namespace RiseToGlory.Game
                 case Sound.Click: return 0.55f;
                 case Sound.Select: return 0.5f;
                 case Sound.Back: return 0.5f;
-                case Sound.Goal: return 0.75f;
+                case Sound.Goal: return 0.6f;
                 case Sound.Whistle: case Sound.FullTime: return 0.3f;
                 case Sound.Chance: return 0.38f;
                 default: return 0.65f;
@@ -179,8 +194,8 @@ namespace RiseToGlory.Game
             for (int i = 0; i < 3; i++) Add(Sound.Event, Notify(620f + i * 60f, r));
             for (int i = 0; i < 4; i++) Add(Sound.Goal, Crowd(2.6f + i * 0.3f, r));
             // Softer, lower, shorter whistles: the old ones were shrill when heard every week.
-            for (int i = 0; i < 3; i++) Add(Sound.Whistle, Whistle(new[] { 0.3f }, 2300f + i * 90f, r));
-            for (int i = 0; i < 2; i++) Add(Sound.FullTime, Whistle(new[] { 0.16f, 0.16f, 0.5f }, 2300f + i * 110f, r));
+            for (int i = 0; i < 3; i++) Add(Sound.Whistle, Whistle(new[] { 0.3f }, 1850f + i * 70f, r));
+            for (int i = 0; i < 2; i++) Add(Sound.FullTime, Whistle(new[] { 0.16f, 0.16f, 0.5f }, 1850f + i * 90f, r));
             for (int i = 0; i < 3; i++) Add(Sound.Bad, Thud(95f + i * 15f, r));
             for (int i = 0; i < 2; i++) Add(Sound.Fanfare, Fanfare(i == 0 ? 523.25f : 587.33f, r));
             for (int i = 0; i < 4; i++) Add(Sound.Chance, Crowd(1.0f + i * 0.18f, r));
@@ -320,9 +335,9 @@ namespace RiseToGlory.Game
                 lpA += 0.06f * (n - lpA);   // low rumble
                 lpB += 0.25f * (n - lpB);   // mid "voices"
                 lpC += 0.6f * (n - lpC);
-                float body = lpA * 2.2f + (lpB - lpA) * 1.4f + (lpC - lpB) * 0.35f;
+                float body = lpA * 2.2f + (lpB - lpA) * 1.4f + (lpC - lpB) * 0.12f;   // little hiss: it was harsh over the radio
                 float swell = 0.78f + 0.12f * Mathf.Sin(2 * Mathf.PI * m1 * t + p1) + 0.07f * Mathf.Sin(2 * Mathf.PI * m2 * t + p2) + 0.03f * Mathf.Sin(2 * Mathf.PI * m3 * t);
-                float env = Mathf.Clamp01(t / 0.18f) * (t < seconds * 0.45f ? 1f : Mathf.Exp(-(t - seconds * 0.45f) / (seconds * 0.22f)));
+                float env = Mathf.Clamp01(t / 0.35f) * (t < seconds * 0.45f ? 1f : Mathf.Exp(-(t - seconds * 0.45f) / (seconds * 0.22f)));
                 d[i] = body * swell * env;
             }
             return d;
@@ -342,7 +357,7 @@ namespace RiseToGlory.Game
                     float t = (i - s0) / (float)SR;
                     float trill = Mathf.Sin(2 * Mathf.PI * 30f * t) * 45f;
                     phase += 2 * Mathf.PI * (f + trill) / SR;
-                    float env = Mathf.Clamp01(t / 0.03f) * Mathf.Clamp01((len - t) / 0.06f);   // softer attack and tail
+                    float env = Mathf.Clamp01(t / 0.05f) * Mathf.Clamp01((len - t) / 0.08f);   // soft attack and tail, no crack
                     d[i] += (Mathf.Sin(phase) + 0.08f * Mathf.Sin(phase * 2f) + Noise(r) * 0.07f) * env;
                 }
                 start += len + gap;
@@ -360,7 +375,7 @@ namespace RiseToGlory.Game
                 phase += 2 * Mathf.PI * f * (1f - 0.4f * Mathf.Min(1f, t / 0.2f)) / SR;
                 float n = Noise(r);
                 lp += 0.1f * (n - lp);
-                d[i] = Mathf.Sin(phase) * Env(t, 0.003f, 0.12f) + lp * 0.6f * Env(t, 0.001f, 0.05f);
+                d[i] = Mathf.Sin(phase) * Env(t, 0.012f, 0.12f) + lp * 0.25f * Env(t, 0.006f, 0.05f);   // a soft thud, not a crack
             }
             return d;
         }

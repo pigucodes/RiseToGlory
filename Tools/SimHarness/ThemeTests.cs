@@ -29,6 +29,7 @@ static class ThemeTests
         CabinetReadsOnItsShelves(Path.Combine(root, "Assets", "Scripts", "Game", "TrophyCabinetScreen.cs"));
         NoHitchOnEraChoice(Path.Combine(root, "Assets", "Scripts", "Game"));
         SoundSets();
+        MatchSoundsAreSoft();
         Console.WriteLine(failures == 0 ? "ThemeTests: all passed" : $"ThemeTests: {failures} failure(s)");
         return failures == 0 ? 0 : 1;
     }
@@ -186,6 +187,29 @@ static class ThemeTests
 
     /// <summary>Every theme's sounds are real clips: not empty or silent, never clipping, not too long, the same every
     /// time, and each set sounds different from the others.</summary>
+    /// <summary>The match sounds come often and on top of the radio, so none may be shrill or start with a crack:
+    /// whistles sit at 2.2 kHz or lower, and goals, whistles and fanfares take at least 20 ms to reach half their peak.</summary>
+    static void MatchSoundsAreSoft()
+    {
+        const int sr = 44100;
+        foreach (var set in ThemeSounds.Sets)
+            foreach (var kind in new[] { ThemeSound.Whistle, ThemeSound.FullTime, ThemeSound.Goal, ThemeSound.Fanfare })
+            {
+                var d = ThemeSounds.Make(set, kind, 0, sr);
+                if (d == null) continue;
+                float peak = d.Max(Math.Abs);
+                int half = Array.FindIndex(d, x => Math.Abs(x) >= peak * 0.5f);
+                Check(half >= sr * 0.02, $"{set} {kind} reaches half its peak after {half * 1000.0 / sr:0.0} ms (needs 20 ms)");
+                if (kind == ThemeSound.Whistle || kind == ThemeSound.FullTime)
+                {
+                    int crossings = 0, n = Math.Min(d.Length, sr / 4);
+                    for (int i = 1; i < n; i++) if ((d[i - 1] < 0) != (d[i] < 0)) crossings++;
+                    double hz = crossings / 2.0 / (n / (double)sr);
+                    Check(hz <= 2200, $"{set} {kind} whistles at about {hz:0} Hz (2200 at most)");
+                }
+            }
+    }
+
     static void SoundSets()
     {
         const int sr = 44100;

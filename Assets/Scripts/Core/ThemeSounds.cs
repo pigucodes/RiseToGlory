@@ -70,8 +70,8 @@ namespace RiseToGlory.Core
             ThemeSound.Select => s.Key(190 * p),
             ThemeSound.Back => s.Mix(s.Key(150 * p), s.Delay(s.Key(140 * p), 0.07, 0.9)),
             ThemeSound.Confirm => s.Mix(s.Key(170 * p), s.Delay(s.Bell(2100 * p, 0.5), 0.03, 1)),
-            ThemeSound.Whistle => s.PeaWhistle(new[] { 0.45 }, 2600 * p),
-            ThemeSound.FullTime => s.PeaWhistle(new[] { 0.2, 0.2, 0.6 }, 2600 * p),
+            ThemeSound.Whistle => s.PeaWhistle(new[] { 0.45 }, 2000 * p),
+            ThemeSound.FullTime => s.PeaWhistle(new[] { 0.2, 0.2, 0.6 }, 2000 * p),
             ThemeSound.Goal => s.Mix(s.Crowd(3.2, 4000), s.Delay(s.Rattle(1.4, 1200 * p), 0.15, 0.6)),
             ThemeSound.Fanfare => s.Brass(new[] { 261.63, 329.63, 392.00, 523.25 }, p),
             _ => null,
@@ -85,7 +85,7 @@ namespace RiseToGlory.Core
             ThemeSound.Confirm => s.Square(new[] { 660 * p, 990 * p }, 0.07),
             ThemeSound.Back => s.Square(new[] { 660 * p, 440 * p }, 0.07),
             ThemeSound.Goal => s.Mix(s.Crowd(3.2, 1800), s.Delay(s.Horn(new[] { 233.08 * p, 277.18 * p }, 1.2), 0.1, 0.7)),
-            ThemeSound.Fanfare => s.Square(new[] { 523.25 * p, 659.25 * p, 783.99 * p, 1046.5 * p }, 0.1, hold: 0.5),
+            ThemeSound.Fanfare => s.FadeIn(s.Square(new[] { 523.25 * p, 659.25 * p, 783.99 * p, 1046.5 * p }, 0.1, hold: 0.5), 0.04),
             _ => null,
         };
 
@@ -97,7 +97,7 @@ namespace RiseToGlory.Core
             ThemeSound.Confirm => s.Mix(s.Swoosh(0.35, 600 * p, 3500 * p), s.Delay(s.Blip(1500 * p, 2200 * p, 0.12), 0.25, 0.8)),
             ThemeSound.Back => s.Swoosh(0.25, 4000 * p, 800 * p),
             ThemeSound.Goal => s.Mix(s.Crowd(3.2, 4000), s.Delay(s.Stab(new[] { 261.63, 311.13, 392.00, 523.25 }, p, 0.5), 0.05, 0.8)),
-            ThemeSound.Fanfare => s.StabRun(new[] { 261.63, 311.13, 392.00, 523.25 }, p),
+            ThemeSound.Fanfare => s.FadeIn(s.StabRun(new[] { 261.63, 311.13, 392.00, 523.25 }, p), 0.04),
             _ => null,
         };
 
@@ -182,6 +182,14 @@ namespace RiseToGlory.Core
                 for (int i = 0; i < d.Length; i++) d[i] = y += a * (d[i] - y);
             }
 
+            /// <summary>Ramp the start up over <paramref name="seconds"/> so a sound never opens with a crack.</summary>
+            public double[] FadeIn(double[] o, double seconds)
+            {
+                int n = Math.Min(o.Length, (int)(seconds * sr));
+                for (int i = 0; i < n; i++) o[i] *= i / (double)n;
+                return o;
+            }
+
             /// <summary>A page turned: a rustle of filtered noise that swells and fades.</summary>
             public double[] PageTurn(double seconds, double centre) =>
                 BandNoise(seconds, t => centre * (0.7 + 0.6 * t / seconds), 0.9, t => Math.Sin(Math.PI * t / seconds) * (0.6 + 0.4 * rnd.NextDouble()));
@@ -246,7 +254,7 @@ namespace RiseToGlory.Core
                     for (int i = from; i < to; i++)
                     {
                         double t = (i - from) / (double)sr;
-                        double fade = Math.Min(1, Math.Min(t / 0.015, (len - t) / 0.04));
+                        double fade = Math.Min(1, Math.Min(t / 0.05, (len - t) / 0.06));   // no crack at the start
                         double trill = 0.55 + 0.45 * Math.Sin(2 * Math.PI * 32 * t);
                         phase += 2 * Math.PI * freq * (1 + 0.01 * Math.Sin(2 * Math.PI * 32 * t)) / sr;
                         o[i] = Math.Sin(phase) * trill * fade + Noise() * 0.04 * fade;

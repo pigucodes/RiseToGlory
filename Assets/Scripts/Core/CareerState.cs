@@ -79,6 +79,14 @@ namespace RiseToGlory.Core
         public float AverageRating => appearances > 0 ? ratingSum / appearances : 0f;
     }
 
+    /// <summary>The player's international career so far.</summary>
+    [Serializable]
+    public class InternationalState
+    {
+        public int caps;
+        public int goals;
+    }
+
     [Serializable]
     public class SeasonRecord
     {
@@ -199,6 +207,7 @@ namespace RiseToGlory.Core
         public string summary;
         public List<TickEvent> ticks = new List<TickEvent>();
         public int leagueRound = -1;   // league round played this week, -1 for cup ties
+        public bool international;     // for the player's national team
         public int onMinute, offMinute;
     }
 
@@ -243,6 +252,7 @@ namespace RiseToGlory.Core
         public string lastEventResult;
 
         public TrainingReport lastTraining = new TrainingReport();
+        public InternationalState international = new InternationalState();
         public List<string> agentAsked = new List<string>();   // clubs the agent approached this season
         public string agentTargetId;                            // club the agent agreed a summer move with
         public string lastFocusId;             // last training focus that wasn't rest or rehab (season sim repeats it)

@@ -128,11 +128,12 @@ namespace RiseToGlory.Core
 
         public ClubData Club => Db.Club(S.clubId);
 
-        public string ClubName(string id) => Db.Club(id)?.shortName ?? id;
+        public string ClubName(string id) => NationTeams.IsNation(id) ? NationOf(id)?.name ?? id : Db.Club(id)?.shortName ?? id;
 
         public string TeamName(string id)
         {
             var name = ClubName(id);
+            if (NationTeams.IsNation(id)) return name;
             if (S.competitionKey == "youth") return name + " U18";
             if (S.competitionKey == "reserve") return name + " U21";
             return name;
@@ -156,6 +157,7 @@ namespace RiseToGlory.Core
         /// <summary>Team quality in the current competition, on the same scale as player overall.</summary>
         public float TeamLevel(string clubId)
         {
+            if (NationTeams.IsNation(clubId)) return NationOf(clubId)?.strength ?? 60f;
             var c = Db.Club(clubId);
             if (c == null) return 60f;
             switch (S.competitionKey)
@@ -456,15 +458,16 @@ namespace RiseToGlory.Core
         }
 
         /// <summary>Plays the player's own match. Fills the report and returns the score.</summary>
-        void PlayOwnMatch(string homeId, string awayId, MatchReport report, out int homeGoals, out int awayGoals)
+        void PlayOwnMatch(string homeId, string awayId, MatchReport report, out int homeGoals, out int awayGoals, string mySide = null)
         {
             var p = S.player;
             int ovr = Overall;
-            bool home = homeId == S.clubId;
+            mySide = mySide ?? S.clubId;
+            bool home = homeId == mySide;
             report.homeId = homeId;
             report.awayId = awayId;
             report.playerIsHome = home;
-            float myLevel = TeamLevel(S.clubId);
+            float myLevel = TeamLevel(mySide);
 
             // ---- Selection ----
             int minutes = 0, onMinute = 0, offMinute = 0;
@@ -520,7 +523,7 @@ namespace RiseToGlory.Core
             float quality = Math.Max(0.4f, Math.Min(1.45f, 1f + (ovr - myLevel) * 0.04f));
             var events = new List<KeyValuePair<int, string>>();
             var goalLog = new List<GoalMoment>();
-            string mine = TeamName(S.clubId);
+            string mine = TeamName(mySide);
             string opp = TeamName(home ? awayId : homeId);
 
             for (int i = 0; i < forGoals; i++)
@@ -597,7 +600,13 @@ namespace RiseToGlory.Core
         {
             var p = S.player;
             var st = S.season;
-            if (m.minutes > 0)
+            if (m.minutes > 0 && m.international)
+            {
+                // Caps and international goals; club season stats are left alone
+                Intl.caps++;
+                Intl.goals += m.goals;
+            }
+            else if (m.minutes > 0)
             {
                 st.appearances++;
                 if (m.selection == Selection.Starter) st.starts++;
@@ -608,6 +617,9 @@ namespace RiseToGlory.Core
                 st.ratingSum += m.rating;
                 if (m.manOfTheMatch) st.motm++;
                 if (m.selection == Selection.Starter && against == 0 && Ratings.IsDefensive(p.position)) st.cleanSheets++;
+            }
+            if (m.minutes > 0)
+            {
 
                 p.form = p.form * 0.65f + m.rating * 0.35f;
                 int morale = 1;
@@ -617,7 +629,7 @@ namespace RiseToGlory.Core
                 p.morale = Clamp(p.morale + morale, 0, 100);
                 p.fitness = Clamp(p.fitness - (int)Math.Round(20.0 * m.minutes / 90.0), 0, 100);
 
-                double w = CompetitionWeight() * weightMultiplier;
+                double w = (m.international ? 1.0 : CompetitionWeight()) * weightMultiplier;
                 double repDelta = (m.rating - 6.6) * w + m.goals * 0.3 * w;
                 p.reputation = Clamp(p.reputation + ProbRound(repDelta), 0, 100);
 

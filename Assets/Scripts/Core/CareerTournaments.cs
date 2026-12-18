@@ -113,6 +113,7 @@ namespace RiseToGlory.Core
             {
                 FinishTournament(tour);
                 BeginNextSeason();
+                S.lastMatch = report;   // the new season clears it; keep the game that ended the tournament for the ticker
             }
             else S.phase = Phase.Match;
         }

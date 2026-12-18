@@ -44,6 +44,8 @@ static partial class InternationalTests
             $"after the tournament the 2030 season starts (year {c.S.seasonYear}, week {c.S.week}, phase {c.S.phase})");
         Check(c.S.international.caps >= caps + 3, $"three or more tournament caps ({caps} -> {c.S.international.caps})");
         Check(!string.IsNullOrEmpty(c.S.tournament.winner), "the tournament has a winner");
+        Check(c.S.lastMatch.valid && c.S.lastMatch.international && c.S.lastMatch.competition == "FIFA World Cup",
+            $"the game that ended the tournament is the last match shown (valid {c.S.lastMatch.valid}, international {c.S.lastMatch.international})");
 
         // 2. Winning it is rare but possible
         int wins = 0;

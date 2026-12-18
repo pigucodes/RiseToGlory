@@ -43,6 +43,8 @@ namespace RiseToGlory.Core
                 for (int r = 0; r < S.rounds; r++) S.calendar.Add(new CalendarSlot { leagueRound = r });
             }
             S.saveVersion = 2;
+            if (S.eraId == null) S.eraId = "";
+            Db.ApplyEraYear(S.seasonYear);   // era levels are kept in the data, not the save
         }
 
         // =====================================================================
@@ -102,9 +104,12 @@ namespace RiseToGlory.Core
                 seasonYear = seasonYear,
                 clubId = academyClubId,
                 academyLeagueId = db.InitialLeagueOf(academyClubId),
+                eraId = db.Era?.id ?? "",
+                snapshot = db.SnapshotOf(seasonYear),
             };
+            db.ApplyEraYear(seasonYear);
             foreach (var l in db.Leagues)
-                s.leagues.Add(new LeagueMembership { leagueId = l.league.id, clubIds = l.clubs.Select(c => c.id).ToList() });
+                s.leagues.Add(new LeagueMembership { leagueId = l.league.id, clubIds = db.MembersAt(l.league.id, seasonYear) });
 
             s.contract = new Contract
             {
@@ -116,6 +121,8 @@ namespace RiseToGlory.Core
             };
 
             var career = new Career(db, s);
+            s.contract.wage = career.ScaleWage(s.contract.wage);
+            foreach (var h in db.Era?.headlines.Where(h => h.year == seasonYear) ?? Enumerable.Empty<Headline>()) career.AddNews(h.text);
             career.SetupSeason();
             career.AddNews($"{player.name} joins the {db.Club(academyClubId).name} academy on a scholarship.");
             return career;
@@ -1003,6 +1010,7 @@ namespace RiseToGlory.Core
         void BeginNextSeason()
         {
             S.seasonYear++;
+            EnterSeasonYear();
             SetupSeason();
             AddNews($"The {SeasonLabel} season begins. {TeamName(S.clubId)} play in the {S.competitionName}.");
         }
@@ -1073,7 +1081,7 @@ namespace RiseToGlory.Core
                 S.cups.Add(new CupRun
                 {
                     cupId = def.id,
-                    name = def.name,
+                    name = def.NameIn(S.seasonYear),
                     alive = entrants,
                     totalRounds = rounds,
                     playerClubEntered = S.status == CareerStatus.Professional && entrants.Contains(S.clubId),
@@ -1247,6 +1255,7 @@ namespace RiseToGlory.Core
             if (S.status != CareerStatus.Professional) return;
             var p = S.player;
             var st = S.season;
+            bool ballonDorEligible = BallonDorEligible();
             var league = Db.LeagueInfo(S.competitionKey);
             if (league != null && rng.Chance(SeasonAwards.GoldenBootChance(st.leagueGoals, S.fixtures.Count > 0 ? S.fixtures.Max(f => f.round) + 1 : S.rounds)))
             {
@@ -1268,7 +1277,7 @@ namespace RiseToGlory.Core
                 wonWorldCup = S.trophies.Any(t => t.kind == "international" && t.seasonYear == S.seasonYear - 1 && t.icon == "WorldCup"),
                 wonContinental = S.trophies.Any(t => t.kind == "international" && t.seasonYear == S.seasonYear - 1 && t.icon != "WorldCup"),
             };
-            if (rng.Chance(SeasonAwards.BallonDorChance(inputs)))
+            if (ballonDorEligible && rng.Chance(SeasonAwards.BallonDorChance(inputs)))
             {
                 AwardTrophy(SeasonAwards.BallonDor, "award", "BallonDor");
                 p.reputation = Clamp(p.reputation + 5, 0, 100);
@@ -1294,8 +1303,9 @@ namespace RiseToGlory.Core
             list.Add(new KeyValuePair<string, string>(SeasonAwards.GoldenBoot, "GoldenBoot"));
             list.Add(new KeyValuePair<string, string>(SeasonAwards.BallonDor, "BallonDor"));
             var conf = NationOf(MyNationTeam)?.confederation;
-            foreach (var t in Db.Tournaments.Where(t => t.id == "world-cup" || (conf != null && t.confederations.Contains(conf))))
-                list.Add(new KeyValuePair<string, string>(t.name, string.IsNullOrEmpty(t.trophy) ? "Medal" : t.trophy));
+            foreach (var t in Db.Tournaments.Where(t => t.trophy == "WorldCup" || t.id == "world-cup" || (conf != null && t.confederations.Contains(conf))))
+                if (!list.Any(x => x.Key == t.name))
+                    list.Add(new KeyValuePair<string, string>(t.name, string.IsNullOrEmpty(t.trophy) ? "Medal" : t.trophy));
             return list;
         }
 
@@ -1485,6 +1495,8 @@ namespace RiseToGlory.Core
             if (e.maxMorale > 0 && p.morale > e.maxMorale) return false;
             if (e.minForm > 0 && p.form < e.minForm) return false;
             if (e.maxForm > 0 && p.form > e.maxForm) return false;
+            if (e.minYear > 0 && S.seasonYear < e.minYear) return false;
+            if (e.maxYear > 0 && S.seasonYear > e.maxYear) return false;
             return true;
         }
 
@@ -1510,7 +1522,7 @@ namespace RiseToGlory.Core
         Offer MakeDevOffer(string clubId, OfferType type)
         {
             var c = Db.Club(clubId);
-            int wage = 400 + Math.Max(0, Overall - 50) * 60;
+            int wage = ScaleWage(400 + Math.Max(0, Overall - 50) * 60);
             int years = Math.Max(1, 21 - S.player.age);
             return new Offer
             {
@@ -1531,7 +1543,7 @@ namespace RiseToGlory.Core
             var p = S.player;
             bool scholar = p.age <= 17;
             int years = scholar ? Math.Max(1, 18 - p.age) : Math.Max(1, 21 - p.age);
-            int wage = scholar ? 150 : 400 + Math.Max(0, Overall - 50) * 60;
+            int wage = ScaleWage(scholar ? 150 : 400 + Math.Max(0, Overall - 50) * 60);
             return new Offer
             {
                 type = OfferType.AcademyMove,
@@ -1551,7 +1563,7 @@ namespace RiseToGlory.Core
             var c = Db.Club(clubId);
             float mult = Db.LeagueInfo(MembershipOfClub(clubId)?.leagueId ?? Db.InitialLeagueOf(clubId))?.wageMultiplier ?? 0f;
             int w = ProWage(Overall, c?.reputation ?? 50);
-            return mult > 0 && Math.Abs(mult - 1f) > 0.001f ? (int)(Math.Round(w * mult / 50.0) * 50) : w;
+            return ScaleWage(mult > 0 && Math.Abs(mult - 1f) > 0.001f ? (int)(Math.Round(w * mult / 50.0) * 50) : w);
         }
 
         public static int ProWage(int ovr, int reputation)

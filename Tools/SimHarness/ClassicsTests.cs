@@ -67,7 +67,7 @@ static partial class ClassicsTests
         {
             cups = new List<CupDef>
             {
-                new CupDef { id = "ec", name = "European Cup", trophy = "UCL", leagueIds = new List<string>(), qualifiers = new List<CupQualifier> { new CupQualifier { leagueId = "l1", spots = 1 } },
+                new CupDef { id = "ec", name = "European Cup", trophy = "UCL", leagueIds = new List<string>(), qualifiers = new List<CupQualifier> { new CupQualifier { leagueId = "l1", spots = 1 }, new CupQualifier { leagueId = "l2", spots = 1 } },
                     names = new List<CupName> { new CupName { from = 1992, name = "Champions League" } } },
             },
         };

@@ -25,7 +25,7 @@ namespace RiseToGlory.Core
             get
             {
                 var n = Db.NationByName(S.player.nation);
-                return n == null ? null : NationTeams.Id(n.code);
+                return n == null || !n.ExistsIn(S.seasonYear) ? null : NationTeams.Id(n.code);
             }
         }
 

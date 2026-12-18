@@ -8,6 +8,143 @@ static partial class ClassicsTests
     static void EngineTests()
     {
         DecadeLookups();
+        ModernUnchanged();
+        SnapshotSteps();
+        DissolvedNation();
+        EraEventsCupsMoneyAwards();
+    }
+
+    internal static Career MiniCareer(int year, string club = "a", string nation = "England", uint seed = 7)
+    {
+        var db = MiniEra();
+        var p = Career.RollPlayer("Classic", nation, Position.ST, 16, seed);
+        return Career.StartNew(db, p, club, year, seed);
+    }
+
+    static string Json(object o) => System.Text.Json.JsonSerializer.Serialize(o, new System.Text.Json.JsonSerializerOptions { IncludeFields = true });
+
+    /// <summary>Review focus 1: a present-day career is untouched by the era machinery.</summary>
+    static void ModernUnchanged()
+    {
+        var db = Program.LoadDb(Program.DataDir);
+        var c = Career.StartNew(db, Career.RollPlayer("Modern", "England", Position.CM, 16, 3), "AVL", 2026, 3);
+        Check(c.S.eraId == "" && c.S.snapshot == 0, "modern career: no era id, no snapshot");
+        Check(c.WageScale == 1f && c.FeeScale == 1f, "modern career: money scale 1");
+        Check(c.BallonDorEligible(), "modern career: anyone can win the Ballon d'Or");
+        Check(c.S.contract.wage == 150, "modern scholarship wage unchanged (150), got " + c.S.contract.wage);
+        foreach (var l in db.Leagues)
+            Check(c.S.leagues.First(m => m.leagueId == l.league.id).clubIds.SequenceEqual(l.clubs.Select(x => x.id)), "modern memberships are every club: " + l.league.id);
+        c.SimulateRestOfSeason();
+        string before = Json(c.S);
+        c.EnterSeasonYear();
+        Check(Json(c.S) == before, "modern: entering a season year changes nothing");
+    }
+
+    static void SnapshotSteps()
+    {
+        var c = MiniCareer(1958);
+        Check(c.S.eraId == "mini" && c.S.snapshot == 1950, "era career records its era and snapshot");
+        Check(c.Db.Club("a").strength == 80, "1958: club a at its 1950s level");
+        Check(c.S.leagues.First(m => m.leagueId == "l1").clubIds.SequenceEqual(new[] { "a", "b", "c", "d" }), "1958: l1 starts with its 1950s clubs");
+
+        // Review focus 3: the player's club (a) isn't in the 1960s list but stays in its league.
+        c.S.seasonYear = 1960;
+        c.EnterSeasonYear();
+        var l1 = c.S.leagues.First(m => m.leagueId == "l1").clubIds;
+        Check(c.Db.Club("a").strength == 70 && c.S.snapshot == 1960, "1960: snapshot applied");
+        Check(l1.Contains("a") && l1.Contains("e") && l1.Contains("b"), "1960: the player's club stays, e joins: " + string.Join(",", l1));
+        var all = c.S.leagues.SelectMany(m => m.clubIds).ToList();
+        Check(all.Count == all.Distinct().Count(), "no club in two leagues");
+        Check(c.S.news.Any(n => n.Contains("A new decade dawns.")), "1960 headline posted");
+
+        // Loading the save re-applies the year (a fresh database starts at base values).
+        var copy = System.Text.Json.JsonSerializer.Deserialize<CareerState>(Json(c.S), new System.Text.Json.JsonSerializerOptions { IncludeFields = true });
+        var loaded = new Career(MiniEra(), copy);
+        Check(loaded.Db.Club("a").strength == 70, "a loaded 1960 save sees 1960s strengths");
+    }
+
+    /// <summary>Review focus 4: a nation dissolves mid-career.</summary>
+    static void DissolvedNation()
+    {
+        var c = MiniCareer(1989, "a", "Old Land");
+        c.S.international.caps = 5;
+        c.S.international.goals = 2;
+        c.S.seasonYear = 1990;
+        c.EnterSeasonYear();
+        Check(c.S.player.nation == "Old Land", "1990: still Old Land");
+        c.S.seasonYear = 1991;
+        c.EnterSeasonYear();
+        Check(c.S.player.nation == "New Land", "1991: now New Land, got " + c.S.player.nation);
+        Check(c.S.international.caps == 5 && c.S.international.goals == 2, "caps and goals carry over");
+        Check(c.S.news.Any(n => n.Contains("Old Land") && n.Contains("New Land")), "news names both nations");
+        bool threw = false;
+        try { var _ = c.CalledUp; var __ = c.InternationalStatus; } catch { threw = true; }
+        Check(!threw, "call-up check doesn't throw after the switch");
+        c.S.seasonYear = 1992;
+        c.EnterSeasonYear();
+        Check(c.S.news.Count(n => n.Contains("Old Land") && n.Contains("New Land")) == 1, "the switch happens once");
+
+        // A dissolved nation with no successor has no national team.
+        var d = MiniCareer(1989, "a", "Old Land");
+        d.Db.NationByName("Old Land").successor = "";
+        d.S.seasonYear = 1991;
+        d.EnterSeasonYear();
+        Check(d.MyNationTeam == null && !d.CalledUp, "no successor: no national team, no call-up");
+
+        // Played through the 1990 summer: the season after starts with the new nation.
+        var e = MiniCareer(1989, "a", "Old Land", 21);
+        PlayToYear(e, 1991);
+        Check(e.S.player.nation == "New Land", "after the 1990 summer the player plays for New Land, got " + e.S.player.nation);
+    }
+
+    /// <summary>Plays whole seasons (staying put where possible) until the season starting in `year`.</summary>
+    internal static void PlayToYear(Career c, int year)
+    {
+        int guard = 0;
+        while (c.S.seasonYear < year && c.S.status != CareerStatus.Retired && guard++ < 200)
+        {
+            c.SimulateRestOfSeason();
+            if (c.S.phase != Phase.SeasonReview) continue;
+            if (c.StayPut()) continue;
+            int pick = c.S.offers.FindIndex(o => o.type != OfferType.Retire);
+            c.AcceptOffer(pick >= 0 ? pick : 0);
+        }
+    }
+
+    static void EraEventsCupsMoneyAwards()
+    {
+        // Events: a 2006+ event never happens in 1958, even with 1000x the weight.
+        var c = MiniCareer(1958);
+        PlayToYear(c, 1960);
+        Check(!c.S.recentEventIds.Contains("modern"), "a 2006+ event never happens in the 1950s");
+        Check(c.S.recentEventIds.Contains("always"), "events still happen in the 1950s");
+
+        Check(MiniCareer(1991).S.cups.First(r => r.cupId == "ec").name == "European Cup", "1991: European Cup");
+        Check(MiniCareer(1992).S.cups.First(r => r.cupId == "ec").name == "Champions League", "1992: Champions League");
+
+        // Money: 1960 wages at 1% of today's, fees at 0.2%.
+        var m = MiniCareer(1960);
+        int modernWage = Career.ProWage(m.Overall, m.Db.Club("b").reputation);
+        int w = m.WageAt("b");
+        Check(w >= 1 && w <= modernWage * 0.011 + 5, $"1960 wage scaled: {w} vs today's {modernWage}");
+        Check(m.S.contract.wage >= 1 && m.S.contract.wage <= 5, "1960 scholarship wage about £1-2, got " + m.S.contract.wage);
+        Check(m.MarketValue > 0 && m.MarketValue <= 1_000_000, "1960 market value under £1M: " + m.MarketValue);
+        Check(m.ClubBudget(m.Db.Club("a")) <= 25e6 * Math.Pow(1.2, 5) * 0.002 + 1, "1960 club budget scaled: " + m.ClubBudget(m.Db.Club("a")));
+
+        // Ballon d'Or eligibility.
+        var b = MiniCareer(1960, "a", "Brazil");
+        Check(!b.BallonDorEligible(), "1960: a Brazilian can't win the Ballon d'Or");
+        b.S.seasonYear = 1996;
+        Check(b.BallonDorEligible(), "1996: a Brazilian at an English club can");
+        b.S.clubId = "f";
+        Check(!b.BallonDorEligible(), "1996: a Brazilian at a Brazilian club can't");
+        b.S.seasonYear = 2010;
+        Check(b.BallonDorEligible(), "2010: anyone can");
+        var eng = MiniCareer(1960, "a", "England");
+        Check(eng.BallonDorEligible(), "1960: an Englishman can");
+
+        // Two World Cup formats show as one trophy.
+        Check(eng.WinnableTrophies().Count(t => t.Key == "World Cup") == 1, "World Cup listed once in the cabinet");
     }
 
     static void DecadeLookups()

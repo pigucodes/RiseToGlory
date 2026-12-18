@@ -263,6 +263,9 @@ namespace RiseToGlory.Core
         public Phase phase;
 
         public int seasonYear;
+        public string eraId = "";              // Classics era (Resources/Data/Eras/<id>), empty for the present day
+        public int snapshot;                   // first year of the era decade whose line-ups are in use (0 = present day)
+        public string legendName = "";         // the real great this career started as, if any
         public int week;                       // index of the next round to be played
         public string clubId;                  // club the player currently plays for
         public string parentClubId;            // set while on loan

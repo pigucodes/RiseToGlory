@@ -50,6 +50,7 @@ namespace RiseToGlory.Core
             foreach (var q in quotas)
             {
                 var pool = Db.NationList
+                    .Where(n => n.ExistsIn(S.seasonYear + 1))   // the summer after this season
                     .Where(n => q.Key == null ? def.confederations.Contains(n.confederation) : n.confederation == q.Key)
                     .Select(n => new KeyValuePair<NationData, double>(n, n.strength + rng.Normal() * 3.0))
                     .ToList();

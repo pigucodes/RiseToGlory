@@ -43,7 +43,7 @@ namespace RiseToGlory.Core
                     int yearsLeft = S.contract.endYear - S.seasonYear + 1;
                     v *= yearsLeft <= 1 ? 0.6 : yearsLeft == 2 ? 0.85 : 1.0;
                 }
-                return RoundFee(v);
+                return RoundFee(v * FeeScale);
             }
         }
 
@@ -89,7 +89,7 @@ namespace RiseToGlory.Core
         {
             float mult = Db.LeagueInfo(MembershipOfClub(c.id)?.leagueId ?? Db.InitialLeagueOf(c.id))?.wageMultiplier ?? 0f;
             // Strength 88 (the very top) about £267M, 80 about £62M, 70 about £10M, 60 about £1.6M.
-            return (long)(25e6 * Math.Pow(1.2, c.strength - 75) * (mult > 1f ? mult : 1f));
+            return (long)(25e6 * Math.Pow(1.2, c.strength - 75) * (mult > 1f ? mult : 1f) * FeeScale);
         }
 
         // ---------------------------------------------------------------------

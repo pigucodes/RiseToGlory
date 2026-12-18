@@ -240,6 +240,14 @@ namespace RiseToGlory.Game
                 $"{C.ClubName(k.clubId)}  ·  {k.kind}\n" +
                 $"<color={Ui.ColourTag(Ui.Muted)}>{k.role}  ·  £{k.wage:N0}/wk  ·  until {k.endYear + 1}</color>\n" +
                 $"Value  <b><color={Ui.ColourTag(Ui.Accent)}>{Career.FormatMoney(C.MarketValue)}</color></b>", 19);
+
+            var rival = C.Rival;
+            if (rival != null)
+            {
+                var line = Ui.Label(card.transform, $"Rival  <b>{rival.name}</b>  <color={Ui.ColourTag(C.Overall >= rival.ovr ? Ui.Good : Ui.Warn)}>{rival.ovr}</color>" +
+                    $"  <color={Ui.ColourTag(Ui.Muted)}>{rival.pos}, {rival.AgeIn(S.seasonYear)}</color>", 19);
+                line.gameObject.AddComponent<Tooltip>().text = "The teammate you're competing with for a starting place. Out-rate him and in good form, the shirt is yours.";
+            }
         }
 
         // So the overall counts up when it has changed since the hub was last shown (same career only).
@@ -293,6 +301,9 @@ namespace RiseToGlory.Game
                 Ui.Size(actions, -1, 46);
                 SimSeasonButton(actions);
                 if (!InTournament) AgentButton(actions);   // the agent works the transfer window, not the tournament
+                if (C.People != null && !InTournament)
+                    Ui.Size(Ui.Button(actions, "Squad  (Q)", () => App.Show(new SquadScreen()), Ui.ButtonColor, 46, 18,
+                        "Your teammates, your rival for the shirt, and every club's real players.", Sound.Select), 0, 46, 1);
             }
         }
 
@@ -308,6 +319,7 @@ namespace RiseToGlory.Game
         {
             if (key == "a" && S.phase != Phase.Retired && !InTournament) App.Show(new AgentScreen());
             if (key == "r") App.Show(new RecordsScreen());
+            if (key == "q" && C.People != null && !InTournament) App.Show(new SquadScreen());
         }
 
         /// <summary>Plays out the rest of the season in one go and stops at the season review.</summary>

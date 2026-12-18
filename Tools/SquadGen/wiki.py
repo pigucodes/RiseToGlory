@@ -17,6 +17,8 @@ def get(url, params, cache, name):
         try:
             req = urllib.request.Request(q, headers={"User-Agent": UA})
             data = json.load(urllib.request.urlopen(req, timeout=30))
+            if isinstance(data, dict) and "error" in data and data["error"].get("code") in ("ratelimited", "maxlag", "internal_api_error_DBQueryTimeoutError"):
+                raise RuntimeError(data["error"].get("code"))   # don't cache a "slow down"
             json.dump(data, open(path, "w", encoding="utf-8"))
             time.sleep(1.5)   # stay well under Wikimedia's rate limits
             return data

@@ -2,6 +2,16 @@
   "stage": "Pre-alpha testing",
   "versions": [
     {
+      "version": "0.9.0",
+      "date": "2026-12-18",
+      "title": "Records and legacy",
+      "changes": [
+        "Career records (R on the hub): senior games, goals, assists, caps, trophies, hat-tricks and peak overall, every club you've played for, and your best seasons.",
+        "Milestones: your debut, first goal, 100 games, 100 goals, international debut, 50 caps, first hat-trick, first trophy and more, each in the news and kept in your records.",
+        "Legacy rating (1-99): your career scored against 40 real greats, from Messi, Pelé and Ronaldo to Maldini, Buffon and Gerrard, on the same numbers. See where you rank and whose career yours looks most like, live during your career and as the verdict when you retire."
+      ]
+    },
+    {
       "version": "0.8.0",
       "date": "2026-12-18",
       "title": "International football",

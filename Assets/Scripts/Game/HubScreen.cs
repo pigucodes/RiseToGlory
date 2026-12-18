@@ -282,6 +282,7 @@ namespace RiseToGlory.Game
         public override void OnRawKey(string key)
         {
             if (key == "a" && S.phase != Phase.Retired && !InTournament) App.Show(new AgentScreen());
+            if (key == "r") App.Show(new RecordsScreen());
         }
 
         /// <summary>Plays out the rest of the season in one go and stops at the season review.</summary>
@@ -541,11 +542,32 @@ namespace RiseToGlory.Game
             Ui.Label(main, $"{apps} appearances  ·  {goals} goals  ·  {assists} assists  ·  peak overall {peak}", 24, Ui.Accent, FontStyles.Bold);
             var intl = S.international ?? new InternationalState();
             Ui.Label(main, intl.caps > 0 ? $"{p.nation}: {intl.caps} caps  ·  {intl.goals} international goals" : $"Never capped by {p.nation}.", 21, Ui.Text);
+            LegacyPanel(main);
             var senior = S.trophies.Where(t => t.kind != "youth").ToList();
             Ui.Label(main, senior.Count == 0 ? "No senior trophies." : "Trophies: " + string.Join(", ", senior.GroupBy(t => t.name).Select(g => g.Count() > 1 ? $"{g.Key} x{g.Count()}" : g.Key)), 20, Ui.Text);
             HistoryTable(main);
+            Ui.Button(main, "Career records and legacy  (R)", () => App.Show(new RecordsScreen()), Ui.ButtonColor, 56, 22, null, Sound.Select);
             Ui.Button(main, "Trophy cabinet  (T)", App.ShowTrophies, Ui.ButtonColor, 56, 22, null, Sound.Select);
             Ui.Button(main, "Main menu", () => { App.SaveNow(); App.ShowMainMenu(); }, Ui.ButtonColor, 56, 22, null, Sound.Back);
+        }
+
+        /// <summary>The legacy verdict: rating, title and where the career sits among the real greats.</summary>
+        void LegacyPanel(Transform main)
+        {
+            var st = C.LegacyStanding();
+            var box = Ui.Panel(main, "Legacy", Ui.Panel2, 4, 16);
+            var row = Ui.Rect(box.transform, "Row");
+            Ui.Row(row, 16, 0, TextAnchor.MiddleLeft);
+            Ui.Size(row, -1, 84);
+            Ui.Size(Ui.Display(row, $"{st.rating}", 76, Ui.Accent, TextAlignmentOptions.Center, true, true), 120, 84);
+            var col = Ui.Rect(row, "Words");
+            Ui.Column(col, 2, 0, TextAnchor.MiddleLeft);
+            Ui.Size(col, -1, -1, 1);
+            Ui.Display(col, $"Legacy: {Legacy.Title(st.rating)}", 30, Ui.Text, TextAlignmentOptions.Left, true, true);
+            string where = st.rank == 1 ? $"Above all {st.of} greats in the records."
+                : st.above != null && st.below != null ? $"{Career.Ordinal(st.rank)} of {st.of} greats: between {st.above.name} and {st.below.name}."
+                : $"{Career.Ordinal(st.rank)} of {st.of} greats, just behind {st.above?.name}.";
+            Ui.Label(col, where + (st.mostLike != null ? $"  Most like {st.mostLike.name}." : ""), 19, Ui.Muted);
         }
 
         void HistoryTable(Transform parent)
@@ -606,6 +628,10 @@ namespace RiseToGlory.Game
                 Section(panel.transform, $"Trophies ({S.trophies.Count})");
                 Ui.Label(panel.transform, string.Join(", ", S.trophies.GroupBy(t => t.name).Select(g => g.Count() > 1 ? $"{g.Key} x{g.Count()}" : g.Key)), 16, Ui.Accent);
             }
+
+            if (S.phase != Phase.Retired)
+                Ui.Button(panel.transform, $"Career records  ·  legacy {C.LegacyRating}  (R)", () => App.Show(new RecordsScreen()), Ui.ButtonColor, 44, 18,
+                    "Your totals, clubs, milestones, and a legacy rating that ranks your career against real greats.", Sound.Select);
 
             if (S.history.Count > 0 && S.phase != Phase.Retired)
             {

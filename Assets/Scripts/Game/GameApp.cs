@@ -16,7 +16,7 @@ namespace RiseToGlory.Game
         public virtual bool OnContinue() => false;
         /// <summary>Number keys 1-9. Return true if it did something.</summary>
         public virtual bool OnNumber(int n) => false;
-        /// <summary>Arrow keys, B and A as "up", "down", "left", "right", "b", "a" (for the Konami code).</summary>
+        /// <summary>Arrow keys, B, A and R as "up", "down", "left", "right", "b", "a" (the Konami code), "r" (career records).</summary>
         public virtual void OnRawKey(string key) { }
         /// <summary>Esc. Return true if it did something.</summary>
         public virtual bool OnBack() => false;
@@ -113,6 +113,7 @@ namespace RiseToGlory.Game
             else if (kb.rightArrowKey.wasPressedThisFrame) current.OnRawKey("right");
             else if (kb.bKey.wasPressedThisFrame) current.OnRawKey("b");
             else if (kb.aKey.wasPressedThisFrame) current.OnRawKey("a");
+            else if (kb.rKey.wasPressedThisFrame) current.OnRawKey("r");
             if (current == null) return;
             if (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
             {

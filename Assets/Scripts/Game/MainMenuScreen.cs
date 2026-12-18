@@ -29,6 +29,8 @@ namespace RiseToGlory.Game
             Ui.Size(Ui.Display(left, "Glory", 150, Ui.Accent, TextAlignmentOptions.Left, true, true), -1, 180);
             Ui.Size(Ui.Rule(left, 0.35f, 2), 480, 2);
             Ui.Size(Ui.Rect(left, "Gap"), -1, 12);
+            Ui.Size(Ui.Button(left, "Manager  (M)", () => App.Show(new ManagerMenuScreen()), Ui.ButtonColor, 56, 22,
+                "Manage a real club: pick the team, buy and sell real players, win the league, get sacked.", Sound.Select), 480);
             Ui.Size(Ui.Button(left, "Classics  (C)", () => App.Show(new ClassicsScreen()), Ui.ButtonColor, 56, 22,
                 "Careers in football's past: the Golden Age, the Maradona era, the Samba stars.", Sound.Select), 480);
             Ui.Size(Ui.Button(left, "Settings", () => App.ShowSettings(App.ShowMainMenu), Ui.ButtonColor, 56, 22, null, Sound.Select), 480);
@@ -93,6 +95,7 @@ namespace RiseToGlory.Game
         public override void OnRawKey(string key)
         {
             if (key == "c") { App.Show(new ClassicsScreen()); return; }
+            if (key == "m") { App.Show(new ManagerMenuScreen()); return; }
             if (!konami.Push(key)) return;
             Sfx.Play(Sound.Fanfare);
             App.Show(new SecretsScreen());

@@ -64,17 +64,19 @@ namespace RiseToGlory.Game
                 Ui.Column(info, 2, 0, TextAnchor.MiddleLeft);
                 Ui.Size(info, -1, -1, 1);
                 Ui.Display(info, save.player.name, 30, Ui.Text, TextAlignmentOptions.Left, true, true);
-                string status = save.status == CareerStatus.Retired ? "Retired" : $"Age {save.player.age}  ·  {save.player.position}";
+                string status = save.status == CareerStatus.Retired ? "Retired"
+                    : save.managerMode ? (save.manager.unemployed ? "Manager  ·  out of work" : $"Manager  ·  age {save.player.age}")
+                    : $"Age {save.player.age}  ·  {save.player.position}";
                 if (!string.IsNullOrEmpty(save.eraId) && saveDb.Era != null) status = saveDb.Era.name + "  ·  " + status;
                 Ui.Label(info, status, 18, Ui.Muted);
                 Ui.Label(info, $"{club?.name ?? save.clubId}  ·  {save.seasonYear}/{(save.seasonYear + 1) % 100:00}", 18, Ui.Muted);
 
-                int ovr = Ratings.Overall(save.player.attributes, save.player.position);
+                int ovr = save.managerMode ? save.manager.reputation : Ratings.Overall(save.player.attributes, save.player.position);
                 var ovrCol = Ui.Rect(card.transform, "Ovr");
                 Ui.Column(ovrCol, 0, 0, TextAnchor.MiddleCenter);
                 Ui.Size(ovrCol, 90);
                 Ui.Display(ovrCol, $"{ovr}", 48, Ui.Text, TextAlignmentOptions.Center, true, true);
-                Ui.Display(ovrCol, "OVR", 15, Ui.Muted, TextAlignmentOptions.Center);
+                Ui.Display(ovrCol, save.managerMode ? "REP" : "OVR", 15, Ui.Muted, TextAlignmentOptions.Center);
 
                 DeleteButton(card.transform, slot, pendingDelete, onDelete);
             }

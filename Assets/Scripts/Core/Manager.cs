@@ -196,10 +196,13 @@ namespace RiseToGlory.Core
             var shape = Shape(M?.formation);
             var pool = Available(sideId);
             bool mine = sideId == S.clubId && M != null;
-            if (mine && !M.autoPick && M.lineup.Count == 11)
+            if (mine && !M.autoPick && M.lineup.Count > 0)
             {
-                var chosen = M.lineup.Select(id => pool.FirstOrDefault(p => p.id == id)).ToList();
-                if (chosen.All(p => p != null)) return Assign(shape, chosen);
+                // your picks (the fit ones), with any gaps filled by the best of the rest
+                var chosen = M.lineup.Select(id => pool.FirstOrDefault(p => p.id == id)).Where(p => p != null).Take(11).ToList();
+                var rest = pool.Where(p => !chosen.Contains(p)).ToList();
+                if (chosen.Count < 11) chosen.AddRange(BestFor(shape, rest).Take(11 - chosen.Count));
+                return Assign(shape, chosen);
             }
             return Assign(shape, BestFor(shape, pool));
         }
@@ -476,7 +479,7 @@ namespace RiseToGlory.Core
             if (WageBill(S.clubId) + wage > M.wageBudget) { r.message = $"He wants £{wage:N0} a week; that breaks your wage budget (£{M.wageBudget:N0})."; return r; }
             if (!WouldJoin(p, out var why)) { r.message = why; return r; }
             long ask = AskingFee(p);
-            if (fee < ask)
+            if (fee < ask && !(fee >= ask * 0.8 && rng.Chance(0.35)))
             {
                 r.counterFee = ask;
                 r.message = fee < ask * 0.75 ? $"{ClubOf(p)} laugh it off. They want {FormatMoney(ask)}." : $"{ClubOf(p)} say no, but would take {FormatMoney(ask)}.";
@@ -633,6 +636,7 @@ namespace RiseToGlory.Core
             S.reviewNotes.Add($"Your reputation as a manager: {M.reputation}/100.");
 
             JobOffers();
+            S.mustChooseOffer = M.unemployed;
             SummerBids();
             M.sold.Clear();
             S.phase = Phase.SeasonReview;

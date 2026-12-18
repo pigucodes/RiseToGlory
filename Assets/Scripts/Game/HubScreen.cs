@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace RiseToGlory.Game
 {
     /// <summary>The main dashboard: player card, this week's action, league table, news.</summary>
-    public class HubScreen : ScreenBase
+    public partial class HubScreen : ScreenBase
     {
         Career C => App.Career;
         CareerState S => C.S;
@@ -37,7 +37,7 @@ namespace RiseToGlory.Game
             row.childForceExpandHeight = true;
             Ui.Size(body, -1, -1, 1, 1);
 
-            BuildPlayerCard(body);
+            if (C.IsManager) BuildManagerCard(body); else BuildPlayerCard(body);
             BuildCentre(body);
             BuildRight(body);
         }
@@ -300,8 +300,9 @@ namespace RiseToGlory.Game
                 Ui.Row(actions, 10).childForceExpandWidth = true;
                 Ui.Size(actions, -1, 46);
                 SimSeasonButton(actions);
-                if (!InTournament) AgentButton(actions);   // the agent works the transfer window, not the tournament
-                if (C.People != null && !InTournament)
+                if (C.IsManager) ManagerButtons(actions);
+                else if (!InTournament) AgentButton(actions);   // the agent works the transfer window, not the tournament
+                if (C.People != null && !InTournament && !C.IsManager)
                     Ui.Size(Ui.Button(actions, "Squad  (Q)", () => App.Show(new SquadScreen()), Ui.ButtonColor, 46, 18,
                         "Your teammates, your rival for the shirt, and every club's real players.", Sound.Select), 0, 46, 1);
             }
@@ -317,6 +318,12 @@ namespace RiseToGlory.Game
 
         public override void OnRawKey(string key)
         {
+            if (C.IsManager)
+            {
+                if (key == "q" && !C.M.unemployed) App.Show(new TacticsScreen());
+                if (key == "b" && C.TransferWindowOpen) App.Show(new TransferScreen());
+                return;
+            }
             if (key == "a" && S.phase != Phase.Retired && !InTournament) App.Show(new AgentScreen());
             if (key == "r") App.Show(new RecordsScreen());
             if (key == "q" && C.People != null && !InTournament) App.Show(new SquadScreen());
@@ -361,6 +368,18 @@ namespace RiseToGlory.Game
             var row = Ui.Row(strip, 0, 10);
             row.childForceExpandWidth = true;
             Ui.Size(strip, -1, 84);
+            if (C.IsManager)
+            {
+                var row0 = S.table.FirstOrDefault(r => r.clubId == S.clubId);
+                StatBox(strip.transform, "Played", $"{row0?.played ?? 0}");
+                StatBox(strip.transform, "Won", $"{row0?.won ?? 0}");
+                StatBox(strip.transform, "Drawn", $"{row0?.drawn ?? 0}");
+                StatBox(strip.transform, "Lost", $"{row0?.lost ?? 0}");
+                StatBox(strip.transform, "Board", $"{C.M.confidence}");
+                StatBox(strip.transform, "Target", Career.Ordinal(C.M.target));
+                StatBox(strip.transform, "Position", S.phase == Phase.Retired ? "-" : Career.Ordinal(C.LeaguePosition()));
+                return;
+            }
             StatBox(strip.transform, "Apps", $"{st.appearances}");
             StatBox(strip.transform, "Starts", $"{st.starts}");
             StatBox(strip.transform, "Goals", $"{st.goals}");
@@ -387,7 +406,13 @@ namespace RiseToGlory.Game
 
             if (S.lastMatch.valid) MatchCard(main, S.lastMatch);
 
-            Ui.Header(main, "Training", "Choose this week's session", Ui.Text, 20);
+            if (C.IsManager && C.M.unemployed)
+            {
+                Ui.Label(main, "You're out of work. The season plays on without you; offers come in the summer.", 21, Ui.Warn);
+                Ui.Button(main, "Watch the rest of the season", () => { C.SimulateRestOfSeason(); App.Refresh(); }, Ui.ButtonPrimary, 64, 24);
+                return;
+            }
+            Ui.Header(main, C.IsManager ? "Preparation" : "Training", C.IsManager ? "Choose this week's focus" : "Choose this week's session", Ui.Text, 20);
             var opts = C.TrainingOptions();
             // Rows of three that share the column's width (a fixed-size grid pushed the table off screen).
             var grid = Ui.Rect(main, "Options");
@@ -598,8 +623,11 @@ namespace RiseToGlory.Game
                 Ui.Size(Ui.Button(row.transform, $"[{i + 1}] {(o.type == OfferType.Retire ? "Retire" : "Accept")}", () => DoOffer(idx), colour, 52, 20, null, o.type == OfferType.Retire ? Sound.Back : Sound.Confirm), 180);
             }
 
-            AgentButton(main);
-            if (!S.mustChooseOffer)
+            if (C.IsManager) { var acts = Ui.Rect(main, "Actions"); Ui.Row(acts, 10).childForceExpandWidth = true; Ui.Size(acts, -1, 46); ManagerButtons(acts); }
+            else AgentButton(main);
+            if (C.IsManager && C.M.unemployed)
+                Ui.Label(main, "You're out of work: take one of the jobs above.", 19, Ui.Warn);
+            else if (!S.mustChooseOffer)
                 Ui.Button(main, $"Stay at {C.ClubName(S.clubId)} and start next season  (Space)", () => DoStay(), Ui.ButtonColor, 62, 22, null, Sound.Confirm);
             else
                 Ui.Label(main, "You need to choose one of the options above.", 19, Ui.Warn);
@@ -607,6 +635,7 @@ namespace RiseToGlory.Game
 
         void BuildRetired(Transform main)
         {
+            if (C.IsManager) { BuildManagerRetired(main); return; }
             var p = S.player;
             Heading(main, "Career over", $"{p.name} retired at {p.age}.");
             int apps = S.history.Sum(h => h.appearances), goals = S.history.Sum(h => h.goals), assists = S.history.Sum(h => h.assists);
@@ -701,7 +730,7 @@ namespace RiseToGlory.Game
                 Ui.Label(panel.transform, string.Join(", ", S.trophies.GroupBy(t => t.name).Select(g => g.Count() > 1 ? $"{g.Key} x{g.Count()}" : g.Key)), 16, Ui.Accent);
             }
 
-            if (S.phase != Phase.Retired)
+            if (S.phase != Phase.Retired && !C.IsManager)
                 Ui.Button(panel.transform, $"Career records  ·  legacy {C.LegacyRating}  (R)", () => App.Show(new RecordsScreen()), Ui.ButtonColor, 44, 18,
                     "Your totals, clubs, milestones, and a legacy rating that ranks your career against real greats.", Sound.Select);
 

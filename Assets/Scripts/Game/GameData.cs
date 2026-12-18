@@ -120,6 +120,10 @@ namespace RiseToGlory.Game
         public const int SecretSlots = SaveSlots.SecretSlots;
         public const int FirstClassicSlot = SaveSlots.FirstClassicSlot;
         public const int ClassicSlots = SaveSlots.ClassicSlots;
+        public const int FirstManagerSlot = SaveSlots.FirstManagerSlot;
+        public const int ManagerSlots = SaveSlots.ManagerSlots;
+        public const int FirstClassicManagerSlot = SaveSlots.FirstClassicManagerSlot;
+        public const int ClassicManagerSlots = SaveSlots.ClassicManagerSlots;
 
         /// <summary>When the slot was last saved, or DateTime.MinValue if empty.</summary>
         public static System.DateTime LastSaved(int slot) =>

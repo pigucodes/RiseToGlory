@@ -10,6 +10,10 @@ namespace RiseToGlory.Core
         public const int SecretSlots = 3;
         public const int FirstClassicSlot = 8;     // slots 8-10, Classics careers in past eras
         public const int ClassicSlots = 3;
+        public const int FirstManagerSlot = 11;    // slots 11-13, manager careers today
+        public const int ManagerSlots = 3;
+        public const int FirstClassicManagerSlot = 14;   // slots 14-16, manager careers in past eras
+        public const int ClassicManagerSlots = 3;
 
         /// <summary>The most recently saved slot that can actually be read, or -1. A damaged newest save
         /// must never stop "continue" from reaching a good one.</summary>

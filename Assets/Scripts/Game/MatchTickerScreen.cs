@@ -187,6 +187,16 @@ namespace RiseToGlory.Game
         {
             var panel = Ui.Panel(parent, "You", null, 6, 18);
             var p = C.S.player;
+            if (C.IsManager)
+            {
+                Ui.Header(panel.transform, p.name, "Manager", Ui.Accent, 20);
+                statusLabel = Ui.Label(panel.transform, $"{C.M.formation}  ·  {C.M.mentality}", 19, Ui.Muted);
+                var xi = C.StartingEleven(m.international ? C.MyNationTeam : C.S.clubId);
+                Ui.Label(panel.transform, string.Join(", ", xi.Where(kv => kv.Value != null).Select(kv => kv.Value.Surname)), 16, Ui.Text);
+                ratingLabel = Ui.Label(panel.transform, "", 1);
+                involvementLabel = Ui.Label(panel.transform, "", 1);
+                return;
+            }
             Ui.Header(panel.transform, p.name, Ratings.PositionName(p.position), Ui.Accent, 20);
             statusLabel = Ui.Label(panel.transform, StatusText(0), 19, Ui.Muted);
             var line = Ui.Rect(panel.transform, "RatingRow");
@@ -291,7 +301,7 @@ namespace RiseToGlory.Game
             }
             UpdateScore(t.home, t.away);
             if (t.rating > 0) UpdateRating(t.rating);
-            statusLabel.text = StatusText(t.minute);
+            if (!C.IsManager) statusLabel.text = StatusText(t.minute);
             if (withSound) PlaySound(t);
         }
 

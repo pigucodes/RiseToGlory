@@ -96,7 +96,7 @@ namespace RiseToGlory.Game
                 catch (Exception e) { Debug.LogWarning($"Radio: could not read {folder}: {e.Message}"); }
             }
             signature = sig.ToString();
-            return found;
+            return RadioFiles.Unique(found).ToList();
         }
 
         /// <summary>Songs added or removed while the game runs: add the new ones later in the queue, drop the gone ones,

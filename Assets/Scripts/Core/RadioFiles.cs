@@ -41,6 +41,18 @@ namespace RiseToGlory.Core
         static readonly Regex Junk = new Regex(@"\s*[\(\[][^\)\]]*(official|lyric|audio|video|visuali[sz]er|hd|hq|4k|remaster)[^\)\]]*[\)\]]",
             RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
+        /// <summary>Each song once, in order: a song packaged with the game and the same song in your own Radio folder
+        /// match by title, comparing letters and digits only ("Feet Dont" is "Feet Don't").</summary>
+        public static System.Collections.Generic.IEnumerable<string> Unique(System.Collections.Generic.IEnumerable<string> paths)
+        {
+            var seen = new System.Collections.Generic.HashSet<string>();
+            foreach (var p in paths)
+            {
+                var key = new string(Title(p).Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant).ToArray());
+                if (seen.Add(key)) yield return p;
+            }
+        }
+
         /// <summary>The title shown on screen: "Blur - Song 2 (Official Music Video) - Blur.wav" becomes "Blur - Song 2".</summary>
         public static string Title(string path)
         {

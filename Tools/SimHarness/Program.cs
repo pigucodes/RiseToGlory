@@ -157,7 +157,7 @@ static class Program
     }
 
     // Prefer the strongest club where the role is at least "Rotation player"; otherwise any; otherwise stay.
-    static int PickOffer(Career c)
+    internal static int PickOffer(Career c)
     {
         var offers = c.S.offers;
         int best = -1; double bestScore = double.MinValue;

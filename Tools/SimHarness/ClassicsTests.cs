@@ -19,6 +19,7 @@ static partial class ClassicsTests
     {
         failures = 0;
         EngineTests();
+        DataTests(dataDir);
         Console.WriteLine(failures == 0 ? "ClassicsTests: all passed" : $"ClassicsTests: {failures} failure(s)");
         return failures == 0 ? 0 : 1;
     }

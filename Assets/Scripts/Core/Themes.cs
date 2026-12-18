@@ -58,7 +58,7 @@ namespace RiseToGlory.Core
             text = "#F1E4C8", muted = "#C2AE8A", accent = "#C9A24A", accentInk = "#22140B", edge = "#C9A24A",
             good = "#9FD08A", bad = "#F08A70", warn = "#E8B85A", ghost = "#3A2515",
             statTiers = new[] { "#9FD08A", "#C8DC9A", "#E6DCB4", "#E8B85A", "#F08A70" },
-            displayFont = "PlayfairDisplay-Black", displayBoldFont = "PlayfairDisplay-Black", bodyFont = "CourierPrime-Regular", bodyBoldFont = "CourierPrime-Bold",
+            displayFont = "ProgrammeSerif-Black", displayBoldFont = "ProgrammeSerif-Black", bodyFont = "CourierPrime-Regular", bodyBoldFont = "CourierPrime-Bold",
             displayUpper = false, displaySpacing = 0.5f,
             shape = "programme", texture = "shelf", soundSet = "programme",
         };
@@ -71,7 +71,7 @@ namespace RiseToGlory.Core
             text = "#2A1E14", muted = "#5E4E3A", accent = "#A8322A", accentInk = "#F8F0DC", edge = "#2A1E14",
             good = "#2F5D2A", bad = "#7A1F12", warn = "#7A4E00", ghost = "#EFE5CC",
             statTiers = new[] { "#1F4F1B", "#3D6B2A", "#4F4F22", "#7A4E00", "#7A1F12" },
-            displayFont = "PlayfairDisplay-Black", displayBoldFont = "PlayfairDisplay-Black", bodyFont = "CourierPrime-Regular", bodyBoldFont = "CourierPrime-Bold",
+            displayFont = "ProgrammeSerif-Black", displayBoldFont = "ProgrammeSerif-Black", bodyFont = "CourierPrime-Regular", bodyBoldFont = "CourierPrime-Bold",
             displayUpper = false, displaySpacing = 0.5f,
             shape = "programme", texture = "halftone", soundSet = "typewriter",
         };

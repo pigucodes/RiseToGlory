@@ -289,7 +289,8 @@ namespace RiseToGlory.Game
             t.fontSize = size;
             t.enableAutoSizing = true;
             t.fontSizeMax = size;
-            t.fontSizeMin = Mathf.Max(10, size * 0.6f);
+            // Barlow Condensed fits at 60%; the eras' display faces are wider, so they may shrink further before cutting off.
+            t.fontSizeMin = Mathf.Max(10, size * (theme == Themes.Floodlit ? 0.6f : 0.45f));
             t.textWrappingMode = TextWrappingModes.NoWrap;
             t.overflowMode = TextOverflowModes.Ellipsis;
         }

@@ -451,6 +451,10 @@ namespace RiseToGlory.Core
             return d != null ? new List<string>(d.clubIds) : file.clubs.ConvertAll(c => c.id);
         }
 
+        /// <summary>The league a club is in in a year, by the decade line-ups (its file's league if it's in none).</summary>
+        public string LeagueAt(string clubId, int year) =>
+            Leagues.Find(l => MembersAt(l.league.id, year).Contains(clubId))?.league.id ?? InitialLeagueOf(clubId);
+
         public List<NationData> NationsIn(int year) => NationList.FindAll(n => n.ExistsIn(year));
 
         /// <summary>The first year of the decade snapshot in force (0 for the present day).</summary>

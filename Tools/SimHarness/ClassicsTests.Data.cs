@@ -22,6 +22,7 @@ static partial class ClassicsTests
     static void DataTests(string dataDir)
     {
         int found = 0;
+        InPlayRules(dataDir);
         foreach (var e in Eras)
         {
             var db = Program.LoadEra(dataDir, e.id);
@@ -154,6 +155,24 @@ static partial class ClassicsTests
     }
 
     /// <summary>Own-player careers and one per legend, to retirement, watching for anachronisms.</summary>
+    /// <summary>Review fixes: academies come from the start year's line-ups, and era fees aren't held at a modern floor.</summary>
+    static void InPlayRules(string dataDir)
+    {
+        var golden = Program.LoadEra(dataDir, "golden-age");
+        if (golden == null) return;
+        // Bolton's file is the Second Division, but in the 1950s line-up they're in the First.
+        var bol = Career.StartNew(golden, Career.RollPlayer("Wanderer", "England", Position.ST, 16, 5), "BOL", 1958, 5);
+        Check(bol.PathwayLeague.league.id == "eng-1", $"a 1958 Bolton academy player is in the English pathway (got {bol.PathwayLeague.league.id})");
+        Check(bol.AcademyClubs().All(c => golden.MembersAt("eng-1", 1958).Contains(c.id)), "a 1958 Bolton player's rival academies are English");
+
+        // In the 1950s a strength-70 club can afford an overall-65 player.
+        var p = Career.RollPlayer("Journeyman", "England", Position.CM, 16, 7);
+        var c = Career.StartNew(golden, p, "MUN", 1958, 7);
+        long fee = c.MarketValue, budget = c.ClubBudget(new ClubData { id = "x", name = "X", strength = 70 });
+        Check(fee <= budget, $"1958: a strength-70 club can afford a fee of {fee} (budget {budget})");
+        Check(fee < 25_000, $"1958: an academy player's fee is below the modern £25K floor (got {fee})");
+    }
+
     static void SimEra(GameDatabase db, string id, int careers)
     {
         var starts = new List<Func<uint, Career>>();
@@ -188,6 +207,12 @@ static partial class ClassicsTests
                     if (t != null && t.trophy == "WorldCup" && t.year > 0 && t.year < 1982)
                         Check(t.groups.Sum(g => g.table.Count) <= 16, $"{who}: {t.year} World Cup with {t.groups.Sum(g => g.table.Count)} teams");
                     if (c.S.phase != Phase.SeasonReview) continue;
+                    var inPlay = new HashSet<string>(c.S.leagues.SelectMany(m => m.clubIds));
+                    Check(inPlay.Contains(c.S.clubId), $"{who}: plays for {c.S.clubId} in {c.S.seasonYear}, a club in no league that season");
+                    foreach (var o in c.S.offers.Where(o => !string.IsNullOrEmpty(o.clubId)))
+                        Check(inPlay.Contains(o.clubId), $"{who}: offer from {o.clubId} in {c.S.seasonYear}, a club in no league that season");
+                    foreach (var ic in c.InterestedClubs(50))
+                        Check(inPlay.Contains(ic.id), $"{who}: the agent lists {ic.id} in {c.S.seasonYear}, a club in no league that season");
                     if (c.S.seasonYear < 1970)
                         Check(c.MarketValue <= 1_000_000, $"{who}: market value {c.MarketValue} in {c.S.seasonYear}");
                     int choice = Program.PickOffer(c);

@@ -46,6 +46,7 @@ namespace RiseToGlory.Game
         public override void Build(RectTransform root)
         {
             App.UseEra(eraId);
+            if (App.Db.Era != null) App.Db.ApplyEraYear(StartYear());   // the start year's ratings, whatever save ran last
             if (preview == null) Roll();
             if (look == null) look = PlayerLook.Random(seed);
 
@@ -261,7 +262,8 @@ namespace RiseToGlory.Game
             Ui.Size(Ui.Label(header, "First team", 18, Ui.Muted, FontStyles.Normal, TextAlignmentOptions.Center), 120);
 
             int myOvr = Ratings.Overall(preview.attributes, position);
-            foreach (var c in league.clubs.OrderByDescending(c => c.academy))
+            var inLeague = new HashSet<string>(App.Db.MembersAt(league.league.id, StartYear()));   // an era: that year's line-up
+            foreach (var c in league.clubs.Where(c => inLeague.Contains(c.id)).OrderByDescending(c => c.academy))
             {
                 var club = c;
                 bool selected = academyId == c.id;

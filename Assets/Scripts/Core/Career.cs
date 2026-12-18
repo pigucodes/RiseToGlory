@@ -104,7 +104,7 @@ namespace RiseToGlory.Core
                 status = CareerStatus.Academy,
                 seasonYear = seasonYear,
                 clubId = academyClubId,
-                academyLeagueId = db.InitialLeagueOf(academyClubId),
+                academyLeagueId = db.Era == null ? db.InitialLeagueOf(academyClubId) : db.LeagueAt(academyClubId, seasonYear),
                 eraId = db.Era?.id ?? "",
                 snapshot = db.SnapshotOf(seasonYear),
             };
@@ -154,9 +154,18 @@ namespace RiseToGlory.Core
             get
             {
                 var l = string.IsNullOrEmpty(S.academyLeagueId) ? null : Db.LeagueFile(S.academyLeagueId);
-                return l != null && l.league.academyPathway ? l : Db.TopLeague;
+                if (l != null && l.league.academyPathway) return l;
+                // A club whose file is a lower division: that country's pathway league, not some other country's.
+                return (l == null ? null : Db.PathwayLeagues.FirstOrDefault(x => x.league.country == l.league.country)) ?? Db.TopLeague;
             }
         }
+
+        /// <summary>Clubs that can sign, loan or approach the player: in an era, only those in a league this season.</summary>
+        public IEnumerable<ClubData> ClubsInPlay => Db.Era == null
+            ? Db.AllClubs
+            : S.leagues.SelectMany(l => l.clubIds).Distinct().Select(Db.Club).Where(c => c != null);
+
+        public bool InPlay(string clubId) => Db.Era == null || S.leagues.Any(l => l.clubIds.Contains(clubId));
 
         /// <summary>Clubs whose academies can poach or take in this player: the academy league's current members.</summary>
         public IEnumerable<ClubData> AcademyClubs() => Membership(PathwayLeague.league.id).clubIds.Select(Db.Club).Where(c => c != null);
@@ -875,7 +884,7 @@ namespace RiseToGlory.Core
             int wanted = expiring ? 3 : (rec.averageRating >= 7.0f ? 2 : rec.averageRating >= 6.6f ? 1 : 0) + (startShare < 0.3f ? 1 : 0);
             if (wanted > 0)
             {
-                var targets = TransferTargets(Db.AllClubs, club.id, ovr, p.reputation).ToList();
+                var targets = TransferTargets(ClubsInPlay, club.id, ovr, p.reputation).ToList();
                 rng.Shuffle(targets);
                 foreach (var t in targets.Take(wanted))
                 {
@@ -886,7 +895,7 @@ namespace RiseToGlory.Core
 
             if (!expiring && startShare < 0.35f && p.age <= 23)
             {
-                var loanClubs = Db.AllClubs.Where(c => c.id != club.id && c.strength >= ovr - 7 && c.strength <= ovr - 1).ToList();
+                var loanClubs = ClubsInPlay.Where(c => c.id != club.id && c.strength >= ovr - 7 && c.strength <= ovr - 1).ToList();
                 rng.Shuffle(loanClubs);
                 foreach (var t in loanClubs.Take(2))
                 {
@@ -904,7 +913,7 @@ namespace RiseToGlory.Core
 
             if (S.mustChooseOffer && S.offers.Count(o => o.type != OfferType.Retire) == 0)
             {
-                foreach (var t in Db.AllClubs.Where(c => c.id != club.id).OrderBy(c => c.strength).Take(3))
+                foreach (var t in ClubsInPlay.Where(c => c.id != club.id).OrderBy(c => c.strength).Take(3))
                     S.offers.Add(MakeProOffer(t.id, OfferType.Transfer, 1, $"{t.name} offer you a one-year deal."));
             }
 
@@ -946,10 +955,10 @@ namespace RiseToGlory.Core
 
             if (p.age >= 18)
             {
-                var pros = Db.AllClubs.Where(c => c.id != S.clubId && c.strength <= ovr + 6).ToList();
+                var pros = ClubsInPlay.Where(c => c.id != S.clubId && c.strength <= ovr + 6).ToList();
                 rng.Shuffle(pros);
                 var picks = pros.Take(3).ToList();
-                if (picks.Count == 0) picks = Db.AllClubs.Where(c => c.id != S.clubId).OrderBy(c => c.strength).Take(2).ToList();
+                if (picks.Count == 0) picks = ClubsInPlay.Where(c => c.id != S.clubId).OrderBy(c => c.strength).Take(2).ToList();
                 foreach (var c in picks) S.offers.Add(MakeProOffer(c.id, OfferType.Transfer, 2, $"{c.name} offer you a professional contract."));
             }
         }

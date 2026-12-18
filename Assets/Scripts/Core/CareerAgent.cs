@@ -43,7 +43,7 @@ namespace RiseToGlory.Core
                     int yearsLeft = S.contract.endYear - S.seasonYear + 1;
                     v *= yearsLeft <= 1 ? 0.6 : yearsLeft == 2 ? 0.85 : 1.0;
                 }
-                return RoundFee(v * FeeScale);
+                return FeeScale >= 1 ? RoundFee(v) : RoundEraFee(v * FeeScale);
             }
         }
 
@@ -70,6 +70,14 @@ namespace RiseToGlory.Core
         {
             double step = v < 1e6 ? 25_000 : v < 10e6 ? 100_000 : v < 100e6 ? 500_000 : 1_000_000;
             return Math.Max(25_000, (long)(Math.Round(v / step) * step));
+        }
+
+        /// <summary>A past era's fee: the modern floor scaled down too, rounded to two significant figures.</summary>
+        long RoundEraFee(double v)
+        {
+            double x = Math.Max(v, 25_000 * FeeScale);
+            double step = Math.Max(1, Math.Pow(10, Math.Floor(Math.Log10(x)) - 1));
+            return Math.Max(1, (long)(Math.Round(x / step) * step));
         }
 
         /// <summary>"£12.5M", "£850K", "£150M".</summary>
@@ -116,6 +124,7 @@ namespace RiseToGlory.Core
             reason = null;
             if (c == null) { reason = "I can't find that club."; return false; }
             if (clubId == S.clubId) { reason = "You already play for them."; return false; }
+            if (!InPlay(clubId)) { reason = $"{c.name} aren't in any of our leagues this season."; return false; }
             if (p.age >= 39) { reason = "No club will sign a player your age."; return false; }
 
             if (S.status == CareerStatus.Academy && p.age < 18)
@@ -154,7 +163,7 @@ namespace RiseToGlory.Core
         /// <summary>Clubs that would say yes right now, best first.</summary>
         public List<ClubData> InterestedClubs(int max)
         {
-            return Db.AllClubs.Where(c => ClubWantsYou(c.id, out _))
+            return ClubsInPlay.Where(c => ClubWantsYou(c.id, out _))
                 .OrderByDescending(c => c.strength).ThenByDescending(c => c.reputation)
                 .Take(max).ToList();
         }

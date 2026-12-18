@@ -482,7 +482,9 @@ namespace RiseToGlory.Game
             {
                 var home = App.Db.Club(nm.home);
                 if (home == null) return;
-                var half = Ui.Box(box.transform, Ui.Hex(home.primaryColour) * new Color(1, 1, 1, 0.4f), "HomeHalf");
+                var kit = Ui.Hex(home.primaryColour);
+                kit.a = 0.4f;
+                var half = Ui.Box(box.transform, kit, "HomeHalf");
                 half.raycastTarget = false;
                 half.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
                 var r = half.rectTransform;

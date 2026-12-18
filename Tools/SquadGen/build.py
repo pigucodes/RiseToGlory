@@ -195,6 +195,13 @@ def main(tm, cache):
         if a is None or a < 17 or a > 36 or float(p["market_value_in_eur"] or 0) < 150000 or norm(p["name"]) in known: continue
         free.append(tm_player(p, ""))
 
+    # Players Wikipedia shows at a game club have moved there: drop their old entries abroad and in the free pool
+    taken = {p["id"] for sq in by_club.values() for p in sq}
+    world = [p for p in world if p["id"] not in taken]
+    free = [p for p in free if p["id"] not in taken]
+    for sq in by_club.values():
+        seen = set(); sq[:] = [p for p in sq if not (p["id"] in seen or seen.add(p["id"]))]
+
     # Fit each game club's squad to its strength, and give values to players without one
     os.makedirs(OUT, exist_ok=True)
     for gid, squad in by_club.items():

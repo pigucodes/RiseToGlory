@@ -64,7 +64,7 @@
       "id": "social_media",
       "title": "Social Media Storm",
       "text": "A clip of you messing about in the dressing room has gone viral. Some fans love it, others don't.",
-      "weight": 4, "status": "any", "maxAge": 30,
+      "weight": 4, "status": "any", "maxAge": 30, "minYear": 2006,
       "choices": [
         { "label": "Post an apology", "result": "It blows over quickly.",
           "effects": { "morale": -2 } },
@@ -136,7 +136,7 @@
       "id": "player_of_month",
       "title": "Player Of The Month Nomination",
       "text": "You've been nominated for player of the month after a great run of form.",
-      "weight": 6, "status": "any", "minForm": 7.4,
+      "weight": 6, "status": "any", "minForm": 7.4, "minYear": 1994,
       "choices": [
         { "label": "Thank the fans", "result": "The fans love it. Your reputation grows.",
           "effects": { "reputation": 3, "morale": 6 } }

@@ -40,6 +40,15 @@ static partial class ClassicsTests
     {
         string E(string s) => id + ": " + s;
         var era = db.Era;
+
+        // Modern-only events stay out of the past: going viral needs social media, Player of the Month began in 1994.
+        foreach (var ev in db.Events)
+        {
+            var words = ((ev.title ?? "") + " " + (ev.text ?? "") + " " + string.Join(" ", ev.choices.Select(ch => ch.label + " " + ch.result))).ToLowerInvariant();
+            if (words.Contains("viral") || words.Contains("clip") || words.Contains("social media"))
+                Check(ev.minYear >= 2006, E($"event {ev.id} is about social media, so it needs minYear 2006 or later (has {ev.minYear})"));
+            if (ev.id == "player_of_month") Check(ev.minYear == 1994, E($"player_of_month starts in 1994 (has {ev.minYear})"));
+        }
         Check(era.id == id, E("era.json id matches its folder, got " + era.id));
         Check(era.startYear == start, E($"start year {start}, got {era.startYear}"));
         int last = decades[decades.Length - 1];

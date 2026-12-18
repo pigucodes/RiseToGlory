@@ -14,6 +14,8 @@ static class Program
 
     static int Main(string[] args)
     {
+        if (args.Length > 1 && args[0] == "test" && args[1] == "squads")
+            return SquadTests.Run(LoadDb(Path.Combine(DataDir)));
         if (args.Length > 0 && args[0] == "test")
         {
             int visual = VisualTests.Run(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Assets", "Resources", "Data")));
@@ -31,7 +33,8 @@ static class Program
             int legacy = LegacyTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
             int classics = ClassicsTests.Run(DataDir);
             int themes = ThemeTests.Run(root);
-            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl | legacy | classics | themes;
+            int squads = SquadTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
+            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl | legacy | classics | themes | squads;
         }
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;
@@ -216,6 +219,32 @@ static class Program
         var cups = JsonSerializer.Deserialize<CupsFile>(File.ReadAllText(Path.Combine(dir, "cups.json")), Json);
         var tournaments = JsonSerializer.Deserialize<TournamentsFile>(File.ReadAllText(Path.Combine(dir, "tournaments.json")), Json);
         var legends = JsonSerializer.Deserialize<LegendsFile>(File.ReadAllText(Path.Combine(dir, "legends.json")), Json);
-        return new GameDatabase(leagues, nations, events, cups, tournaments, legends);
+        return new GameDatabase(leagues, nations, events, cups, tournaments, legends) { Squads = LoadSquads(dir) };
+    }
+
+    static readonly Dictionary<string, SquadDatabase> squadCache = new Dictionary<string, SquadDatabase>();
+
+    /// <summary>Real squads from Data/Squads (read once per folder; they are never changed in place).</summary>
+    internal static SquadDatabase LoadSquads(string dir)
+    {
+        var folder = Path.Combine(dir, "Squads");
+        if (squadCache.TryGetValue(folder, out var cached)) return cached;
+        SquadDatabase db = null;
+        if (Directory.Exists(folder))
+        {
+            var leagues = new List<SquadFile>();
+            SquadFile free = null;
+            WorldFile world = null;
+            foreach (var f in Directory.GetFiles(folder, "*.json"))
+            {
+                var name = Path.GetFileNameWithoutExtension(f);
+                var text = File.ReadAllText(f);
+                if (name == "free-agents") free = JsonSerializer.Deserialize<SquadFile>(text, Json);
+                else if (name == "world") world = JsonSerializer.Deserialize<WorldFile>(text, Json);
+                else leagues.Add(JsonSerializer.Deserialize<SquadFile>(text, Json));
+            }
+            if (leagues.Count > 0) db = new SquadDatabase(leagues, free, world);
+        }
+        return squadCache[folder] = db;
     }
 }

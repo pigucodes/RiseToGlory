@@ -310,5 +310,7 @@ namespace RiseToGlory.Core
         public bool mustChooseOffer;
 
         public List<string> news = new List<string>();
+
+        public PeopleState people = new PeopleState();   // real squads (empty in the Classics eras and old saves until loaded)
     }
 }

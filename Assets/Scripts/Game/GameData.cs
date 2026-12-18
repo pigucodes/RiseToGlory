@@ -26,7 +26,22 @@ namespace RiseToGlory.Game
             var tournaments = tournamentsAsset != null ? JsonUtility.FromJson<TournamentsFile>(tournamentsAsset.text) : null;
             var legendsAsset = Resources.Load<TextAsset>("Data/legends");
             var legends = legendsAsset != null ? JsonUtility.FromJson<LegendsFile>(legendsAsset.text) : null;
-            return new GameDatabase(leagues, nations, events, cups, tournaments, legends);
+            return new GameDatabase(leagues, nations, events, cups, tournaments, legends) { Squads = LoadSquads() };
+        }
+
+        /// <summary>Real squads, free agents and clubs abroad from Data/Squads; null if the folder is missing.</summary>
+        static SquadDatabase LoadSquads()
+        {
+            var leagues = new List<SquadFile>();
+            SquadFile free = null;
+            WorldFile world = null;
+            foreach (var asset in Resources.LoadAll<TextAsset>("Data/Squads"))
+            {
+                if (asset.name == "free-agents") free = JsonUtility.FromJson<SquadFile>(asset.text);
+                else if (asset.name == "world") world = JsonUtility.FromJson<WorldFile>(asset.text);
+                else leagues.Add(JsonUtility.FromJson<SquadFile>(asset.text));
+            }
+            return leagues.Count == 0 ? null : new SquadDatabase(leagues, free, world);
         }
 
         /// <summary>The Classics eras, in menu order.</summary>

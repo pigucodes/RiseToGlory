@@ -10,6 +10,7 @@ namespace RiseToGlory.Core
         public int minute;
         public bool forUs;
         public int who;
+        public string scorer;   // a real teammate or opponent (null without squads)
     }
 
     /// <summary>
@@ -55,12 +56,12 @@ namespace RiseToGlory.Core
                 {
                     if (g.who == 1) Add(g.minute, TickKind.Goal, Pick(fx, YouScore), true, true, impact: 1.0);
                     else if (g.who == 2) Add(g.minute, TickKind.Goal, string.Format(Pick(fx, YouAssist), us), true, true, impact: 0.7);
-                    else Add(g.minute, TickKind.Goal, string.Format(Pick(fx, TeamGoal), us), true, impact: OnPitch(g.minute) ? 0.1 : 0);
+                    else Add(g.minute, TickKind.Goal, g.scorer == null ? string.Format(Pick(fx, TeamGoal), us) : string.Format(Pick(fx, TeamGoalBy), us, g.scorer), true, impact: OnPitch(g.minute) ? 0.1 : 0);
                 }
                 else
                 {
                     bool blame = OnPitch(g.minute) && defensive;
-                    Add(g.minute, TickKind.Goal, string.Format(Pick(fx, TeamGoal), them), false, impact: blame ? (p.position == Position.GK ? -0.35 : -0.2) : OnPitch(g.minute) ? -0.05 : 0);
+                    Add(g.minute, TickKind.Goal, g.scorer == null ? string.Format(Pick(fx, TeamGoal), them) : string.Format(Pick(fx, TeamGoalBy), them, g.scorer), false, impact: blame ? (p.position == Position.GK ? -0.35 : -0.2) : OnPitch(g.minute) ? -0.05 : 0);
                 }
             }
 
@@ -182,6 +183,17 @@ namespace RiseToGlory.Core
             "GOAL! {0} score. Your through ball splits the defence!",
             "GOAL! {0} score, and it's your clever pass that made it!",
             "GOAL! {0} score. You square it and it's an easy tap-in!",
+        };
+
+        static readonly string[] TeamGoalBy =
+        {
+            "GOAL! {0} score. {1} drives it low into the corner.",
+            "GOAL! {0} score from a corner. {1} bundles it in at the back post.",
+            "GOAL! {0} score. {1} rises highest and heads it in.",
+            "GOAL! {0} score. {1}'s shot takes a deflection and wrong-foots the keeper.",
+            "GOAL! {0} score on the counter-attack. {1} finishes it off.",
+            "GOAL! {0} score from the penalty spot. {1} sends the keeper the wrong way.",
+            "GOAL! {0} score. {1} curls it into the top corner.",
         };
 
         static readonly string[] TeamGoal =

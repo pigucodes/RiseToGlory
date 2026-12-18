@@ -45,6 +45,7 @@ namespace RiseToGlory.Core
             S.saveVersion = 2;
             if (S.eraId == null) S.eraId = "";
             Db.ApplyEraYear(S.seasonYear);   // era levels are kept in the data, not the save
+            EnsurePeople();
         }
 
         // =====================================================================
@@ -182,7 +183,7 @@ namespace RiseToGlory.Core
             {
                 case "youth": return 44f + c.academy * 0.14f;
                 case "reserve": return 52f + c.academy * 0.14f;
-                default: return c.strength;
+                default: return c.strength + SquadShift(clubId);
             }
         }
 
@@ -502,13 +503,16 @@ namespace RiseToGlory.Core
             report.awayId = awayId;
             report.playerIsHome = home;
             float myLevel = TeamLevel(mySide);
+            // With real squads you're up against your rival for the shirt as much as the team's level
+            var rival = mySide == S.clubId ? Rival : null;
+            float competitor = rival == null ? myLevel : myLevel * 0.4f + rival.ovr * 0.6f;
 
             // ---- Selection ----
             int minutes = 0, onMinute = 0, offMinute = 0;
             if (p.injuryWeeks > 0) report.selection = Selection.Injured;
             else
             {
-                double score = ovr - myLevel + (p.form - 6.5) * 1.5 + (p.fitness - 75) / 12.0 + rng.Normal() * 3.0;
+                double score = ovr - competitor + (p.form - 6.5) * 1.5 + (p.fitness - 75) / 12.0 + rng.Normal() * 3.0;
                 if (score >= -1.5)
                 {
                     report.selection = Selection.Starter;
@@ -564,7 +568,7 @@ namespace RiseToGlory.Core
             {
                 int minute = rng.Range(1, 91);
                 bool onPitch = minutes > 0 && minute >= onMinute && minute <= offMinute;
-                string text;
+                string text = null;
                 int who = 0;
                 if (onPitch && rng.Chance(Ratings.GoalShare(p.position) * quality))
                 {
@@ -578,15 +582,17 @@ namespace RiseToGlory.Core
                     text = $"GOAL! {mine}. Your assist!";
                     who = 2;
                 }
-                else text = $"Goal, {mine}.";
+                string scorer = who == 0 ? ScorerName(mySide) : null;
+                if (who == 0) text = scorer == null ? $"Goal, {mine}." : $"Goal, {mine} ({scorer}).";
                 events.Add(new KeyValuePair<int, string>(minute, text));
-                goalLog.Add(new GoalMoment { minute = minute, forUs = true, who = who });
+                goalLog.Add(new GoalMoment { minute = minute, forUs = true, who = who, scorer = scorer });
             }
             for (int i = 0; i < against; i++)
             {
                 int minute = rng.Range(1, 91);
-                events.Add(new KeyValuePair<int, string>(minute, $"Goal, {opp}."));
-                goalLog.Add(new GoalMoment { minute = minute, forUs = false });
+                string scorer = ScorerName(home ? awayId : homeId);
+                events.Add(new KeyValuePair<int, string>(minute, scorer == null ? $"Goal, {opp}." : $"Goal, {opp} ({scorer})."));
+                goalLog.Add(new GoalMoment { minute = minute, forUs = false, scorer = scorer });
             }
 
             if (report.selection == Selection.Substitute) events.Add(new KeyValuePair<int, string>(onMinute, "You come off the bench."));
@@ -1021,6 +1027,7 @@ namespace RiseToGlory.Core
         {
             S.seasonYear++;
             EnterSeasonYear();
+            PeopleNewSeason();
             SetupSeason();
             AddNews($"The {SeasonLabel} season begins. {TeamName(S.clubId)} play in the {S.competitionName}.");
         }

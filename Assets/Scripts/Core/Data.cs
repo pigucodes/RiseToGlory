@@ -361,6 +361,10 @@ namespace RiseToGlory.Core
         /// <summary>The Classics era this data belongs to, or null for the present day.</summary>
         public readonly EraDef Era;
 
+        /// <summary>Real players at every club, free agents and clubs abroad (Resources/Data/Squads). Null when the
+        /// world has no squad data (the Classics eras).</summary>
+        public SquadDatabase Squads;
+
         readonly Dictionary<string, (int strength, int reputation, int academy)> clubBase = new Dictionary<string, (int, int, int)>();
         readonly Dictionary<string, int> nationBase = new Dictionary<string, int>();
 

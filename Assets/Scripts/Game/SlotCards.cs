@@ -57,13 +57,15 @@ namespace RiseToGlory.Game
                     continue;
                 }
 
-                var club = db.Club(save.clubId);
+                var saveDb = GameApp.Instance.DatabaseFor(save.eraId) ?? db;
+                var club = saveDb.Club(save.clubId);
                 if (club != null) Ui.Crest(card.transform, club, 72);
                 var info = Ui.Rect(card.transform, "Info");
                 Ui.Column(info, 2, 0, TextAnchor.MiddleLeft);
                 Ui.Size(info, -1, -1, 1);
                 Ui.Display(info, save.player.name, 30, Ui.Text, TextAlignmentOptions.Left, true, true);
                 string status = save.status == CareerStatus.Retired ? "Retired" : $"Age {save.player.age}  ·  {save.player.position}";
+                if (!string.IsNullOrEmpty(save.eraId) && saveDb.Era != null) status = saveDb.Era.name + "  ·  " + status;
                 Ui.Label(info, status, 18, Ui.Muted);
                 Ui.Label(info, $"{club?.name ?? save.clubId}  ·  {save.seasonYear}/{(save.seasonYear + 1) % 100:00}", 18, Ui.Muted);
 

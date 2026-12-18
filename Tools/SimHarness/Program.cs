@@ -189,6 +189,23 @@ static class Program
         career = new Career(db, copy);
     }
 
+    /// <summary>A Classics era from Data/Eras/&lt;id&gt;, like GameData.LoadEra in the game. Null if the folder is missing.</summary>
+    internal static GameDatabase LoadEra(string dataDir, string eraId)
+    {
+        string dir = Path.Combine(dataDir, "Eras", eraId);
+        if (!File.Exists(Path.Combine(dir, "era.json"))) return null;
+        T Read<T>(string path) where T : class => File.Exists(path) ? JsonSerializer.Deserialize<T>(File.ReadAllText(path), Json) : null;
+        var era = Read<EraDef>(Path.Combine(dir, "era.json"));
+        var leagues = Directory.Exists(Path.Combine(dir, "Leagues"))
+            ? Directory.GetFiles(Path.Combine(dir, "Leagues"), "*.json").Select(f => JsonSerializer.Deserialize<LeagueFile>(File.ReadAllText(f), Json)).ToList()
+            : new List<LeagueFile>();
+        var events = Read<EventsFile>(Path.Combine(dataDir, "events.json")) ?? new EventsFile();
+        var eraEvents = Read<EventsFile>(Path.Combine(dir, "events.json"));
+        if (eraEvents != null) events.events.AddRange(eraEvents.events);
+        return new GameDatabase(leagues, Read<NationsFile>(Path.Combine(dir, "nations.json")), events, Read<CupsFile>(Path.Combine(dir, "cups.json")),
+            Read<TournamentsFile>(Path.Combine(dir, "tournaments.json")), Read<LegendsFile>(Path.Combine(dataDir, "legends.json")), era);
+    }
+
     internal static GameDatabase LoadDb(string dir)
     {
         var leagues = Directory.GetFiles(Path.Combine(dir, "Leagues"), "*.json")

@@ -32,6 +32,19 @@ namespace RiseToGlory.Game
         public static GameApp Instance { get; private set; }
 
         public GameDatabase Db { get; private set; }
+        GameDatabase modernDb;
+        readonly System.Collections.Generic.Dictionary<string, GameDatabase> eraDbs = new System.Collections.Generic.Dictionary<string, GameDatabase>();
+
+        /// <summary>The present-day world for an empty id, otherwise a Classics era's (loaded once). Falls back to today's if missing.</summary>
+        public GameDatabase DatabaseFor(string eraId)
+        {
+            if (string.IsNullOrEmpty(eraId)) return modernDb;
+            if (!eraDbs.TryGetValue(eraId, out var db)) eraDbs[eraId] = db = GameData.LoadEra(eraId);
+            return db ?? modernDb;
+        }
+
+        /// <summary>Switch the world screens read from: "" for today, or a Classics era id.</summary>
+        public void UseEra(string eraId) => Db = DatabaseFor(eraId);
         public Career Career { get; private set; }
         public ChangelogFile Changelog { get; private set; }
 
@@ -56,7 +69,7 @@ namespace RiseToGlory.Game
             if (!tmpReady)
                 Debug.LogError("TextMeshPro essentials are missing. Use Window > TextMeshPro > Import TMP Essential Resources, then press Play again.");
 
-            Db = GameData.Load();
+            modernDb = Db = GameData.Load();
             Changelog = GameData.LoadChangelog();
             Prefs.Load();
 #if !UNITY_EDITOR
@@ -160,14 +173,18 @@ namespace RiseToGlory.Game
             if (newScreen) Motion.EnterScreen(screenRoot, first);   // a screen rebuilding itself doesn't fade again
         }
 
-        public void ShowMainMenu() => Show(new MainMenuScreen());
+        public void ShowMainMenu()
+        {
+            UseEra("");
+            Show(new MainMenuScreen());
+        }
 
         public void ShowTrophies()
         {
             if (Career != null) Show(new TrophyCabinetScreen());
         }
 
-        /// <summary>The save slot of the career being played (0-4 normal, 5-7 secret).</summary>
+        /// <summary>The save slot of the career being played (0-4 normal, 5-7 secret, 8-10 Classics).</summary>
         public int Slot { get; private set; }
 
         public void StartCareer(Career career, int slot)
@@ -182,6 +199,7 @@ namespace RiseToGlory.Game
         {
             var state = SaveSystem.Load(slot);
             if (state == null) return false;
+            UseEra(state.eraId);
             Career = new Career(Db, state);
             Slot = slot;
             Show(new HubScreen());

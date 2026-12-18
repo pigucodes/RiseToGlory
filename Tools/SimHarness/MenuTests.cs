@@ -19,6 +19,7 @@ static class MenuTests
         SecretPotentialAtLeastOverall();
         SecretStatsClamped();
         LatestSkipsUnreadable();
+        ClassicSlotsApart();
         Console.WriteLine(failures == 0 ? "MenuTests: all passed" : $"MenuTests: {failures} failure(s)");
         return failures == 0 ? 0 : 1;
     }
@@ -125,5 +126,15 @@ static class MenuTests
         Career.ApplyCustomStats(p, stats, 70);
         Check(p.attributes.pace == 99, $"pace clamps to 99, got {p.attributes.pace}");
         Check(p.attributes.shooting == 1, $"shooting clamps to 1, got {p.attributes.shooting}");
+    }
+
+    static void ClassicSlotsApart()
+    {
+        Check(SaveSlots.NormalSlots == 5 && SaveSlots.FirstSecretSlot == 5 && SaveSlots.SecretSlots == 3, "normal 0-4, secret 5-7");
+        Check(SaveSlots.FirstClassicSlot == 8 && SaveSlots.ClassicSlots == 3, "Classics slots 8-10");
+        Check(SaveSlots.FirstClassicSlot >= SaveSlots.FirstSecretSlot + SaveSlots.SecretSlots, "Classics slots after the secret ones");
+        // "Continue" on the main menu looks at normal slots only: a newer Classics save is never picked.
+        int latest = SaveSlots.Latest(SaveSlots.NormalSlots, s => s == 1 ? new DateTime(2026, 1, 1) : DateTime.MinValue, s => true);
+        Check(latest == 1, "Latest over normal slots picks slot 1");
     }
 }

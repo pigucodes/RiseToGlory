@@ -29,6 +29,37 @@ namespace RiseToGlory.Game
             return new GameDatabase(leagues, nations, events, cups, tournaments, legends);
         }
 
+        /// <summary>The Classics eras, in menu order.</summary>
+        public static readonly string[] EraIds = { "golden-age", "maradona-era", "samba-stars" };
+
+        /// <summary>A past era's world from Resources/Data/Eras/&lt;id&gt;: its own leagues, nations, cups and tournaments,
+        /// the shared events plus the era's own, and the shared legends. Null if the era's files are missing.</summary>
+        public static GameDatabase LoadEra(string eraId)
+        {
+            string dir = "Data/Eras/" + eraId + "/";
+            var eraAsset = Resources.Load<TextAsset>(dir + "era");
+            if (eraAsset == null) { Debug.LogWarning($"Era {eraId} has no era.json."); return null; }
+            var era = JsonUtility.FromJson<EraDef>(eraAsset.text);
+
+            var leagues = new List<LeagueFile>();
+            foreach (var asset in Resources.LoadAll<TextAsset>(dir + "Leagues"))
+            {
+                var file = JsonUtility.FromJson<LeagueFile>(asset.text);
+                if (file?.league != null) leagues.Add(file);
+                else Debug.LogWarning($"Era league file {asset.name} could not be read.");
+            }
+            T Read<T>(string path) where T : class
+            {
+                var a = Resources.Load<TextAsset>(path);
+                return a != null ? JsonUtility.FromJson<T>(a.text) : null;
+            }
+            var events = Read<EventsFile>("Data/events") ?? new EventsFile();
+            var eraEvents = Read<EventsFile>(dir + "events");
+            if (eraEvents != null) events.events.AddRange(eraEvents.events);
+            return new GameDatabase(leagues, Read<NationsFile>(dir + "nations"), events, Read<CupsFile>(dir + "cups"),
+                Read<TournamentsFile>(dir + "tournaments"), Read<LegendsFile>("Data/legends"), era);
+        }
+
         /// <summary>Version history and development stage (Data/changelog.json).</summary>
         public static ChangelogFile LoadChangelog()
         {
@@ -69,9 +100,11 @@ namespace RiseToGlory.Game
             }
         }
 
-        public const int NormalSlots = 5;          // slots 0-4
-        public const int FirstSecretSlot = 5;      // slots 5-7, only reachable from the secrets menu
-        public const int SecretSlots = 3;
+        public const int NormalSlots = SaveSlots.NormalSlots;
+        public const int FirstSecretSlot = SaveSlots.FirstSecretSlot;
+        public const int SecretSlots = SaveSlots.SecretSlots;
+        public const int FirstClassicSlot = SaveSlots.FirstClassicSlot;
+        public const int ClassicSlots = SaveSlots.ClassicSlots;
 
         /// <summary>When the slot was last saved, or DateTime.MinValue if empty.</summary>
         public static System.DateTime LastSaved(int slot) =>

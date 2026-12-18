@@ -5,6 +5,12 @@ namespace RiseToGlory.Core
     /// <summary>Rules about save slots that don't need the engine.</summary>
     public static class SaveSlots
     {
+        public const int NormalSlots = 5;          // slots 0-4, on the main menu
+        public const int FirstSecretSlot = 5;      // slots 5-7, only reachable from the secrets menu
+        public const int SecretSlots = 3;
+        public const int FirstClassicSlot = 8;     // slots 8-10, Classics careers in past eras
+        public const int ClassicSlots = 3;
+
         /// <summary>The most recently saved slot that can actually be read, or -1. A damaged newest save
         /// must never stop "continue" from reaching a good one.</summary>
         public static int Latest(int count, Func<int, DateTime> lastSaved, Func<int, bool> readable)

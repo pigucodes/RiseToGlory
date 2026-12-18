@@ -2,6 +2,7 @@ using System.Linq;
 using RiseToGlory.Core;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace RiseToGlory.Game
 {
@@ -41,21 +42,28 @@ namespace RiseToGlory.Game
                 var db = App.DatabaseFor(id);
                 var era = db?.Era;
                 bool selected = chosen == id;
-                var card = Ui.Panel(row, id, selected ? Ui.Panel2 : (Color?)null, 8, 24);
+                // Each era's card is a cover in that era's own look, on the Classics shelf.
+                var look = Themes.For(id);
+                Color text = Ui.Hex(look.text), muted = Ui.Hex(look.muted), accent = Ui.Hex(look.accent);
+                var card = Ui.Box(row, Ui.Hex(selected ? look.panel2 : look.panel), id);
+                Ui.Column(card, 8, 24);
+                card.sprite = Art.Panel(look.shape);
+                if (card.sprite != null) card.type = Image.Type.Sliced;
+                Ui.Frame(card, Art.Panel(look.shape, true), Ui.Hex(look.edge));
                 Ui.Size(card, -1, -1, 1, 1);
-                if (selected) Ui.Pin(Ui.Box(card.transform, Ui.Accent, "Edge").rectTransform, left: true, thickness: 5);
+                if (selected) Ui.Pin(Ui.Box(card.transform, accent, "Chosen").rectTransform, left: true, thickness: 6);
                 if (era == null)
                 {
                     Ui.Display(card.transform, id, 34, Ui.Muted);
                     Ui.Label(card.transform, "This era's data is missing.", 18, Ui.Bad);
                     continue;
                 }
-                Ui.Display(card.transform, $"{i + 1}", 26, Ui.Muted);
-                Ui.Display(card.transform, era.name, 44, selected ? Ui.Accent : Ui.Text, TextAlignmentOptions.Left, true, true);
-                Ui.Label(card.transform, $"From {era.startYear}", 20, Ui.Muted);
-                Ui.Label(card.transform, era.tagline, 19, Ui.Text);
+                Cover(Ui.Display(card.transform, $"{i + 1}", 26, muted), look, 26);
+                Cover(Ui.Display(card.transform, era.name, 44, selected ? accent : text, TextAlignmentOptions.Left, true, true), look, 44);
+                Body(Ui.Label(card.transform, $"From {era.startYear}", 20, muted), look);
+                Body(Ui.Label(card.transform, era.tagline, 19, text), look);
                 var greats = string.Join(", ", era.legends.Take(5).Select(l => l.name));
-                Ui.Label(card.transform, "Greats: " + greats, 17, Ui.Muted);
+                Body(Ui.Label(card.transform, "Greats: " + greats, 17, muted), look);
                 Ui.Size(Ui.Button(card.transform, selected ? "Chosen" : "Choose", () => Choose(id), selected ? Ui.ButtonPrimary : Ui.ButtonColor, 48, 20, null, Sound.Select), -1, 48);
             }
 
@@ -72,6 +80,18 @@ namespace RiseToGlory.Game
             Ui.Size(Ui.Button(choices, "Play as a legend", () => App.Show(new LegendPickerScreen(slot, chosen)), Ui.ButtonColor, 64, 24,
                 "Start as one of the era's greats, at their first club. The rest is up to you.", Sound.Select), 420, 64);
         }
+
+        /// <summary>Set a heading in an era's display face and style.</summary>
+        static void Cover(TextMeshProUGUI t, ThemeDef look, float size)
+        {
+            t.font = Fonts.DisplayFor(look);
+            t.fontStyle &= ~FontStyles.UpperCase;
+            if (look.displayUpper) t.fontStyle |= FontStyles.UpperCase;
+            t.characterSpacing = look.displaySpacing;
+            t.fontSizeMax = t.fontSize = size * look.displayScale;
+        }
+
+        static void Body(TextMeshProUGUI t, ThemeDef look) => t.font = Fonts.BodyFor(look);
 
         void Choose(string id)
         {

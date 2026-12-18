@@ -284,7 +284,7 @@ namespace RiseToGlory.Game
             var label = Ui.Label(feed, $"<mspace=0.6em>{minute}{pad}</mspace>{(bold ? "<b>" : "")}{t.text}{(bold ? "</b>" : "")}{score}", t.kind == TickKind.Goal ? 22 : 19, colour);
             label.transform.SetAsFirstSibling();
 
-            if (t.kind == TickKind.Goal) { punch = 1f; flashColour = t.forUs ? Ui.Good : Ui.Bad; }
+            if (t.kind == TickKind.Goal) { punch = 1f; flashColour = t.forUs ? Ui.Good : Ui.Bad; App.Jitter(0.15f); }
             if (t.mine && t.kind == TickKind.Goal && t.forUs)
             {
                 if (t.text.Contains("YOU SCORE")) goals++; else assists++;

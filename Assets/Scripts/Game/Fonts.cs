@@ -38,6 +38,12 @@ namespace RiseToGlory.Game
             DisplayBold = Get(t.displayBoldFont, barlowBold) ?? barlowBold ?? Display;
         }
 
+        /// <summary>A theme's display face without switching to it (the era picker draws each era's card in its own face).</summary>
+        public static TMP_FontAsset DisplayFor(ThemeDef t) => Get(t.displayFont, Get(Themes.Floodlit.displayFont, null)) ?? Display;
+
+        /// <summary>A theme's body face without switching to it.</summary>
+        public static TMP_FontAsset BodyFor(ThemeDef t) => Get(t.bodyFont, Get(Themes.Floodlit.bodyFont, null)) ?? Body;
+
         /// <summary>The font asset for a file, made once; <paramref name="glyphFallback"/> supplies glyphs it lacks.</summary>
         static TMP_FontAsset Get(string file, TMP_FontAsset glyphFallback)
         {

@@ -168,7 +168,7 @@ namespace RiseToGlory.Game
         }
 
         /// <summary>A shape's frame (border lines, shadow, gloss) over the whole of <paramref name="host"/>, outside its layout.</summary>
-        static Image Frame(Image host, Sprite sprite, Color colour, string name = "Frame")
+        public static Image Frame(Image host, Sprite sprite, Color colour, string name = "Frame")
         {
             var f = Box(host.transform, colour, name);
             f.raycastTarget = false;

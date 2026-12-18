@@ -55,6 +55,23 @@ namespace RiseToGlory.Game
 
         /// <summary>Draw and sound from now on in <paramref name="t"/> (null: Floodlit): colours, fonts, shapes, the
         /// background behind every screen, the overlay over it, and the sound set. Takes effect on the next screen built.</summary>
+        /// <summary>Jolt the TV scanlines for a moment (the Maradona Era's goals); nothing in themes without them.</summary>
+        public void Jitter(float seconds)
+        {
+            if (overlay != null && overlay.enabled) StartCoroutine(JitterRoutine(seconds));
+        }
+
+        System.Collections.IEnumerator JitterRoutine(float seconds)
+        {
+            var rt = overlay.rectTransform;
+            for (float t = 0; t < seconds; t += Time.unscaledDeltaTime)
+            {
+                rt.anchoredPosition = new Vector2(0, Random.Range(-3, 4));
+                yield return null;
+            }
+            rt.anchoredPosition = Vector2.zero;
+        }
+
         public void UseTheme(ThemeDef t)
         {
             t ??= Themes.Floodlit;

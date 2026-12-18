@@ -2,6 +2,7 @@ using System.Linq;
 using RiseToGlory.Core;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace RiseToGlory.Game
 {
@@ -28,6 +29,7 @@ namespace RiseToGlory.Game
                 mrt.sizeDelta = new Vector2(620, 620);
             }
 
+            BuildMasthead(page);
             BuildTopBar(page);
 
             var body = Ui.Rect(page, "Body");
@@ -38,6 +40,29 @@ namespace RiseToGlory.Game
             BuildPlayerCard(body);
             BuildCentre(body);
             BuildRight(body);
+        }
+
+        // ------------------------------------------------------------------ era touches
+
+        /// <summary>A line above the top bar in the Classics eras: the Golden Age's programme masthead, the Maradona Era's teletext page header.</summary>
+        void BuildMasthead(Transform parent)
+        {
+            string texture = Ui.Theme.texture;
+            if (texture == "halftone")
+            {
+                var line = Ui.Display(parent, "Official programme", 18, Ui.Muted, TextAlignmentOptions.Center);
+                line.fontStyle |= FontStyles.UpperCase;
+                line.characterSpacing = 8;
+                Ui.Size(line, -1, 22);
+            }
+            else if (texture == "scanlines")
+            {
+                var strip = Ui.Box(parent, Color.black, "Teletext");
+                Ui.Row(strip, 20, 0).padding = new RectOffset(14, 14, 2, 2);
+                Ui.Size(strip, -1, 30);
+                Ui.Size(Ui.Display(strip.transform, "P302  Rise to Glory", 22, Ui.Accent), -1, -1, 1);
+                Ui.Size(Ui.Display(strip.transform, $"{S.seasonYear}/{(S.seasonYear + 1) % 100:00}  Wk {S.week + 1}", 22, Ui.Text, TextAlignmentOptions.Right), 260);
+            }
         }
 
         // ------------------------------------------------------------------ top bar
@@ -437,6 +462,7 @@ namespace RiseToGlory.Game
         void FixtureBlock(Transform main, Career.UpcomingMatch nm)
         {
             var box = Ui.Panel(main, "Fixture", Ui.Panel2, 8, 16);
+            FixtureTouches(box, nm);
             Ui.Label(box.transform, $"{nm.competition}  <color={Ui.ColourTag(Ui.Muted)}>{nm.round}</color>", 20, Ui.Accent, FontStyles.Bold);
             var row = Ui.Rect(box.transform, "Teams");
             Ui.Row(row, 16, 0, TextAnchor.MiddleCenter).childForceExpandWidth = false;
@@ -446,6 +472,38 @@ namespace RiseToGlory.Game
             Ui.Size(Ui.Display(row, "vs", 24, Ui.Muted, TextAlignmentOptions.Center), 50);
             Ui.Size(Ui.Display(row, C.TeamName(nm.away), 34, Ui.Text, TextAlignmentOptions.Left, true, true), 300);
             Ui.TeamBadge(row, nm.away, 84);
+        }
+
+        /// <summary>Samba Stars split the fixture box in the home side's colour; the Golden Age stamps it "Match day".</summary>
+        void FixtureTouches(Image box, Career.UpcomingMatch nm)
+        {
+            string texture = Ui.Theme.texture;
+            if (texture == "stripes")
+            {
+                var home = App.Db.Club(nm.home);
+                if (home == null) return;
+                var half = Ui.Box(box.transform, Ui.Hex(home.primaryColour) * new Color(1, 1, 1, 0.4f), "HomeHalf");
+                half.raycastTarget = false;
+                half.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                var r = half.rectTransform;
+                r.anchorMin = Vector2.zero; r.anchorMax = new Vector2(0.5f, 1); r.offsetMin = r.offsetMax = Vector2.zero;
+            }
+            else if (texture == "halftone")
+            {
+                var stamp = Ui.Box(box.transform, Ui.Accent, "Stamp");
+                stamp.sprite = Art.Button("programme", true);
+                stamp.type = Image.Type.Sliced;
+                stamp.raycastTarget = false;
+                stamp.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                var r = stamp.rectTransform;
+                r.anchorMin = r.anchorMax = r.pivot = new Vector2(1, 1);
+                r.sizeDelta = new Vector2(150, 40);
+                r.anchoredPosition = new Vector2(-14, -10);
+                r.localEulerAngles = new Vector3(0, 0, 8);
+                var t = Ui.Display(stamp.transform, "Match day", 22, Ui.Accent, TextAlignmentOptions.Center);
+                t.fontStyle |= FontStyles.UpperCase;
+                Ui.Fill(t.rectTransform, 4);
+            }
         }
 
         static string CompetitionTag(Career.UpcomingMatch nm)

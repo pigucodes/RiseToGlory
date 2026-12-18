@@ -26,6 +26,7 @@ static class ThemeTests
         NotARecolour();
         FontFilesExist(Path.Combine(root, "Assets", "Resources", "Fonts"));
         NoHardCodedWhite(Path.Combine(root, "Assets", "Scripts", "Game"));
+        CabinetReadsOnItsShelves(Path.Combine(root, "Assets", "Scripts", "Game", "TrophyCabinetScreen.cs"));
         SoundSets();
         Console.WriteLine(failures == 0 ? "ThemeTests: all passed" : $"ThemeTests: {failures} failure(s)");
         return failures == 0 ? 0 : 1;
@@ -123,6 +124,30 @@ static class ThemeTests
                 Check(File.Exists(Path.Combine(fontDir, f + ".ttf")), $"{t.id}: font {f}.ttf is in Resources/Fonts");
         foreach (var family in new[] { "PlayfairDisplay", "CourierPrime", "VT323", "Archivo", "RussoOne", "Exo2" })
             Check(File.Exists(Path.Combine(fontDir, $"OFL-{family}.txt")), $"licence OFL-{family}.txt is in Resources/Fonts");
+    }
+
+    /// <summary>The trophy cabinet's shelves are the same near-black board in every theme, so text drawn on them
+    /// uses the cabinet's own light colours, not the theme's (dark on the Golden Age, which would vanish).</summary>
+    static void CabinetReadsOnItsShelves(string file)
+    {
+        const string board = "#07100B";
+        var src = File.ReadAllText(file);
+        Check(src.Contains($"Ui.Hex(\"{board}\")"), $"the cabinet backboard is still {board}");
+        foreach (var (name, hex, min) in new[] { ("ShelfText", Palette.Chalk, 4.5), ("ShelfMuted", Palette.ChalkDim, 4.5), ("ShelfAccent", Palette.Signal, 3.0) })
+        {
+            Check(src.Contains(name), $"cabinet defines {name}");
+            double c = ColourMath.Contrast(hex, board);
+            Check(c >= min, $"cabinet {name} on the backboard contrast {c:0.00} < {min}");
+        }
+        // The empty-cabinet panel and everything from Shelf() on draws on the board.
+        int shelf = src.IndexOf("void Shelf(", StringComparison.Ordinal);
+        Check(shelf > 0, "cabinet has a Shelf method");
+        var onBoard = src.Split('\n').Where(l => l.Contains("empty.transform")).ToList();
+        if (shelf > 0) onBoard.AddRange(src.Substring(shelf).Split('\n'));
+        foreach (var line in onBoard)
+            foreach (var token in new[] { "Ui.Text", "Ui.Muted", "Ui.Accent" })
+                Check(!System.Text.RegularExpressions.Regex.IsMatch(line, System.Text.RegularExpressions.Regex.Escape(token) + @"\b"),
+                    $"cabinet text on the shelves uses the theme's {token}: {line.Trim()}");
     }
 
     /// <summary>Screens take their colours from the theme: a fixed light-on-dark colour vanishes on the Golden Age's cream.

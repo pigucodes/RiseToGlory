@@ -14,6 +14,10 @@ namespace RiseToGlory.Game
         static readonly Color Wood = Ui.Hex("#4A3322");
         static readonly Color WoodEdge = Ui.Hex("#2A1C12");
         static readonly Color Backboard = Ui.Hex("#07100B");
+        // The shelves look the same in every theme, so text on them keeps light colours that read on the board.
+        static readonly Color ShelfText = Ui.Hex(RiseToGlory.Core.Palette.Chalk);
+        static readonly Color ShelfMuted = Ui.Hex(RiseToGlory.Core.Palette.ChalkDim);
+        static readonly Color ShelfAccent = Ui.Hex(RiseToGlory.Core.Palette.Signal);
 
         Career C => App.Career;
         CareerState S => C.S;
@@ -68,8 +72,8 @@ namespace RiseToGlory.Game
             if (groups.Count == 0)
             {
                 var empty = Ui.Panel(scroll, "Empty", Backboard, 8, 30);
-                Ui.Label(empty.transform, "Your cabinet is empty.", 28, Ui.Text, FontStyles.Bold, TextAlignmentOptions.Center);
-                Ui.Label(empty.transform, "Win a league title or a cup and it will take pride of place here.", 20, Ui.Muted, FontStyles.Normal, TextAlignmentOptions.Center);
+                Ui.Label(empty.transform, "Your cabinet is empty.", 28, ShelfText, FontStyles.Bold, TextAlignmentOptions.Center);
+                Ui.Label(empty.transform, "Win a league title or a cup and it will take pride of place here.", 20, ShelfMuted, FontStyles.Normal, TextAlignmentOptions.Center);
             }
             else
             {
@@ -95,7 +99,7 @@ namespace RiseToGlory.Game
                 Ui.Size(row, -1, rows * 196 + (rows - 1) * 12);
                 foreach (var m in missing)
                 {
-                    var cell = Ui.Box(row, new Color(1, 1, 1, 0.03f), "Locked");
+                    var cell = Ui.Box(row, Ui.Tint(0.03f), "Locked");
                     Ui.Column(cell, 4, 8, TextAnchor.UpperCenter);
                     Ui.Icon(cell.transform, Ui.TrophySprite(m.Value), 140, new Color(0, 0, 0, 0.55f));
                     Ui.Label(cell.transform, m.Key, 16, Ui.Muted, FontStyles.Normal, TextAlignmentOptions.Center);
@@ -138,15 +142,15 @@ namespace RiseToGlory.Game
             Ui.Size(cell, 250, 350);
 
             // Count badge sits above the trophy so it never covers it
-            string badge = g.wins.Count > 1 ? $"<color={Ui.ColourTag(Ui.Accent)}><b>x{g.wins.Count}</b></color>" : " ";
-            Ui.Size(Ui.Display(cell, badge, 30, Ui.Accent, TextAlignmentOptions.Center, false, true), 250, 32);
+            string badge = g.wins.Count > 1 ? $"<color={Ui.ColourTag(ShelfAccent)}><b>x{g.wins.Count}</b></color>" : " ";
+            Ui.Size(Ui.Display(cell, badge, 30, ShelfAccent, TextAlignmentOptions.Center, false, true), 250, 32);
 
             float size = g.kind == "youth" ? 170 : 230;
             var icon = Ui.Icon(cell, Ui.TrophySprite(g.icon), size);
             icon.raycastTarget = true;
             icon.gameObject.AddComponent<Tooltip>().text = TooltipText(g);
 
-            Ui.Size(Ui.Display(cell, g.name, 22, Ui.Text, TextAlignmentOptions.Center), 250, 28);
+            Ui.Size(Ui.Display(cell, g.name, 22, ShelfText, TextAlignmentOptions.Center), 250, 28);
             bool summer = g.kind == "international";   // dated by the summer it's played in
             string seasons = summer
                 ? string.Join(", ", g.wins.Select(t => $"{t.seasonYear + 1}"))
@@ -154,7 +158,7 @@ namespace RiseToGlory.Game
             if (seasons.Length > 34) seasons = summer
                 ? $"{g.wins.Count} times, last {g.wins.Last().seasonYear + 1}"
                 : $"{g.wins.Count} times, last {g.wins.Last().seasonYear}/{(g.wins.Last().seasonYear + 1) % 100:00}";
-            Ui.Size(Ui.Label(cell, seasons, 15, Ui.Muted, FontStyles.Normal, TextAlignmentOptions.Center), 250, 24);
+            Ui.Size(Ui.Label(cell, seasons, 15, ShelfMuted, FontStyles.Normal, TextAlignmentOptions.Center), 250, 24);
         }
 
         string TooltipText(Group g)

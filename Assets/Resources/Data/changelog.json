@@ -2,6 +2,18 @@
   "stage": "Pre-alpha testing",
   "versions": [
     {
+      "version": "0.8.0",
+      "date": "2026-12-18",
+      "title": "International football",
+      "changes": [
+        "Play for your country: 146 national teams with real strengths. Get called up when you're good enough for your nation, and earn caps and international goals (shown on the player card).",
+        "Four international weeks a season, with qualifiers and friendlies against teams from your confederation. Not called up? The week passes and the news tells you why.",
+        "Summer tournaments on the real cycle: the World Cup (48 teams, 2030 and every four years), the Euros, Copa America, Africa Cup of Nations, Asian Cup and Gold Cup. Group stage, then knockouts with penalties, one match at a time.",
+        "Lift the World Cup with its own trophy in the cabinet. International trophies also count towards the Ballon d'Or.",
+        "Flags on the ticker, the hub and the group table for international games. Transfer values for the very best players are a little lower so the richest clubs can still afford them."
+      ]
+    },
+    {
       "version": "0.7.1",
       "date": "2026-12-17",
       "title": "Better portraits",

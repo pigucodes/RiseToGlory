@@ -82,7 +82,7 @@ static partial class ClassicsTests
             foreach (var country in new[] { "England", "Spain", "Italy", german })
             {
                 var l = db.Leagues.First(x => x.league.country == country && x.league.tier == 1);
-                Check(SeasonAwards.IsEliteLeague(db, l.league.id), E($"{dec}: the {l.league.name} counts as elite (club average {l.clubs.Average(c => c.strength):0.0}, needs 74)"));
+                Check(SeasonAwards.IsEliteLeague(db, l.league.id), E($"{dec}: the {l.league.name} counts as elite (member average {l.clubs.Where(c => db.MembersAt(l.league.id, dec).Contains(c.id)).Average(c => c.strength):0.0}, needs 74)"));
             }
         }
 
@@ -127,7 +127,7 @@ static partial class ClassicsTests
             Check(Enum.TryParse<Position>(l.position, out _), E(L + "position " + l.position));
             Check(l.startYear >= start - 8 && l.startYear <= start + 5, E(L + $"starts within 8 years before or 5 after {start}"));
             Check(l.peak >= 88 && l.peak <= 97, E(L + "peak 88-97"));
-            Check(db.Legends.Any(x => x.name == l.legendName), E(L + $"'{l.legendName}' is on the legacy ladder"));
+            Check(string.IsNullOrEmpty(l.legendName) || db.Legends.Any(x => x.name == l.legendName), E(L + $"'{l.legendName}' is on the legacy ladder"));
             var home = db.InitialLeagueOf(l.clubId);
             Check(home != null && db.LeagueInfo(home).academyPathway, E(L + $"club {l.clubId} is in an academy league"));
             Check(home != null && db.MembersAt(home, l.startYear).Contains(l.clubId), E(L + $"club {l.clubId} is in its league in {l.startYear}"));

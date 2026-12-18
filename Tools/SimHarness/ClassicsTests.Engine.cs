@@ -14,6 +14,20 @@ static partial class ClassicsTests
         EraEventsCupsMoneyAwards();
         LegendStart();
         CupYears();
+        EliteByMembers();
+    }
+
+    /// <summary>In an era a league is elite by the clubs in it that year, not every club its file names.</summary>
+    static void EliteByMembers()
+    {
+        var db = MiniEra();
+        var l1 = db.LeagueFile("l1");
+        foreach (var c in l1.clubs) foreach (var d in c.decades) d.strength = 80;
+        l1.clubs.First(c => c.id == "e").decades.ForEach(d => d.strength = 20);   // e: weak, only in the 1960s list
+        db.ApplyEraYear(1955);
+        Check(SeasonAwards.IsEliteLeague(db, "l1"), "1955: a weak club outside the league doesn't drag it down");
+        db.ApplyEraYear(1965);
+        Check(!SeasonAwards.IsEliteLeague(db, "l1"), "1965: the weak club is in it now");
     }
 
     /// <summary>Cups that only existed in some years (the League Cup from 1960), and South America's continental cup.</summary>

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace RiseToGlory.Core
@@ -46,7 +47,14 @@ namespace RiseToGlory.Core
         {
             var file = db.LeagueFile(leagueId);
             if (file == null || file.league.tier != 1 || file.clubs.Count == 0) return false;
-            return file.clubs.Average(c => c.strength) >= EliteLeagueStrength;
+            var clubs = file.clubs;
+            if (file.decades != null && file.decades.Count > 0 && db.EraYear > 0)
+            {
+                var ids = new HashSet<string>(db.MembersAt(leagueId, db.EraYear));   // an era league: the clubs in it this year
+                clubs = clubs.FindAll(c => ids.Contains(c.id));
+                if (clubs.Count == 0) return false;
+            }
+            return clubs.Average(c => c.strength) >= EliteLeagueStrength;
         }
     }
 }

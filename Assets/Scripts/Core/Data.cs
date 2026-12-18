@@ -417,8 +417,12 @@ namespace RiseToGlory.Core
         }
 
         /// <summary>Sets club and nation levels to their decade for this year. Depends only on the year, so it can run any time.</summary>
+        /// <summary>The year ApplyEraYear last set the era up for (0 = never).</summary>
+        public int EraYear { get; private set; }
+
         public void ApplyEraYear(int year)
         {
+            EraYear = year;
             foreach (var c in clubs.Values)
             {
                 if (c.decades == null || c.decades.Count == 0) continue;

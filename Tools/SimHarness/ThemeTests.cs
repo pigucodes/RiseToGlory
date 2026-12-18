@@ -26,6 +26,7 @@ static class ThemeTests
         NotARecolour();
         FontFilesExist(Path.Combine(root, "Assets", "Resources", "Fonts"));
         NoHardCodedWhite(Path.Combine(root, "Assets", "Scripts", "Game"));
+        SoundSets();
         Console.WriteLine(failures == 0 ? "ThemeTests: all passed" : $"ThemeTests: {failures} failure(s)");
         return failures == 0 ? 0 : 1;
     }
@@ -140,5 +141,46 @@ static class ThemeTests
                     Check(false, $"{Path.GetFileName(file)}:{i + 1} hard-codes a colour instead of using the theme: {lines[i].Trim()}");
             }
         }
+    }
+
+    /// <summary>Every theme's sounds are real clips: not empty or silent, never clipping, not too long, the same every
+    /// time, and each set sounds different from the others.</summary>
+    static void SoundSets()
+    {
+        const int sr = 44100;
+        var sets = new[] { "programme", "typewriter", "synth", "digital" };
+        Check(sets.SequenceEqual(ThemeSounds.Sets), "the sound sets are programme, typewriter, synth and digital");
+        foreach (var t in Themes.All)
+            Check(t.soundSet == "floodlit" || ThemeSounds.Sets.Contains(t.soundSet), $"{t.id}: sound set {t.soundSet} exists");
+        foreach (var set in sets)
+        {
+            Check(ThemeSounds.Make(set, ThemeSound.Click, 0, sr) != null && ThemeSounds.Make(set, ThemeSound.Confirm, 0, sr) != null,
+                $"{set} has its own Click and Confirm");
+            foreach (ThemeSound kind in Enum.GetValues(typeof(ThemeSound)))
+                for (int v = 0; v < 3; v++)
+                {
+                    var a = ThemeSounds.Make(set, kind, v, sr);
+                    if (a == null) continue;
+                    string what = $"{set} {kind} #{v}";
+                    Check(a.Length > 0 && a.Length <= ThemeSounds.MaxSeconds(kind) * sr, $"{what}: {a.Length} samples, at most {ThemeSounds.MaxSeconds(kind)}s");
+                    Check(a.All(x => !float.IsNaN(x) && !float.IsInfinity(x)), $"{what}: every sample is a number");
+                    float peak = a.Length == 0 ? 0 : a.Max(x => Math.Abs(x));
+                    Check(peak >= 0.05f && peak <= 1f, $"{what}: peak {peak:0.000} between 0.05 and 1");
+                    Check(a.SequenceEqual(ThemeSounds.Make(set, kind, v, sr)), $"{what}: the same every time");
+                }
+        }
+        foreach (ThemeSound kind in Enum.GetValues(typeof(ThemeSound)))
+            for (int i = 0; i < sets.Length; i++)
+                for (int j = i + 1; j < sets.Length; j++)
+                {
+                    var a = ThemeSounds.Make(sets[i], kind, 0, sr);
+                    var b = ThemeSounds.Make(sets[j], kind, 0, sr);
+                    if (a == null || b == null) continue;
+                    int n = Math.Min(a.Length, b.Length);
+                    double sum = 0;
+                    for (int k = 0; k < n; k++) sum += (a[k] - b[k]) * (a[k] - b[k]);
+                    double rms = Math.Sqrt(sum / Math.Max(1, n));
+                    Check(rms > 0.02, $"{kind}: {sets[i]} and {sets[j]} sound different (RMS difference {rms:0.000})");
+                }
     }
 }

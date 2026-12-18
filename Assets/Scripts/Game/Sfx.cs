@@ -66,16 +66,55 @@ namespace RiseToGlory.Game
                 instance.pool[i] = src;
             }
             instance.BuildAll();
+            foreach (var kv in instance.clips) instance.ownClips[kv.Key] = kv.Value;
+        }
+
+        /// <summary>Play the given theme's sound set from now on ("floodlit" is the game's own sounds). A set replaces
+        /// some sounds (see Core/ThemeSounds.cs) and keeps the game's own for the rest; each set is built once.</summary>
+        public static void UseSet(string set)
+        {
+            if (instance != null) instance.Switch(string.IsNullOrEmpty(set) ? "floodlit" : set);
+        }
+
+        readonly Dictionary<Sound, List<AudioClip>> ownClips = new Dictionary<Sound, List<AudioClip>>();
+        readonly Dictionary<string, Dictionary<Sound, List<AudioClip>>> sets = new Dictionary<string, Dictionary<Sound, List<AudioClip>>>();
+        string activeSet = "floodlit";
+
+        void Switch(string set)
+        {
+            if (set == activeSet) return;
+            activeSet = set;
+            clips.Clear();
+            foreach (var kv in ownClips) clips[kv.Key] = kv.Value;
+            lastVariant.Clear();
+            if (set == "floodlit") return;
+            if (!sets.TryGetValue(set, out var replaced)) sets[set] = replaced = BuildSet(set);
+            foreach (var kv in replaced) clips[kv.Key] = kv.Value;
+        }
+
+        static Dictionary<Sound, List<AudioClip>> BuildSet(string set)
+        {
+            var result = new Dictionary<Sound, List<AudioClip>>();
+            foreach (ThemeSound kind in Enum.GetValues(typeof(ThemeSound)))
+            {
+                var sound = (Sound)Enum.Parse(typeof(Sound), kind.ToString());
+                var list = new List<AudioClip>();
+                for (int v = 0; v < 3; v++)
+                {
+                    var data = ThemeSounds.Make(set, kind, v, SR);
+                    if (data == null) break;
+                    var clip = AudioClip.Create($"{set}_{kind}_{v}", data.Length, 1, SR, false);
+                    clip.SetData(data, 0);
+                    list.Add(clip);
+                }
+                if (list.Count > 0) result[sound] = list;
+            }
+            return result;
         }
 
         /// <summary>Play a sound, optionally after a delay in seconds.</summary>
         /// <param name="skipping">True when the player is skipping a match: whistles and crowd stay quiet if the
         /// "quiet when skipping" setting is on.</param>
-        /// <summary>Play the given theme's sound set from now on ("floodlit" is the game's own sounds).</summary>
-        public static void UseSet(string set)
-        {
-        }
-
         public static void Play(Sound s, float delay = 0f, float volumeScale = 1f, bool skipping = false)
         {
             if (instance == null) return;

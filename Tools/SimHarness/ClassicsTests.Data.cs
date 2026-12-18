@@ -37,6 +37,28 @@ static partial class ClassicsTests
         Check(found > 0, "no eras found in Data/Eras");
     }
 
+    static Dictionary<string, string> modernCrests;
+
+    /// <summary>Crest file name to the name of the modern club that owns it.</summary>
+    static Dictionary<string, string> ModernCrestOwners(string dataDir)
+    {
+        if (modernCrests != null) return modernCrests;
+        modernCrests = new Dictionary<string, string>();
+        foreach (var c in Program.LoadDb(dataDir).AllClubs)
+            if (!string.IsNullOrEmpty(c.crest)) modernCrests[c.crest] = c.name;
+        return modernCrests;
+    }
+
+    /// <summary>Two names are the same club when they share a word of three letters or more, accents ignored
+    /// ("Roma" and "AS Roma", not "Ajax" and "AJ Auxerre").</summary>
+    internal static bool SameClubName(string a, string b)
+    {
+        static IEnumerable<string> Words(string s) => new string(s.Normalize(System.Text.NormalizationForm.FormD)
+                .Where(ch => System.Globalization.CharUnicodeInfo.GetUnicodeCategory(ch) != System.Globalization.UnicodeCategory.NonSpacingMark).ToArray())
+            .ToLowerInvariant().Split(' ', '-', '.').Where(w => w.Length >= 3 && !w.All(char.IsDigit));
+        return Words(a).Intersect(Words(b)).Any();
+    }
+
     static void ValidateEra(GameDatabase db, string id, int start, int[] decades, string dataDir)
     {
         string E(string s) => id + ": " + s;
@@ -86,6 +108,8 @@ static partial class ClassicsTests
             Check(c.decades.Select(d => d.from).SequenceEqual(decades), E($"club {c.id} rated for each decade, got {string.Join("/", c.decades.Select(d => d.from))}"));
             Check(c.decades.All(d => d.strength >= 40 && d.strength <= 95), E($"club {c.id} strengths 40-95"));
             Check(string.IsNullOrEmpty(c.crest) || File.Exists(Path.Combine(crestDir, c.crest + ".png")), E($"club {c.id} crest {c.crest} exists"));
+            if (!string.IsNullOrEmpty(c.crest) && ModernCrestOwners(dataDir).TryGetValue(c.crest, out var owner))
+                Check(SameClubName(c.name, owner), E($"{c.name} wears the crest of {owner} ({c.crest})"));
         }
         foreach (var dec in decades)
         {

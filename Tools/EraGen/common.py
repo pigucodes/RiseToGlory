@@ -1,6 +1,6 @@
 # Builds the Classics era JSON under Assets/Resources/Data/Eras/<id>/. Run: python -X utf8 <era>.py
 # Shared Classics data: nations (strength per decade 1950..2010), tournaments with real years, and the JSON builder.
-import json, os, sys
+import json, os, re, sys, unicodedata
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Assets", "Resources")
 DECADES = [1950, 1960, 1970, 1980, 1990, 2000, 2010]
@@ -177,9 +177,40 @@ def rep_of(s):
     return max(15, min(99, int(round((s - 52) * 2.6))))
 
 
+_modern_crests = None
+
+
+def modern_crest_owners():
+    """Crest file name -> name of the modern club that owns it."""
+    global _modern_crests
+    if _modern_crests is None:
+        _modern_crests = {}
+        folder = os.path.join(ROOT, "Data", "Leagues")
+        for f in os.listdir(folder):
+            if f.endswith(".json"):
+                with open(os.path.join(folder, f), encoding="utf-8") as fh:
+                    for c in json.load(fh).get("clubs", []):
+                        if c.get("crest"):
+                            _modern_crests[c["crest"]] = c["name"]
+    return _modern_crests
+
+
+def _words(name):
+    plain = "".join(ch for ch in unicodedata.normalize("NFD", name) if unicodedata.category(ch) != "Mn").lower()
+    return {w for w in re.split(r"[ \-.]", plain) if len(w) >= 3 and not w.isdigit()}
+
+
+def same_club_name(a, b):
+    """Same club when the names share a word of three letters or more ("Roma" and "AS Roma", not "Ajax" and "AJ Auxerre")."""
+    return bool(_words(a) & _words(b))
+
+
 def club(id, name, short, c1, c2, strengths, decades, crest=""):
     if crest and not os.path.exists(os.path.join(ROOT, "Crests", crest + ".png")):
         crest = ""
+    owner = modern_crest_owners().get(crest) if crest else None
+    if owner and not same_club_name(name, owner):
+        crest = ""   # the file is another club's crest that happens to share the id
     ds = [{"from": d, "strength": s, "reputation": rep_of(s), "academy": max(40, min(95, s - 3))} for d, s in zip(decades, strengths)]
     return {"id": id, "name": name, "shortName": short, "strength": strengths[0], "reputation": rep_of(strengths[0]),
             "academy": max(40, min(95, strengths[0] - 3)), "primaryColour": c1, "secondaryColour": c2, "crest": crest,

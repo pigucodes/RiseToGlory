@@ -30,7 +30,8 @@ static class Program
             int intl = InternationalTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
             int legacy = LegacyTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
             int classics = ClassicsTests.Run(DataDir);
-            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl | legacy | classics;
+            int themes = ThemeTests.Run(root);
+            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl | legacy | classics | themes;
         }
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;

@@ -1,0 +1,112 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using RiseToGlory.Core;
+
+/// <summary>The themes for each mode and era: Floodlit unchanged, everything readable, every era more than a recolour.</summary>
+static class ThemeTests
+{
+    static int failures;
+
+    static void Check(bool ok, string what)
+    {
+        if (ok) return;
+        failures++;
+        Console.WriteLine("FAIL: " + what);
+    }
+
+    public static int Run(string root)
+    {
+        failures = 0;
+        FloodlitIsToday();
+        Contrast();
+        MenuIsFloodlit();
+        EraThemesNamed(Path.Combine(root, "Assets", "Resources", "Data"));
+        NotARecolour();
+        Console.WriteLine(failures == 0 ? "ThemeTests: all passed" : $"ThemeTests: {failures} failure(s)");
+        return failures == 0 ? 0 : 1;
+    }
+
+    static bool Same(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+
+    static void FloodlitIsToday()
+    {
+        var t = Themes.Floodlit;
+        var pairs = new (string name, string theme, string today)[]
+        {
+            ("bg", t.bg, Palette.Night), ("panel", t.panel, Palette.Panel), ("panel2", t.panel2, Palette.Panel2), ("track", t.track, Palette.Track),
+            ("text", t.text, Palette.Chalk), ("muted", t.muted, Palette.ChalkDim), ("accent", t.accent, Palette.Signal), ("accentInk", t.accentInk, Palette.SignalInk),
+            ("good", t.good, Palette.Grass), ("bad", t.bad, Palette.Card), ("warn", t.warn, Palette.Amber), ("ghost", t.ghost, Palette.Ghost),
+        };
+        foreach (var (name, theme, today) in pairs) Check(Same(theme, today), $"Floodlit {name} is {theme}, today it's {today}");
+        for (int v = 1; v <= 99; v++) Check(Same(t.StatColour(v), Palette.StatColour(v)), $"Floodlit stat colour {v} changed");
+        Check(t.displayFont == "BarlowCondensed-SemiBold" && t.displayBoldFont == "BarlowCondensed-Bold" && t.bodyFont == "Barlow-Regular" && t.bodyBoldFont == "Barlow-Medium", "Floodlit fonts are Barlow");
+        Check(t.displayUpper && Math.Abs(t.displaySpacing - 1.5f) < 0.001f, "Floodlit display text: capitals, spacing 1.5");
+        Check(t.shape == "cut" && t.texture == "pitch" && t.soundSet == "floodlit", "Floodlit shape, texture and sounds unchanged");
+    }
+
+    static void AtLeast(ThemeDef t, string fg, string fgName, string bg, string bgName, double min)
+    {
+        double c = ColourMath.Contrast(fg, bg);
+        Check(c >= min, $"{t.id}: {fgName} on {bgName} contrast {c:0.00} < {min}");
+    }
+
+    static void Contrast()
+    {
+        foreach (var t in Themes.All)
+        {
+            var surfaces = new[] { (t.bg, "bg"), (t.panel, "panel"), (t.panel2, "panel2") };
+            foreach (var (s, n) in surfaces)
+            {
+                AtLeast(t, t.text, "text", s, n, 7);
+                AtLeast(t, t.muted, "muted", s, n, 4.5);
+            }
+            AtLeast(t, t.accent, "accent", t.bg, "bg", 3);
+            AtLeast(t, t.accent, "accent", t.panel, "panel", 3);
+            AtLeast(t, t.accentInk, "accentInk", t.accent, "accent", 4.5);
+            // Floodlit keeps today's checks (against the background, VisualTests); new themes must read on their panels.
+            var (under, underName) = t == Themes.Floodlit ? (t.bg, "bg") : (t.panel, "panel");
+            AtLeast(t, t.good, "good", under, underName, 4.5);
+            AtLeast(t, t.bad, "bad", under, underName, 4.5);
+            AtLeast(t, t.warn, "warn", under, underName, 4.5);
+            Check(t.statTiers != null && t.statTiers.Length == 5, $"{t.id}: five stat tiers");
+            foreach (var tier in t.statTiers ?? new string[0])
+            {
+                AtLeast(t, tier, "stat tier " + tier, under, underName, 4.5);
+                Check(!Same(tier, t.accent), $"{t.id}: stat tier {tier} borrows the accent colour");
+            }
+        }
+    }
+
+    static void MenuIsFloodlit()
+    {
+        Check(Themes.For("") == Themes.Floodlit && Themes.For(null) == Themes.Floodlit, "the modern game and main menu use Floodlit");
+        Check(Themes.For("golden-age") == Themes.GoldenAge, "golden-age theme");
+        Check(Themes.For("maradona-era") == Themes.MaradonaEra, "maradona-era theme");
+        Check(Themes.For("samba-stars") == Themes.SambaStars, "samba-stars theme");
+        Check(Themes.For("nope") == Themes.Floodlit && Themes.Get("nope") == Themes.Floodlit, "an unknown theme falls back to Floodlit");
+        Check(Themes.Get("classics-menu") == Themes.ClassicsMenu, "classics-menu theme by id");
+        Check(Themes.All.Count == 5, "five themes");
+    }
+
+    static void EraThemesNamed(string dataDir)
+    {
+        foreach (var id in new[] { "golden-age", "maradona-era", "samba-stars" })
+        {
+            var db = Program.LoadEra(dataDir, id);
+            Check(db != null && Themes.Get(db.Era.theme).id == db.Era.theme, $"era {id} names a theme that exists ({db?.Era?.theme})");
+        }
+    }
+
+    static void NotARecolour()
+    {
+        var all = Themes.All;
+        foreach (var (name, pick) in new (string, Func<ThemeDef, string>)[] { ("texture", t => t.texture), ("sound set", t => t.soundSet) })
+            Check(all.Select(pick).Distinct().Count() == all.Count, $"every theme has its own {name}");
+        // The Classics menu is a shelf of programmes, so it shares the Golden Age's shapes and typefaces; Floodlit and the eras all differ.
+        var eras = new[] { Themes.Floodlit, Themes.GoldenAge, Themes.MaradonaEra, Themes.SambaStars };
+        Check(eras.Select(t => t.shape).Distinct().Count() == eras.Length, "Floodlit and each era have their own shapes");
+        Check(eras.Select(t => t.displayFont).Distinct().Count() == eras.Length, "Floodlit and each era have their own display font");
+    }
+}

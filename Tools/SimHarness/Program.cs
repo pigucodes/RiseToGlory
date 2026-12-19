@@ -18,6 +18,8 @@ static class Program
             return SquadTests.Run(LoadDb(Path.Combine(DataDir)));
         if (args.Length > 1 && args[0] == "test" && args[1] == "manager")
             return ManagerTests.Run(LoadDb(DataDir));
+        if (args.Length > 1 && args[0] == "test" && args[1] == "classicmanager")
+            return ClassicManagerTests.Run(DataDir);
         if (args.Length > 0 && args[0] == "test")
         {
             int visual = VisualTests.Run(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Assets", "Resources", "Data")));
@@ -37,7 +39,8 @@ static class Program
             int themes = ThemeTests.Run(root);
             int squads = SquadTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
             int manager = ManagerTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
-            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl | legacy | classics | themes | squads | manager;
+            int classicManager = ClassicManagerTests.Run(DataDir);
+            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl | legacy | classics | themes | squads | manager | classicManager;
         }
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;
@@ -210,7 +213,24 @@ static class Program
         var eraEvents = Read<EventsFile>(Path.Combine(dir, "events.json"));
         if (eraEvents != null) events.events.AddRange(eraEvents.events);
         return new GameDatabase(leagues, Read<NationsFile>(Path.Combine(dir, "nations.json")), events, Read<CupsFile>(Path.Combine(dir, "cups.json")),
-            Read<TournamentsFile>(Path.Combine(dir, "tournaments.json")), Read<LegendsFile>(Path.Combine(dataDir, "legends.json")), era);
+            Read<TournamentsFile>(Path.Combine(dir, "tournaments.json")), Read<LegendsFile>(Path.Combine(dataDir, "legends.json")), era)
+        {
+            Squads = EraSquads(Path.Combine(dir, "squads.json")),
+        };
+    }
+
+    static readonly Dictionary<string, SquadDatabase> eraSquadCache = new Dictionary<string, SquadDatabase>();
+
+    static SquadDatabase EraSquads(string path)
+    {
+        if (eraSquadCache.TryGetValue(path, out var c)) return c;
+        SquadDatabase db = null;
+        if (File.Exists(path))
+        {
+            var f = JsonSerializer.Deserialize<EraPeopleFile>(File.ReadAllText(path), Json);
+            if (f?.players != null && f.players.Count > 0) db = new SquadDatabase(null, null, null) { EraPeople = f.players };
+        }
+        return eraSquadCache[path] = db;
     }
 
     internal static GameDatabase LoadDb(string dir)

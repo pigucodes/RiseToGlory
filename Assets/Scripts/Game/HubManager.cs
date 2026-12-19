@@ -36,9 +36,9 @@ namespace RiseToGlory.Game
             if (!m.unemployed)
             {
                 Section(card.transform, "Money");
-                Ui.Label(card.transform, $"Transfer budget  <b><color={Ui.ColourTag(Ui.Accent)}>{Career.FormatMoney(C.M.budget)}</color></b>", 20);
+                Ui.Label(card.transform, $"Transfer budget  <b><color={Ui.ColourTag(Ui.Accent)}>{C.Money(C.M.budget)}</color></b>", 20);
                 int bill = C.WageBill(S.clubId);
-                Ui.Label(card.transform, $"Wages  £{bill:N0} <color={Ui.ColourTag(Ui.Muted)}>of £{m.wageBudget:N0} a week</color>", 19, bill > m.wageBudget ? Ui.Warn : Ui.Text);
+                Ui.Label(card.transform, $"Wages  {C.WageText(bill)} <color={Ui.ColourTag(Ui.Muted)}>of {C.WageText(m.wageBudget)} a week</color>", 19, bill > m.wageBudget ? Ui.Warn : Ui.Text);
                 Ui.Label(card.transform, C.TransferWindowOpen ? $"<color={Ui.ColourTag(Ui.Good)}>{C.WindowName} open</color>" : $"<color={Ui.ColourTag(Ui.Muted)}>Transfer window shut</color>", 18);
 
                 Section(card.transform, "Team");
@@ -60,7 +60,7 @@ namespace RiseToGlory.Game
             Ui.Size(Ui.Button(parent, "Team & tactics  (Q)", () => App.Show(new TacticsScreen()), Ui.ButtonColor, 46, 18,
                 "Pick your eleven, the formation and how you play.", Sound.Select), 0, 46, 1);
             var t = Ui.Button(parent, C.TransferWindowOpen ? "Transfers  (B)" : "Transfers (shut)", () => App.Show(new TransferScreen()), Ui.ButtonColor, 46, 18,
-                C.TransferWindowOpen ? $"Buy, sell and release players. {Career.FormatMoney(C.M.budget)} to spend." : "The window opens in the summer and for three weeks in January.", Sound.Select);
+                C.TransferWindowOpen ? $"Buy, sell and release players. {C.Money(C.M.budget)} to spend." : "The window opens in the summer and for three weeks in January.", Sound.Select);
             t.interactable = C.TransferWindowOpen;
             Ui.Size(t, 0, 46, 1);
         }

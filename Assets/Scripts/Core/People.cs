@@ -81,8 +81,26 @@ namespace RiseToGlory.Core
         /// <summary>Copy the shipped squads into a new career. Null when the world has none (the Classics eras).</summary>
         public static PeopleState Start(GameDatabase db, int seasonYear)
         {
-            if (db?.Squads == null || db.Era != null) return null;
+            if (db?.Squads == null) return null;
+            if (db.Era != null && db.Squads.EraPeople == null) return null;
             var s = new PeopleState { year = seasonYear };
+            if (db.Era != null)
+            {
+                var inPlay = new HashSet<string>(db.Leagues.SelectMany(l => db.MembersAt(l.league.id, seasonYear)));
+                foreach (var e in db.Squads.EraPeople)
+                {
+                    var sp = e.SpellIn(seasonYear);
+                    if (sp != null && inPlay.Contains(sp.clubId) && seasonYear - e.BirthYear <= 38) s.players.Add(FromEra(e, sp.clubId, seasonYear));
+                }
+                foreach (var p in s.players) Prepare(p, seasonYear, db);
+                foreach (var c in db.AllClubs.Where(c => inPlay.Contains(c.id)))
+                {
+                    FillSquad(s, db, c, seasonYear, new Rng(Rng.Seeded((uint)(c.id.GetHashCode() ^ seasonYear))), 18);
+                    float lvl = s.BestEleven(c.id);
+                    if (lvl > 0) s.baseLevels.Add(new ClubLevel { clubId = c.id, level = lvl });
+                }
+                return s;
+            }
             foreach (var c in db.AllClubs)
                 if (db.Squads.ByClub.TryGetValue(c.id, out var squad))
                     s.players.AddRange(squad.Select(p => p.Clone()));
@@ -94,6 +112,65 @@ namespace RiseToGlory.Core
                 if (lvl > 0) s.baseLevels.Add(new ClubLevel { clubId = c.id, level = lvl });
             }
             return s;
+        }
+
+        /// <summary>A past era's real player as he was in a season, at a club.</summary>
+        public static SquadPlayer FromEra(EraPerson e, string clubId, int seasonYear)
+        {
+            int age = seasonYear - e.BirthYear;
+            int ovr = EraPerson.RatingAt(e.peak, age);
+            var spell = e.SpellIn(seasonYear);
+            return new SquadPlayer
+            {
+                id = e.id, name = e.name, clubId = clubId, pos = e.pos, nation = e.nation, born = e.born,
+                ovr = ovr, pot = Math.Max(ovr, e.peak), foot = "right", value = ValueFor(ovr, age, e.peak),
+                contractEnd = spell != null && spell.clubId == clubId ? spell.to : seasonYear + 2,
+            };
+        }
+
+        /// <summary>The real moves of an era's summer: players join the clubs they really joined (a player new to
+        /// the world arrives), and those whose last spell is over leave. The manager's own club is left alone.</summary>
+        static void EraMoves(PeopleState s, GameDatabase db, int seasonYear, string protectClubId)
+        {
+            var inPlay = new HashSet<string>(db.Leagues.SelectMany(l => db.MembersAt(l.league.id, seasonYear)));
+            var byId = s.players.ToDictionary(p => p.id, p => p);
+            foreach (var e in db.Squads.EraPeople)
+            {
+                var sp = e.SpellIn(seasonYear);
+                byId.TryGetValue(e.id, out var have);
+                if (sp == null)
+                {
+                    // his real career has no club in our leagues this season: gone abroad or retired
+                    if (have != null && have.clubId != protectClubId && e.spells.All(x => x.to < seasonYear) && !string.IsNullOrEmpty(have.clubId))
+                        have.clubId = "retired";
+                    continue;
+                }
+                if (sp.from != seasonYear || sp.clubId == protectClubId) continue;
+                if (!inPlay.Contains(sp.clubId))
+                {
+                    // gone to a club outside our leagues; he comes back if he really did
+                    if (have != null && have.clubId != protectClubId && !string.IsNullOrEmpty(have.clubId)) have.clubId = "retired";
+                    continue;
+                }
+                if (have == null)
+                {
+                    if (seasonYear - e.BirthYear > 36) continue;
+                    var p = FromEra(e, sp.clubId, seasonYear);
+                    p.wage = WageFor(p.ovr, db.Club(sp.clubId)?.reputation ?? 50);
+                    s.players.Add(p);
+                    if (p.ovr >= 80) s.transferNews.Add($"{p.name} joins {db.Club(sp.clubId)?.name}.");
+                }
+                else if (have.clubId != sp.clubId && have.clubId != protectClubId)
+                {
+                    string from = db.Club(have.clubId)?.name;
+                    have.clubId = sp.clubId;
+                    have.contractEnd = sp.to;
+                    have.wage = WageFor(have.ovr, db.Club(sp.clubId)?.reputation ?? 50);
+                    if (have.ovr >= 80) s.transferNews.Add($"{have.name} joins {db.Club(sp.clubId)?.name}" + (from != null ? $" from {from}." : "."));
+                }
+            }
+            s.players.RemoveAll(p => p.clubId == "retired");
+            s.Changed();
         }
 
         /// <summary>Fill in wage and contract when the data leaves them out.</summary>
@@ -174,6 +251,7 @@ namespace RiseToGlory.Core
             s.year = seasonYear;
             s.transferNews.Clear();
             var names = NamePool.For(db);
+            bool era = db.Era != null && db.Squads?.EraPeople != null;
 
             foreach (var p in s.players)
             {
@@ -184,8 +262,11 @@ namespace RiseToGlory.Core
                 int cap = Math.Max(p.pot, p.ovr);
                 p.ovr = Math.Max(35, Math.Min(cap, p.ovr + change));
                 if (age >= 25) p.pot = p.ovr;
+                var real = era ? db.Squads.EraPersonOf(p.id) : null;
+                if (real != null) { p.ovr = EraPerson.RatingAt(real.peak, age); p.pot = Math.Max(p.ovr, real.peak); }   // real players follow their real careers
                 p.value = ValueFor(p.ovr, age, p.pot);
             }
+            if (era) EraMoves(s, db, seasonYear, protectClubId);
 
             // Retirements
             foreach (var p in s.players)
@@ -199,7 +280,7 @@ namespace RiseToGlory.Core
             s.Changed();
 
             // Contracts that ran out: renewed if the club still wants them, otherwise free agents
-            foreach (var p in s.players.Where(p => !string.IsNullOrEmpty(p.clubId) && p.contractEnd < seasonYear).ToList())
+            foreach (var p in s.players.Where(p => !string.IsNullOrEmpty(p.clubId) && p.contractEnd < seasonYear && !(era && db.Squads.EraPersonOf(p.id) != null)).ToList())
             {
                 var club = db.Club(p.clubId);
                 float level = s.BestEleven(p.clubId);
@@ -213,7 +294,7 @@ namespace RiseToGlory.Core
             // Players too good for their club move up
             var clubs = db.AllClubs.Where(c => s.Squad(c.id).Count > 0).ToList();
             int moves = 0;
-            foreach (var p in s.players.Where(p => !string.IsNullOrEmpty(p.clubId) && p.clubId != protectClubId)
+            foreach (var p in s.players.Where(p => !era && !string.IsNullOrEmpty(p.clubId) && p.clubId != protectClubId)
                          .OrderByDescending(p => p.ovr).ToList())
             {
                 if (moves >= 80) break;
@@ -348,6 +429,17 @@ namespace RiseToGlory.Core
         {
             var all = db?.Squads == null ? Enumerable.Empty<SquadPlayer>()
                 : db.Squads.ByClub.Values.SelectMany(l => l).Concat(db.Squads.WorldByClub.Values.SelectMany(l => l));
+            if (db?.Squads?.EraPeople != null)
+            {
+                all = db.Squads.EraPeople.Select(e => new SquadPlayer { name = e.name, nation = e.nation });
+                foreach (var e in db.Squads.EraPeople)
+                    foreach (var sp in e.spells)
+                    {
+                        if (string.IsNullOrEmpty(e.nation)) continue;
+                        if (!clubNations.TryGetValue(sp.clubId, out var l)) clubNations[sp.clubId] = l = new List<string>();
+                        l.Add(e.nation);
+                    }
+            }
             foreach (var p in all)
             {
                 var parts = (p.name ?? "").Split(' ');
@@ -355,7 +447,7 @@ namespace RiseToGlory.Core
                 Add(first, p.nation, parts[0]);
                 Add(last, p.nation, string.Join(" ", parts.Skip(1)));
             }
-            if (db?.Squads != null)
+            if (db?.Squads != null && db.Squads.EraPeople == null)
                 foreach (var kv in db.Squads.ByClub)
                     clubNations[kv.Key] = kv.Value.Select(p => p.nation).Where(n => !string.IsNullOrEmpty(n)).ToList();
         }

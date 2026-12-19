@@ -75,6 +75,12 @@ namespace RiseToGlory.Game
             Ui.Header(page, App.Db.Era.name, "How do you want to enter it?", Ui.Accent, 22);
             var choices = Ui.Rect(page, "Ways");
             Ui.Row(choices, 20);
+            if (slot >= SaveSystem.FirstClassicManagerSlot)
+            {
+                Ui.Size(Ui.Button(choices, "Take a job", () => App.Show(new NewManagerScreen(slot, chosen)), Ui.ButtonPrimary, 64, 24,
+                    "Manage a club from " + App.Db.Era.startYear + ", with the era's real players. They come and go as they really did.", Sound.Confirm), 520, 64);
+                return;
+            }
             Ui.Size(Ui.Button(choices, "Create your own player", () => App.Show(new CreatePlayerScreen(slot, false, chosen)), Ui.ButtonPrimary, 64, 24,
                 "A new player who starts in " + App.Db.Era.startYear + ", alongside and against the era's greats.", Sound.Confirm), 520, 64);
             Ui.Size(Ui.Button(choices, "Play as a legend", () => App.Show(new LegendPickerScreen(slot, chosen)), Ui.ButtonColor, 64, 24,

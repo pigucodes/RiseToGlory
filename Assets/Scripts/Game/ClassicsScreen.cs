@@ -15,7 +15,7 @@ namespace RiseToGlory.Game
             App.UseTheme(Themes.ClassicsMenu);
             var page = Ui.Fill(Ui.Rect(root, "Classics"), 0);
             var col = Ui.Column(page, 16, 0, TextAnchor.UpperLeft);
-            col.padding = new RectOffset(150, 150, 90, 90);
+            col.padding = new RectOffset(150, 150, 50, 40);
 
             var header = Ui.Rect(page, "Header");
             Ui.Row(header, 20);
@@ -33,7 +33,15 @@ namespace RiseToGlory.Game
             Ui.Column(cards, 12);
             Ui.Size(cards, 1100);
             SlotCards.Build(cards, SaveSystem.FirstClassicSlot, SaveSystem.ClassicSlots, pendingDelete, Ui.Accent, Open, Delete);
-            Ui.Label(page, "1-3  open a slot      Esc  back", 17, Ui.Muted);
+
+            Ui.Header(page, "Classics managers", "Run a club in a past era, with its real players.", Ui.Accent, 22);
+            var holder2 = Ui.Rect(page, "Holder2");
+            Ui.Row(holder2, 0, 0, TextAnchor.UpperLeft);
+            var cards2 = Ui.Rect(holder2, "Cards");
+            Ui.Column(cards2, 12);
+            Ui.Size(cards2, 1100);
+            SlotCards.Build(cards2, SaveSystem.FirstClassicManagerSlot, SaveSystem.ClassicManagerSlots, pendingDelete, Ui.Accent, Open, Delete);
+            Ui.Label(page, "1-6  open a slot      Esc  back", 17, Ui.Muted);
         }
 
         void Open(int slot)
@@ -52,8 +60,10 @@ namespace RiseToGlory.Game
 
         public override bool OnNumber(int n)
         {
-            if (n < 1 || n > SaveSystem.ClassicSlots) return false;
-            Open(SaveSystem.FirstClassicSlot + n - 1);
+            if (n >= 1 && n <= SaveSystem.ClassicSlots) Open(SaveSystem.FirstClassicSlot + n - 1);
+            else if (n > SaveSystem.ClassicSlots && n <= SaveSystem.ClassicSlots + SaveSystem.ClassicManagerSlots)
+                Open(SaveSystem.FirstClassicManagerSlot + n - 1 - SaveSystem.ClassicSlots);
+            else return false;
             return true;
         }
 

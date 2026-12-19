@@ -71,8 +71,13 @@ namespace RiseToGlory.Game
             var events = Read<EventsFile>("Data/events") ?? new EventsFile();
             var eraEvents = Read<EventsFile>(dir + "events");
             if (eraEvents != null) events.events.AddRange(eraEvents.events);
+            var people = Read<EraPeopleFile>(dir + "squads");
             return new GameDatabase(leagues, Read<NationsFile>(dir + "nations"), events, Read<CupsFile>(dir + "cups"),
-                Read<TournamentsFile>(dir + "tournaments"), Read<LegendsFile>("Data/legends"), era);
+                Read<TournamentsFile>(dir + "tournaments"), Read<LegendsFile>("Data/legends"), era)
+            {
+                Squads = people?.players == null || people.players.Count == 0 ? null
+                    : new SquadDatabase(null, null, null) { EraPeople = people.players },
+            };
         }
 
         /// <summary>Version history and development stage (Data/changelog.json).</summary>

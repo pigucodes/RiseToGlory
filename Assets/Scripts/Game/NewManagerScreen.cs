@@ -121,7 +121,7 @@ namespace RiseToGlory.Game
         void OnBackAction()
         {
             if (string.IsNullOrEmpty(eraId)) App.Show(new ManagerMenuScreen());
-            else App.Show(new ClassicsScreen());
+            else App.Show(new EraPickerScreen(slot, eraId));
         }
 
         public override bool OnContinue() { Start(); return true; }

@@ -14,7 +14,8 @@ namespace RiseToGlory.Core
         /// <summary>Start the squads for a new career, or for a save from before real squads.</summary>
         void EnsurePeople()
         {
-            if (People != null || Db.Squads == null || Db.Era != null || !string.IsNullOrEmpty(S.eraId)) return;
+            if (People != null || Db.Squads == null) return;
+            if ((Db.Era != null || !string.IsNullOrEmpty(S.eraId)) && Db.Squads.EraPeople == null) return;
             S.people = Core.People.Start(Db, S.seasonYear);
         }
 
@@ -44,7 +45,9 @@ namespace RiseToGlory.Core
             if (p == null) return 0f;
             float base0 = p.BaseLevel(clubId);
             if (base0 <= 0) return 0f;
-            return Math.Max(-10f, Math.Min(10f, p.BestEleven(clubId) - base0));
+            float shift = p.BestEleven(clubId) - base0;
+            if (Db.Era != null) return Math.Max(-5f, Math.Min(5f, shift * 0.5f));   // the era data already moves club levels by decade
+            return Math.Max(-10f, Math.Min(10f, shift));
         }
 
         /// <summary>Who scored a goal for this side that wasn't the career player's. Null without squads.</summary>

@@ -34,8 +34,8 @@ namespace RiseToGlory.Game
             Ui.Size(titles, -1, -1, 1);
             Ui.Display(titles, "Transfers", 60, Ui.Text, TextAlignmentOptions.Left, true, true);
             int bill = C.WageBill(S.clubId);
-            Ui.Label(titles, $"Budget <b><color={Ui.ColourTag(Ui.Accent)}>{Career.FormatMoney(M.budget)}</color></b>   " +
-                $"Wages <b>£{bill:N0}</b> <color={Ui.ColourTag(Ui.Muted)}>of £{M.wageBudget:N0} a week  ·  squad {C.Teammates().Count}  ·  " +
+            Ui.Label(titles, $"Budget <b><color={Ui.ColourTag(Ui.Accent)}>{C.Money(M.budget)}</color></b>   " +
+                $"Wages <b>{C.WageText(bill)}</b> <color={Ui.ColourTag(Ui.Muted)}>of {C.WageText(M.wageBudget)} a week  ·  squad {C.Teammates().Count}  ·  " +
                 (C.TransferWindowOpen ? C.WindowName + " open" : "window shut") + "</color>", 21);
             Ui.Size(Ui.Button(header, "Back  (Esc)", () => App.Refresh(), Ui.ButtonColor, 50, 20, null, Sound.Back), 200);
 
@@ -93,7 +93,7 @@ namespace RiseToGlory.Game
                     int idx = i;
                     var row = Ui.Rect(bids.transform, "Bid");
                     Ui.Row(row, 10);
-                    Ui.Size(Ui.Label(row, $"{C.ClubName(b.clubId)} offer <b>{Career.FormatMoney(b.fee)}</b> for {pl.name} ({pl.ovr})", 18), -1, -1, 1);
+                    Ui.Size(Ui.Label(row, $"{C.ClubName(b.clubId)} offer <b>{C.Money(b.fee)}</b> for {pl.name} ({pl.ovr})", 18), -1, -1, 1);
                     Ui.Size(Ui.Button(row, "Accept", () => Show(C.AcceptBid(idx)), Ui.ButtonPrimary, 36, 16, null, Sound.Confirm), 110);
                     Ui.Size(Ui.Button(row, "No", () => { M.bids.RemoveAt(idx); App.Show(this); }, Ui.ButtonColor, 36, 16, null, Sound.Back), 70);
                 }
@@ -109,7 +109,7 @@ namespace RiseToGlory.Game
                 var row = Ui.Box(ml, Ui.Panel2, "Player");
                 Ui.Row(row, 8, 4);
                 Ui.Size(Ui.Label(row.transform, $"{p.pos}", 15, Ui.Muted, FontStyles.Bold), 44);
-                Ui.Size(Ui.Label(row.transform, $"{p.name}  <color={Ui.ColourTag(Ui.Muted)}>{p.AgeIn(S.seasonYear)}  ·  {Career.FormatMoney(C.AskingFee(p))}</color>", 16), -1, -1, 1);
+                Ui.Size(Ui.Label(row.transform, $"{p.name}  <color={Ui.ColourTag(Ui.Muted)}>{p.AgeIn(S.seasonYear)}  ·  {C.Money(C.AskingFee(p))}</color>", 16), -1, -1, 1);
                 Ui.Size(Ui.Label(row.transform, $"{p.ovr}", 18, Ui.StatColour(p.ovr), FontStyles.Bold, TextAlignmentOptions.Right), 34);
                 Ui.Size(Ui.Button(row.transform, "Sell", () => Show(C.Sell(id)), Ui.ButtonColor, 32, 15, null, Sound.Select), 66);
                 Ui.Size(Ui.Button(row.transform, "Release", () => Show(C.ReleasePlayer(id)), Ui.Panel3, 32, 15, null, Sound.Back), 86);
@@ -127,14 +127,14 @@ namespace RiseToGlory.Game
             Ui.Size(Ui.Label(row.transform, p.pos, 16, Ui.Muted, FontStyles.Bold), 48);
             Ui.Flag(row.transform, Ui.FlagSprite(App.Db.FlagCode(p.nation)), 16);
             Ui.Size(Ui.Label(row.transform, $"<b>{p.name}</b>  <color={Ui.ColourTag(Ui.Muted)}>{p.AgeIn(S.seasonYear)}  ·  {C.ClubOf(p)}</color>\n" +
-                $"<size=15><color={Ui.ColourTag(Ui.Muted)}>£{wage:N0}/wk" + (p.pot > p.ovr ? $"  ·  could reach {p.pot}" : "") + "</color></size>", 17), -1, -1, 1);
+                $"<size=15><color={Ui.ColourTag(Ui.Muted)}>{C.WageText(wage)}/wk" + (p.pot > p.ovr ? $"  ·  could reach {p.pot}" : "") + "</color></size>", 17), -1, -1, 1);
             Ui.Size(Ui.Label(row.transform, $"{p.ovr}", 20, Ui.StatColour(p.ovr), FontStyles.Bold, TextAlignmentOptions.Right), 40);
-            var b = Ui.Button(row.transform, fee == 0 ? "Sign free" : $"Bid {Career.FormatMoney(fee)}", () => Show(C.Bid(id, fee)),
+            var b = Ui.Button(row.transform, fee == 0 ? "Sign free" : $"Bid {C.Money(fee)}", () => Show(C.Bid(id, fee)),
                 willing ? Ui.ButtonPrimary : Ui.Panel3, 40, 16, willing ? null : why, Sound.Select);
             Ui.Size(b, 150, 40);
             if (fee > 0)
                 Ui.Size(Ui.Button(row.transform, "Lowball", () => Show(C.Bid(id, (long)(fee * 0.8))), Ui.ButtonColor, 40, 14,
-                    $"Offer {Career.FormatMoney((long)(fee * 0.8))}: they may not take it.", Sound.Select), 90, 40);
+                    $"Offer {C.Money((long)(fee * 0.8))}: they may not take it.", Sound.Select), 90, 40);
         }
 
         void Show(TransferResult r)

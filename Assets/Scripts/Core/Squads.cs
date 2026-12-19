@@ -78,6 +78,45 @@ namespace RiseToGlory.Core
         public List<SquadPlayer> players = new List<SquadPlayer>();
     }
 
+    /// <summary>A real player of a past era (Data/Eras/&lt;id&gt;/squads): his clubs over the years and his peak.</summary>
+    [Serializable]
+    public class EraPerson
+    {
+        public string id;
+        public string name;
+        public string pos;
+        public string nation;
+        public string born;
+        public int peak;          // rating at his best (about 27-30)
+        public List<EraSpell> spells = new List<EraSpell>();
+
+        public int BirthYear => born != null && born.Length >= 4 && int.TryParse(born.Substring(0, 4), out var y) ? y : 1950;
+
+        /// <summary>His rating at an age: rising to the peak at 27, holding to 30, then falling.</summary>
+        public static int RatingAt(int peak, int age)
+        {
+            double r = age < 27 ? peak - (27 - age) * 1.7 : age <= 30 ? peak : peak - (age - 30) * 1.9;
+            return Math.Max(40, Math.Min(97, (int)Math.Round(r)));
+        }
+
+        /// <summary>The club he played for in a season, or null.</summary>
+        public EraSpell SpellIn(int year) => spells.FirstOrDefault(x => x.from <= year && year <= x.to);
+    }
+
+    [Serializable]
+    public class EraSpell
+    {
+        public string clubId;
+        public int from, to;      // season start years, inclusive
+    }
+
+    [Serializable]
+    public class EraPeopleFile
+    {
+        public string era;
+        public List<EraPerson> players = new List<EraPerson>();
+    }
+
     /// <summary>The real players shipped with the game, read-only. A career copies what it needs into PeopleState.</summary>
     public class SquadDatabase
     {
@@ -86,6 +125,15 @@ namespace RiseToGlory.Core
         public readonly Dictionary<string, WorldClub> WorldClubs = new Dictionary<string, WorldClub>();
         public readonly Dictionary<string, List<SquadPlayer>> WorldByClub = new Dictionary<string, List<SquadPlayer>>();
         public string Season = "";
+        public List<EraPerson> EraPeople;   // a Classics era: real players and their clubs over the years
+        Dictionary<string, EraPerson> eraById;
+
+        public EraPerson EraPersonOf(string id)
+        {
+            if (EraPeople == null || id == null) return null;
+            eraById ??= EraPeople.GroupBy(e => e.id).ToDictionary(g => g.Key, g => g.First());
+            return eraById.TryGetValue(id, out var e) ? e : null;
+        }
 
         public SquadDatabase(IEnumerable<SquadFile> leagues, SquadFile freeAgents, WorldFile world)
         {

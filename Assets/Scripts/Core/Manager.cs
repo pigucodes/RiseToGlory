@@ -453,6 +453,11 @@ namespace RiseToGlory.Core
             return (long)(Math.Round(v / 50_000) * 50_000);
         }
 
+        /// <summary>A fee or budget as shown: today's money in the present, the era's own money in Classics.</summary>
+        public string Money(long v) => FormatMoney((long)(v * FeeScale));
+        /// <summary>A weekly wage as shown, in the era's money.</summary>
+        public string WageText(long v) => "£" + ((long)Math.Round(v * WageScale)).ToString("N0");
+
         public int WageDemand(SquadPlayer p) => (int)(Core.People.WageFor(p.ovr, Club?.reputation ?? 50) * 1.1);
 
         /// <summary>Would he come? A star won't join a club far below him unless you're a big name yourself.</summary>
@@ -474,7 +479,7 @@ namespace RiseToGlory.Core
             var p = People.Find(playerId) ?? WorldPlayers().FirstOrDefault(x => x.id == playerId);
             if (p == null) { r.message = "That player isn't available."; return r; }
             if (People.Squad(S.clubId).Count >= 45) { r.message = "Your squad is full (45). Sell or release someone first."; return r; }
-            if (fee > M.budget) { r.message = $"You only have {FormatMoney(M.budget)} to spend."; return r; }
+            if (fee > M.budget) { r.message = $"You only have {Money(M.budget)} to spend."; return r; }
             int wage = WageDemand(p);
             if (WageBill(S.clubId) + wage > M.wageBudget) { r.message = $"He wants £{wage:N0} a week; that breaks your wage budget (£{M.wageBudget:N0})."; return r; }
             if (!WouldJoin(p, out var why)) { r.message = why; return r; }
@@ -482,7 +487,7 @@ namespace RiseToGlory.Core
             if (fee < ask && !(fee >= ask * 0.8 && rng.Chance(0.35)))
             {
                 r.counterFee = ask;
-                r.message = fee < ask * 0.75 ? $"{ClubOf(p)} laugh it off. They want {FormatMoney(ask)}." : $"{ClubOf(p)} say no, but would take {FormatMoney(ask)}.";
+                r.message = fee < ask * 0.75 ? $"{ClubOf(p)} laugh it off. They want {Money(ask)}." : $"{ClubOf(p)} say no, but would take {Money(ask)}.";
                 return r;
             }
 
@@ -492,7 +497,7 @@ namespace RiseToGlory.Core
             p.wage = wage;
             M.budget -= fee;
             M.lineup.Clear();
-            string deal = fee == 0 ? $"{p.name} joins on a free from {from}." : $"{p.name} signs from {from} for {FormatMoney(fee)}.";
+            string deal = fee == 0 ? $"{p.name} joins on a free from {from}." : $"{p.name} signs from {from} for {Money(fee)}.";
             M.dealLog.Add($"{SeasonLabel}: {deal}");
             AddNews(deal);
             r.done = true;
@@ -517,7 +522,7 @@ namespace RiseToGlory.Core
             M.budget += fee;
             M.sold.Add(p.id);
             M.lineup.Remove(p.id);
-            string deal = $"{p.name} is sold to {to} for {FormatMoney(fee)}.";
+            string deal = $"{p.name} is sold to {to} for {Money(fee)}.";
             M.dealLog.Add($"{SeasonLabel}: {deal}");
             AddNews(deal);
             r.done = true;
@@ -555,7 +560,7 @@ namespace RiseToGlory.Core
             M.budget += b.fee;
             M.sold.Add(p.id);
             M.lineup.Remove(p.id);
-            string deal = $"{p.name} is sold to {ClubName(b.clubId)} for {FormatMoney(b.fee)}.";
+            string deal = $"{p.name} is sold to {ClubName(b.clubId)} for {Money(b.fee)}.";
             M.dealLog.Add($"{SeasonLabel}: {deal}");
             AddNews(deal);
             r.done = true;
@@ -654,7 +659,7 @@ namespace RiseToGlory.Core
             int want = M.unemployed ? 3 : rep >= myRep + 4 ? 2 : (rng.Chance(0.3) ? 1 : 0);
             foreach (var c in clubs.OrderByDescending(c => c.reputation).Take(want * 3).OrderBy(c => rng.Value()).Take(want))
                 S.offers.Add(new Offer { type = OfferType.Transfer, clubId = c.id, kind = "Manager", role = "Manager", years = 3, wage = ManagerWage(c),
-                    headline = $"{c.name} want you as their manager.", detail = $"{LeagueNameOf(c.id)}  ·  budget about {FormatMoney(TransferBudget(c))}" });
+                    headline = $"{c.name} want you as their manager.", detail = $"{LeagueNameOf(c.id)}  ·  budget about {Money(TransferBudget(c))}" });
             if (M.unemployed && S.offers.Count == 0)
             {
                 var c = ClubsInPlay.Where(x => x.id != S.clubId).OrderBy(x => Math.Abs(x.reputation - rep + 10)).FirstOrDefault();

@@ -2,6 +2,20 @@
   "stage": "Pre-alpha testing",
   "versions": [
     {
+      "version": "0.11.0",
+      "date": "2026-12-19",
+      "title": "Real squads and Manager mode",
+      "changes": [
+        "Real squads: every club in the game has its real players, about 7,000 of them, with ratings, ages, positions, nations and shirt numbers. Another 14,000 play at 415 clubs abroad, and 378 real free agents are waiting for a club.",
+        "Your place in the team: a named rival for your position, teammates by position on the new Squad screen (Q), and every club's players to look through. Match reports name the real scorers.",
+        "The world moves on each summer: players age, retire, renew or leave, stars move to bigger clubs, and squads are topped up with free agents and academy youngsters. Clubs that lose their best players get weaker.",
+        "Manager mode (M on the main menu), with three slots of its own: take any club, pick the formation, mentality and eleven, and buy, sell and release real players from our leagues, clubs abroad and the free agents. Answer bids for your players.",
+        "The board sets a target and judges you every week. Do well and bigger clubs and national teams come calling; do badly and you're sacked mid-season or in the summer, then wait for the next offer.",
+        "Classics manager: three more slots in Classics. Run a club in the Golden Age, the Maradona Era or Samba Stars with that era's real players, who join and leave clubs as they really did, in the era's money.",
+        "Softer match sounds: no more clicks when a goal roar was cut off, and lower whistles. The radio's songs now ship with the game."
+      ]
+    },
+    {
       "version": "0.10.0",
       "date": "2026-12-18",
       "title": "Classics",

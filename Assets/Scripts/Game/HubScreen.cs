@@ -15,6 +15,7 @@ namespace RiseToGlory.Game
 
         public override void Build(RectTransform root)
         {
+            if (EventCardUp) { BuildEventCard(root); return; }
             var page = Ui.Fill(Ui.Rect(root, "Hub"), 16);
             Ui.Column(page, 14);
 
@@ -322,6 +323,7 @@ namespace RiseToGlory.Game
             {
                 if (key == "q" && !C.M.unemployed) App.Show(new TacticsScreen());
                 if (key == "b" && C.TransferWindowOpen) App.Show(new TransferScreen());
+                if (key == "j" && S.phase != Phase.Retired) App.Show(new JobsScreen());
                 return;
             }
             if (key == "a" && S.phase != Phase.Retired && !InTournament) App.Show(new AgentScreen());
@@ -815,7 +817,9 @@ namespace RiseToGlory.Game
         {
             int injuredBefore = S.player.injuryWeeks;
             int ovrBefore = C.Overall;
+            resultCategory = C.PendingEvent()?.category;
             C.ResolveEvent(i);
+            showEventResult = true;
             if (S.player.injuryWeeks > injuredBefore) Sfx.Play(Sound.Bad, 0.05f);
             else if (C.Overall > ovrBefore) Sfx.Play(Sound.OverallUp, 0.05f);
             else if (S.lastEventResult != null && S.lastEventResult.Contains("+")) Sfx.Play(Sound.StatUp, 0.05f, 0.7f);
@@ -873,6 +877,7 @@ namespace RiseToGlory.Game
 
         public override bool OnContinue()
         {
+            if (showEventResult) { CloseEventCard(); return true; }
             switch (S.phase)
             {
                 case Phase.Match: DoMatch(); return true;
@@ -893,7 +898,7 @@ namespace RiseToGlory.Game
                     return true;
                 case Phase.Event:
                     var e = C.PendingEvent();
-                    if (e == null || i >= e.choices.Count) return false;
+                    if (showEventResult || e == null || i >= e.choices.Count) return false;
                     DoEvent(i);
                     return true;
                 case Phase.SeasonReview:

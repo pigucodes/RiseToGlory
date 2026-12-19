@@ -56,6 +56,10 @@ namespace RiseToGlory.Game
 
         void ManagerButtons(Transform parent)
         {
+            int open = C.JobOpenings().Count;
+            Ui.Size(Ui.Button(parent, C.M.unemployed ? "Find a job  (J)" : "Jobs  (J)", () => App.Show(new JobsScreen()),
+                C.M.unemployed ? Ui.ButtonPrimary : Ui.ButtonColor, 46, 18,
+                $"{open} jobs open at clubs and national teams. Apply for one yourself.", Sound.Select), 0, 46, 1);
             if (C.M.unemployed) return;
             Ui.Size(Ui.Button(parent, "Team & tactics  (Q)", () => App.Show(new TacticsScreen()), Ui.ButtonColor, 46, 18,
                 "Pick your eleven, the formation and how you play.", Sound.Select), 0, 46, 1);

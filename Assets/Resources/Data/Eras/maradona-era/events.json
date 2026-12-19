@@ -26,7 +26,8 @@
       "fitness": 4
      }
     }
-   ]
+   ],
+   "category": "fans"
   },
   {
    "id": "plastic_pitch",
@@ -60,7 +61,8 @@
       "fitness": -10
      }
     }
-   ]
+   ],
+   "category": "training"
   },
   {
    "id": "shirt_sponsor",
@@ -87,7 +89,8 @@
       "morale": -2
      }
     }
-   ]
+   ],
+   "category": "money"
   },
   {
    "id": "back_pass_rule",
@@ -120,7 +123,8 @@
       "morale": 1
      }
     }
-   ]
+   ],
+   "category": "training"
   }
  ]
 }

@@ -228,6 +228,7 @@ namespace RiseToGlory.Core
         public int fitness;
         public int reputation;
         public int injuryWeeks;
+        public float injuryChance;   // 0 = the injuryWeeks are certain; above 0, the chance they happen (playing through a knock)
         public float form;
     }
 
@@ -247,6 +248,10 @@ namespace RiseToGlory.Core
         public string text;
         public int weight = 1;
         public string status;     // "any", "academy", "pro"
+        public string category;   // the card's look: training, club, media, personal, injury, rival, fans, money, international
+        public bool once;         // at most once per career
+        public bool needsRival;   // only when you have a named rival for your place (the text can use {rival})
+        public int minReputation, maxReputation;   // 0 = no limit
         public string position;   // optional, e.g. "GK"
         public int minAge, maxAge;            // 0 = no limit
         public int minOverall, maxOverall;    // 0 = no limit

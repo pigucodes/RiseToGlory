@@ -18,6 +18,10 @@ static class Program
             return SquadTests.Run(LoadDb(Path.Combine(DataDir)));
         if (args.Length > 1 && args[0] == "test" && args[1] == "manager")
             return ManagerTests.Run(LoadDb(DataDir));
+        if (args.Length > 1 && args[0] == "test" && args[1] == "jobs")
+            return JobTests.Run(LoadDb(DataDir));
+        if (args.Length > 1 && args[0] == "test" && args[1] == "events")
+            return EventTests.Run(LoadDb(DataDir));
         if (args.Length > 1 && args[0] == "test" && args[1] == "classicmanager")
             return ClassicManagerTests.Run(DataDir);
         if (args.Length > 0 && args[0] == "test")
@@ -40,7 +44,9 @@ static class Program
             int squads = SquadTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
             int manager = ManagerTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
             int classicManager = ClassicManagerTests.Run(DataDir);
-            return visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl | legacy | classics | themes | squads | manager | classicManager;
+            int events = EventTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
+            int jobs = JobTests.Run(LoadDb(Path.Combine(root, "Assets", "Resources", "Data")));
+            return jobs | events | visual | menu | offers | academies | changelog | seasonSim | radio | awards | agent | look | intl | legacy | classics | themes | squads | manager | classicManager;
         }
         int careers = args.Length > 0 ? int.Parse(args[0]) : 200;
         int verbose = args.Length > 1 ? int.Parse(args[1]) : 1;

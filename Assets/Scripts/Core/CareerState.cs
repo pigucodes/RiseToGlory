@@ -291,6 +291,9 @@ namespace RiseToGlory.Core
         public List<SeasonRecord> history = new List<SeasonRecord>();
 
         public string pendingEventId;
+        public List<string> lastEventChips = new List<string>();   // the last event's effects, for its card
+        public string lastEventChoice;
+        public List<string> onceEventIds = new List<string>();     // once-per-career events that have happened
         public List<string> recentEventIds = new List<string>();
         public string lastEventTitle;
         public string lastEventResult;

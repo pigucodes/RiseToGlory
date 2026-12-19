@@ -16,6 +16,7 @@ namespace RiseToGlory.Game
             string json = null;
             try { if (File.Exists(FilePath)) json = File.ReadAllText(FilePath); } catch { json = null; }
             Current = GameSettings.Load(json, j => JsonUtility.FromJson<GameSettings>(j));
+            Career.EventFrequency = Current.EventFrequency;
 
             if (json == null)
             {
@@ -31,6 +32,7 @@ namespace RiseToGlory.Game
             try
             {
                 Current.Sanitise();
+                Career.EventFrequency = Current.EventFrequency;
                 File.WriteAllText(FilePath, JsonUtility.ToJson(Current, true));
             }
             catch (System.Exception e) { Debug.LogWarning($"Could not save settings: {e.Message}"); }

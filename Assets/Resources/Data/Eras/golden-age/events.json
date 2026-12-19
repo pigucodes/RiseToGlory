@@ -32,7 +32,8 @@
       "morale": -5
      }
     }
-   ]
+   ],
+   "category": "personal"
   },
   {
    "id": "maximum_wage",
@@ -60,7 +61,8 @@
       "morale": -3
      }
     }
-   ]
+   ],
+   "category": "money"
   },
   {
    "id": "floodlit_friendly",
@@ -89,7 +91,8 @@
       "fitness": 6
      }
     }
-   ]
+   ],
+   "category": "club"
   },
   {
    "id": "muddy_pitch",
@@ -122,7 +125,8 @@
       "form": 0.1
      }
     }
-   ]
+   ],
+   "category": "training"
   }
  ]
 }

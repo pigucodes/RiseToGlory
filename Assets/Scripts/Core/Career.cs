@@ -44,6 +44,14 @@ namespace RiseToGlory.Core
             }
             S.saveVersion = 2;
             if (S.eraId == null) S.eraId = "";
+            if (S.onceEventIds == null) S.onceEventIds = new List<string>();
+            if (S.lastEventChips == null) S.lastEventChips = new List<string>();
+            if (S.manager != null)
+            {
+                if (S.manager.openings == null) S.manager.openings = new List<string>();
+                if (S.manager.applied == null) S.manager.applied = new List<string>();
+                if (S.manager.agreedClubId == null) S.manager.agreedClubId = "";
+            }
             Db.ApplyEraYear(S.seasonYear);   // era levels are kept in the data, not the save
             EnsurePeople();
         }
@@ -410,7 +418,7 @@ namespace RiseToGlory.Core
             var ch = e.choices[Clamp(choiceIndex, 0, e.choices.Count - 1)];
             var p = S.player;
             var fx = ch.effects ?? new EventEffects();
-            var parts = new List<string>();
+            var parts = EffectChips(fx).Where(c => !c.Contains("injury risk") && !c.StartsWith("Out for")).ToList();
 
             foreach (var sc in fx.stats ?? new List<StatChange>())
             {
@@ -418,18 +426,30 @@ namespace RiseToGlory.Core
                 if (sc.stat == "key") stat = Ratings.KeyStat(p.position);
                 else if (!Ratings.TryParseStat(sc.stat, out stat)) continue;
                 p.attributes.Add(stat, sc.amount);
-                parts.Add($"{Signed(sc.amount)} {Ratings.Name(stat, p.position)}");
             }
-            if (fx.morale != 0) { p.morale = Clamp(p.morale + fx.morale, 0, 100); parts.Add($"Morale {Signed(fx.morale)}"); }
-            if (fx.fitness != 0) { p.fitness = Clamp(p.fitness + fx.fitness, 0, 100); parts.Add($"Fitness {Signed(fx.fitness)}"); }
-            if (fx.reputation != 0) { p.reputation = Clamp(p.reputation + fx.reputation, 0, 100); parts.Add($"Reputation {Signed(fx.reputation)}"); }
-            if (fx.form != 0) { p.form = Math.Max(3f, Math.Min(10f, p.form + fx.form)); parts.Add(fx.form > 0 ? "Form up" : "Form down"); }
-            if (fx.injuryWeeks > 0) { p.injuryWeeks += fx.injuryWeeks; parts.Add($"Out for {fx.injuryWeeks} week(s)"); }
+            if (fx.morale != 0) p.morale = Clamp(p.morale + fx.morale, 0, 100);
+            if (fx.fitness != 0) p.fitness = Clamp(p.fitness + fx.fitness, 0, 100);
+            if (fx.reputation != 0) p.reputation = Clamp(p.reputation + fx.reputation, 0, 100);
+            if (fx.form != 0) p.form = Math.Max(3f, Math.Min(10f, p.form + fx.form));
+            string text = EventText(ch.result);
+            if (fx.injuryWeeks > 0)
+            {
+                if (fx.injuryChance <= 0 || rng.Chance(fx.injuryChance))
+                {
+                    p.injuryWeeks += fx.injuryWeeks;
+                    parts.Add($"Out for {fx.injuryWeeks} week{(fx.injuryWeeks == 1 ? "" : "s")}");
+                    if (fx.injuryChance > 0) text += " It goes. You feel it pull, and you're off.";
+                }
+                else parts.Add("Got away with it");
+            }
 
-            S.lastEventTitle = e.title;
-            S.lastEventResult = parts.Count > 0 ? $"{ch.result} ({string.Join(", ", parts)})" : ch.result;
+            S.lastEventTitle = EventText(e.title);
+            S.lastEventChoice = EventText(ch.label);
+            S.lastEventChips = parts;
+            S.lastEventResult = parts.Count > 0 ? $"{text} ({string.Join(", ", parts)})" : text;
             S.recentEventIds.Add(e.id);
-            while (S.recentEventIds.Count > 6) S.recentEventIds.RemoveAt(0);
+            while (S.recentEventIds.Count > 10) S.recentEventIds.RemoveAt(0);
+            if (e.once && !S.onceEventIds.Contains(e.id)) S.onceEventIds.Add(e.id);
             S.pendingEventId = null;
             S.phase = Phase.Match;
         }
@@ -1493,8 +1513,8 @@ namespace RiseToGlory.Core
 
         EventDef RollEvent()
         {
-            if (!rng.Chance(EventChancePerWeek)) return null;
-            var eligible = Db.Events.Where(e => !S.recentEventIds.Contains(e.id) && Eligible(e)).ToList();
+            if (EventFrequency <= 0 || !rng.Chance(Math.Min(0.9, EventChancePerWeek * EventFrequency))) return null;
+            var eligible = Db.Events.Where(e => !S.recentEventIds.Contains(e.id) && !S.onceEventIds.Contains(e.id) && Eligible(e)).ToList();
             int total = eligible.Sum(e => Math.Max(1, e.weight));
             if (total <= 0) return null;
             int roll = rng.Range(0, total);
@@ -1523,6 +1543,9 @@ namespace RiseToGlory.Core
             if (e.maxForm > 0 && p.form > e.maxForm) return false;
             if (e.minYear > 0 && S.seasonYear < e.minYear) return false;
             if (e.maxYear > 0 && S.seasonYear > e.maxYear) return false;
+            if (e.minReputation > 0 && p.reputation < e.minReputation) return false;
+            if (e.maxReputation > 0 && p.reputation > e.maxReputation) return false;
+            if (e.needsRival && Rival == null) return false;
             return true;
         }
 

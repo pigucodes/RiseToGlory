@@ -88,6 +88,9 @@ namespace RiseToGlory.Game
                 "How fast the live match ticker plays. You can still change it during a match with 1-3.");
             SwitchRow(p, "Skip match ticker", S.skipTicker, on => S.skipTicker = on,
                 "Go straight to the result instead of watching the live ticker.");
+            Ui.Header(p, "Career", null, Ui.Text, 20);
+            ChoiceRow(p, "Events", new[] { "Off", "Rare", "Normal", "Often" }, S.events, i => S.events = i,
+                "How often something happens between training and the match: a choice to make, on its own card.");
             Ui.Header(p, "Saving", null, Ui.Text, 20);
             SwitchRow(p, "Autosave", S.autosave, on => S.autosave = on,
                 "Save after every week. When off, your career is only saved with Save & Menu.");

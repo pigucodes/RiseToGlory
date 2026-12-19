@@ -26,7 +26,8 @@
       "morale": 5
      }
     }
-   ]
+   ],
+   "category": "money"
   },
   {
    "id": "video_game_cover",
@@ -54,7 +55,8 @@
       "fitness": 5
      }
     }
-   ]
+   ],
+   "category": "media"
   },
   {
    "id": "text_leak",
@@ -82,7 +84,8 @@
       "reputation": 1
      }
     }
-   ]
+   ],
+   "category": "media"
   },
   {
    "id": "var_review",
@@ -109,7 +112,8 @@
       "morale": -3
      }
     }
-   ]
+   ],
+   "category": "media"
   }
  ]
 }

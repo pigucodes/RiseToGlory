@@ -27,6 +27,9 @@ namespace RiseToGlory.Core
         public List<string> dealLog = new List<string>();  // "2027/28: signed X from Y for £Zm"
         public List<IncomingBid> bids = new List<IncomingBid>();
         public List<string> sold = new List<string>();     // players sold this window (can't be bought straight back)
+        public List<string> openings = new List<string>(); // jobs open now: club ids and "nat:<code>"
+        public List<string> applied = new List<string>();  // jobs you've applied for since the openings were refreshed
+        public string agreedClubId = "";                   // a club you've agreed to join in the summer
     }
 
     [Serializable]
@@ -393,6 +396,7 @@ namespace RiseToGlory.Core
                 M.sackings++;
                 M.reputation = Clamp(M.reputation - 6, 0, 100);
             }
+            if (S.week > 0 && S.week % 4 == 0) RefreshOpenings(false);
         }
 
         void EndSpell(string ending)
@@ -642,6 +646,8 @@ namespace RiseToGlory.Core
 
             JobOffers();
             S.mustChooseOffer = M.unemployed;
+            RefreshOpenings(true);
+            AgreedJobAtReview();
             SummerBids();
             M.sold.Clear();
             S.phase = Phase.SeasonReview;
@@ -700,6 +706,7 @@ namespace RiseToGlory.Core
             }
             if (!M.unemployed) EndSpell("Moved on");
             M.unemployed = false;
+            M.agreedClubId = "";
             S.clubId = o.clubId;
             M.bids.Clear();
             AddNews($"{S.player.name} is the new manager of {ClubName(o.clubId)}.");

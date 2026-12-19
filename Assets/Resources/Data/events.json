@@ -4,178 +4,2269 @@
       "id": "extra_session",
       "title": "Extra Session",
       "text": "The coach is staying late on the training pitch and says anyone who wants extra work is welcome.",
-      "weight": 10, "status": "any", "maxAge": 30,
+      "weight": 10,
+      "status": "any",
+      "maxAge": 30,
       "choices": [
-        { "label": "Stay late and put the work in", "result": "You stay until the floodlights go off. Tired, but sharper.",
-          "effects": { "stats": [ { "stat": "key", "amount": 1 } ], "fitness": -12, "morale": 2 } },
-        { "label": "Head home and rest", "result": "You head home. Recovery matters too.",
-          "effects": { "fitness": 6 } }
-      ]
+        {
+          "label": "Stay late and put the work in",
+          "result": "You stay until the floodlights go off. Tired, but sharper.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "key",
+                "amount": 1
+              }
+            ],
+            "fitness": -12,
+            "morale": 2
+          }
+        },
+        {
+          "label": "Head home and rest",
+          "result": "You head home. Recovery matters too.",
+          "effects": {
+            "fitness": 6
+          }
+        }
+      ],
+      "category": "training"
     },
     {
       "id": "school_exams",
       "title": "Exams Week",
       "text": "Your education programme has exams this week. The academy expects you to take them seriously.",
-      "weight": 8, "status": "academy", "maxAge": 17,
+      "weight": 8,
+      "status": "academy",
+      "maxAge": 17,
       "choices": [
-        { "label": "Revise properly", "result": "You pass comfortably. The academy staff notice your attitude.",
-          "effects": { "morale": 4, "reputation": 1, "fitness": 4 } },
-        { "label": "Skip revision for the gym", "result": "Your grades suffer and your tutor is not happy, but you feel stronger.",
-          "effects": { "stats": [ { "stat": "physical", "amount": 1 } ], "morale": -4 } }
-      ]
+        {
+          "label": "Revise properly",
+          "result": "You pass comfortably. The academy staff notice your attitude.",
+          "effects": {
+            "morale": 4,
+            "reputation": 1,
+            "fitness": 4
+          }
+        },
+        {
+          "label": "Skip revision for the gym",
+          "result": "Your grades suffer and your tutor is not happy, but you feel stronger.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "physical",
+                "amount": 1
+              }
+            ],
+            "morale": -4
+          }
+        }
+      ],
+      "category": "personal"
     },
     {
       "id": "first_team_training",
       "title": "Called Up To Train",
       "text": "A first-team coach wants you to train with the senior squad this week.",
-      "weight": 6, "status": "academy", "minAge": 17, "minOverall": 55,
+      "weight": 6,
+      "status": "academy",
+      "minAge": 17,
+      "minOverall": 55,
       "choices": [
-        { "label": "Go in with confidence", "result": "You hold your own against senior pros. People are talking about you.",
-          "effects": { "stats": [ { "stat": "key", "amount": 1 } ], "reputation": 3, "morale": 6, "fitness": -8 } },
-        { "label": "Keep your head down and learn", "result": "You watch, listen and learn a lot.",
-          "effects": { "stats": [ { "stat": "passing", "amount": 1 } ], "morale": 3 } }
-      ]
+        {
+          "label": "Go in with confidence",
+          "result": "You hold your own against senior pros. People are talking about you.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "key",
+                "amount": 1
+              }
+            ],
+            "reputation": 3,
+            "morale": 6,
+            "fitness": -8
+          }
+        },
+        {
+          "label": "Keep your head down and learn",
+          "result": "You watch, listen and learn a lot.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "passing",
+                "amount": 1
+              }
+            ],
+            "morale": 3
+          }
+        }
+      ],
+      "category": "club"
     },
     {
       "id": "scout_in_stands",
       "title": "Scout In The Stands",
       "text": "Word is going round that a scout from another club is watching this weekend.",
-      "weight": 6, "status": "any", "maxAge": 26,
+      "weight": 6,
+      "status": "any",
+      "maxAge": 26,
       "choices": [
-        { "label": "Try to show off", "result": "You're desperate to impress. It could go either way.",
-          "effects": { "reputation": 2, "morale": 2, "form": 0.4 } },
-        { "label": "Play your normal game", "result": "You stay calm and focus on the team.",
-          "effects": { "morale": 1 } }
-      ]
+        {
+          "label": "Try to show off",
+          "result": "You're desperate to impress. It could go either way.",
+          "effects": {
+            "reputation": 2,
+            "morale": 2,
+            "form": 0.4
+          }
+        },
+        {
+          "label": "Play your normal game",
+          "result": "You stay calm and focus on the team.",
+          "effects": {
+            "morale": 1
+          }
+        }
+      ],
+      "category": "club"
     },
     {
       "id": "minor_knock",
       "title": "Minor Knock",
       "text": "You've picked up a knock on your ankle in training. The physio says it's your call.",
-      "weight": 7, "status": "any",
+      "weight": 7,
+      "status": "any",
       "choices": [
-        { "label": "Play through it", "result": "You strap it up and carry on. It aches.",
-          "effects": { "fitness": -15, "morale": 1 } },
-        { "label": "Sit the week out", "result": "You rest it properly and miss this week's game.",
-          "effects": { "injuryWeeks": 1, "fitness": 15 } }
-      ]
+        {
+          "label": "Play through it",
+          "result": "You strap it up and carry on. It aches.",
+          "effects": {
+            "fitness": -15,
+            "morale": 1
+          }
+        },
+        {
+          "label": "Sit the week out",
+          "result": "You rest it properly and miss this week's game.",
+          "effects": {
+            "injuryWeeks": 1,
+            "fitness": 15
+          }
+        }
+      ],
+      "category": "injury"
     },
     {
       "id": "social_media",
       "title": "Social Media Storm",
       "text": "A clip of you messing about in the dressing room has gone viral. Some fans love it, others don't.",
-      "weight": 4, "status": "any", "maxAge": 30, "minYear": 2006,
+      "weight": 4,
+      "status": "any",
+      "maxAge": 30,
+      "minYear": 2006,
       "choices": [
-        { "label": "Post an apology", "result": "It blows over quickly.",
-          "effects": { "morale": -2 } },
-        { "label": "Lean into it", "result": "Your follower count jumps. The coach is less amused.",
-          "effects": { "reputation": 2, "morale": 3, "form": -0.3 } }
-      ]
+        {
+          "label": "Post an apology",
+          "result": "It blows over quickly.",
+          "effects": {
+            "morale": -2
+          }
+        },
+        {
+          "label": "Lean into it",
+          "result": "Your follower count jumps. The coach is less amused.",
+          "effects": {
+            "reputation": 2,
+            "morale": 3,
+            "form": -0.3
+          }
+        }
+      ],
+      "category": "media"
     },
     {
       "id": "mentor",
       "title": "A Senior Mentor",
       "text": "An experienced player at the club offers to take you under their wing.",
-      "weight": 5, "status": "any", "maxAge": 21,
+      "weight": 5,
+      "status": "any",
+      "maxAge": 21,
       "choices": [
-        { "label": "Accept gratefully", "result": "Their advice on positioning and decision-making is gold.",
-          "effects": { "stats": [ { "stat": "key", "amount": 2 } ], "morale": 4 } },
-        { "label": "Politely decline", "result": "You prefer to find your own way.",
-          "effects": { "morale": 1 } }
-      ]
+        {
+          "label": "Accept gratefully",
+          "result": "Their advice on positioning and decision-making is gold.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "key",
+                "amount": 2
+              }
+            ],
+            "morale": 4
+          }
+        },
+        {
+          "label": "Politely decline",
+          "result": "You prefer to find your own way.",
+          "effects": {
+            "morale": 1
+          }
+        }
+      ],
+      "category": "club"
     },
     {
       "id": "night_out",
       "title": "Night Out",
       "text": "Some teammates are going out to celebrate a birthday two nights before the game.",
-      "weight": 6, "status": "any", "minAge": 18,
+      "weight": 6,
+      "status": "any",
+      "minAge": 18,
       "choices": [
-        { "label": "Go out", "result": "Great night. Rough morning.",
-          "effects": { "morale": 6, "fitness": -18, "form": -0.3 } },
-        { "label": "Stay in", "result": "You get an early night. Professional.",
-          "effects": { "fitness": 5 } }
-      ]
+        {
+          "label": "Go out",
+          "result": "Great night. Rough morning.",
+          "effects": {
+            "morale": 6,
+            "fitness": -18,
+            "form": -0.3
+          }
+        },
+        {
+          "label": "Stay in",
+          "result": "You get an early night. Professional.",
+          "effects": {
+            "fitness": 5
+          }
+        }
+      ],
+      "category": "personal"
     },
     {
       "id": "boot_deal",
       "title": "Boot Deal",
       "text": "A boot brand wants to send you free boots and feature you in a small campaign.",
-      "weight": 4, "status": "any", "minAge": 17, "minOverall": 62,
+      "weight": 4,
+      "status": "any",
+      "minAge": 17,
+      "minOverall": 62,
       "choices": [
-        { "label": "Sign up", "result": "New boots, new photos. Your profile grows.",
-          "effects": { "reputation": 3, "morale": 4 } },
-        { "label": "Stick with your old boots", "result": "Your trusty boots it is.",
-          "effects": { "morale": 1 } }
-      ]
+        {
+          "label": "Sign up",
+          "result": "New boots, new photos. Your profile grows.",
+          "effects": {
+            "reputation": 3,
+            "morale": 4
+          }
+        },
+        {
+          "label": "Stick with your old boots",
+          "result": "Your trusty boots it is.",
+          "effects": {
+            "morale": 1
+          }
+        }
+      ],
+      "category": "money"
     },
     {
       "id": "homesick",
       "title": "Homesick",
       "text": "Living away from home is getting to you. You haven't been sleeping well.",
-      "weight": 5, "status": "academy", "maxAge": 18, "maxMorale": 60,
+      "weight": 5,
+      "status": "academy",
+      "maxAge": 18,
+      "maxMorale": 60,
       "choices": [
-        { "label": "Visit family for the day", "result": "A day at home does wonders.",
-          "effects": { "morale": 10, "fitness": 5 } },
-        { "label": "Talk to the welfare officer", "result": "It helps to talk. You feel more settled.",
-          "effects": { "morale": 6 } }
-      ]
+        {
+          "label": "Visit family for the day",
+          "result": "A day at home does wonders.",
+          "effects": {
+            "morale": 10,
+            "fitness": 5
+          }
+        },
+        {
+          "label": "Talk to the welfare officer",
+          "result": "It helps to talk. You feel more settled.",
+          "effects": {
+            "morale": 6
+          }
+        }
+      ],
+      "category": "personal"
     },
     {
       "id": "coach_criticism",
       "title": "Coach's Criticism",
       "text": "The coach singles you out in front of the squad for your work rate.",
-      "weight": 6, "status": "any", "maxForm": 6.3,
+      "weight": 6,
+      "status": "any",
+      "maxForm": 6.3,
       "choices": [
-        { "label": "Respond with hard work", "result": "You run yourself into the ground in training. The coach nods.",
-          "effects": { "stats": [ { "stat": "physical", "amount": 1 } ], "fitness": -10, "morale": -2 } },
-        { "label": "Argue back", "result": "It gets heated. You're not in the coach's good books.",
-          "effects": { "morale": -6, "reputation": -1, "form": -0.3 } }
-      ]
+        {
+          "label": "Respond with hard work",
+          "result": "You run yourself into the ground in training. The coach nods.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "physical",
+                "amount": 1
+              }
+            ],
+            "fitness": -10,
+            "morale": -2
+          }
+        },
+        {
+          "label": "Argue back",
+          "result": "It gets heated. You're not in the coach's good books.",
+          "effects": {
+            "morale": -6,
+            "reputation": -1,
+            "form": -0.3
+          }
+        }
+      ],
+      "category": "club"
     },
     {
       "id": "player_of_month",
       "title": "Player Of The Month Nomination",
       "text": "You've been nominated for player of the month after a great run of form.",
-      "weight": 6, "status": "any", "minForm": 7.4, "minYear": 1994,
+      "weight": 6,
+      "status": "any",
+      "minForm": 7.4,
+      "minYear": 1994,
       "choices": [
-        { "label": "Thank the fans", "result": "The fans love it. Your reputation grows.",
-          "effects": { "reputation": 3, "morale": 6 } }
-      ]
+        {
+          "label": "Thank the fans",
+          "result": "The fans love it. Your reputation grows.",
+          "effects": {
+            "reputation": 3,
+            "morale": 6
+          }
+        },
+        {
+          "label": "Keep your head down",
+          "result": "You tell the press it's a team award really. The dressing room notices.",
+          "effects": {
+            "morale": 3
+          }
+        }
+      ],
+      "category": "fans"
     },
     {
       "id": "free_kick_practice",
       "title": "Set-Piece Practice",
       "text": "The set-piece coach is running a free-kick and passing session.",
-      "weight": 6, "status": "any", "maxAge": 32,
+      "weight": 6,
+      "status": "any",
+      "maxAge": 32,
       "choices": [
-        { "label": "Work on free kicks", "result": "You bend a few into the top corner.",
-          "effects": { "stats": [ { "stat": "shooting", "amount": 1 } ], "fitness": -5 } },
-        { "label": "Work on long passing", "result": "Your range of passing improves.",
-          "effects": { "stats": [ { "stat": "passing", "amount": 1 } ], "fitness": -5 } }
-      ]
+        {
+          "label": "Work on free kicks",
+          "result": "You bend a few into the top corner.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "shooting",
+                "amount": 1
+              }
+            ],
+            "fitness": -5
+          }
+        },
+        {
+          "label": "Work on long passing",
+          "result": "Your range of passing improves.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "passing",
+                "amount": 1
+              }
+            ],
+            "fitness": -5
+          }
+        }
+      ],
+      "category": "training"
     },
     {
       "id": "gk_shot_stopping",
       "title": "Shot-Stopping Drills",
       "text": "The goalkeeping coach wants an intense reflex session this week.",
-      "weight": 10, "status": "any", "position": "GK", "maxAge": 32,
+      "weight": 10,
+      "status": "any",
+      "position": "GK",
+      "maxAge": 32,
       "choices": [
-        { "label": "Go all in", "result": "Your hands are sore but your reactions are sharp.",
-          "effects": { "stats": [ { "stat": "reflexes", "amount": 1 }, { "stat": "diving", "amount": 1 } ], "fitness": -10 } },
-        { "label": "Light session", "result": "You keep it ticking over.",
-          "effects": { "fitness": 4 } }
-      ]
+        {
+          "label": "Go all in",
+          "result": "Your hands are sore but your reactions are sharp.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "reflexes",
+                "amount": 1
+              },
+              {
+                "stat": "diving",
+                "amount": 1
+              }
+            ],
+            "fitness": -10
+          }
+        },
+        {
+          "label": "Light session",
+          "result": "You keep it ticking over.",
+          "effects": {
+            "fitness": 4
+          }
+        }
+      ],
+      "category": "training"
     },
     {
       "id": "veteran_role",
       "title": "Leader In The Dressing Room",
       "text": "The manager asks you to help guide the younger players.",
-      "weight": 5, "status": "pro", "minAge": 29,
+      "weight": 5,
+      "status": "pro",
+      "minAge": 29,
       "choices": [
-        { "label": "Accept the responsibility", "result": "The youngsters look up to you.",
-          "effects": { "morale": 6, "reputation": 2 } },
-        { "label": "Focus on your own game", "result": "You keep your focus on yourself.",
-          "effects": { "fitness": 5 } }
+        {
+          "label": "Accept the responsibility",
+          "result": "The youngsters look up to you.",
+          "effects": {
+            "morale": 6,
+            "reputation": 2
+          }
+        },
+        {
+          "label": "Focus on your own game",
+          "result": "You keep your focus on yourself.",
+          "effects": {
+            "fitness": 5
+          }
+        }
+      ],
+      "category": "club"
+    },
+    {
+      "id": "double_session",
+      "category": "training",
+      "title": "Double Session",
+      "text": "Pre-season is brutal. {club}'s fitness coach has two sessions a day pencilled in, and the squad is groaning.",
+      "weight": 5,
+      "status": "any",
+      "choices": [
+        {
+          "label": "Give everything in both",
+          "result": "You throw up behind the goal at one point, but your engine is better for it.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "physical",
+                "amount": 1
+              }
+            ],
+            "fitness": -18
+          }
+        },
+        {
+          "label": "Pace yourself",
+          "result": "You do enough to avoid a telling-off and save your legs.",
+          "effects": {
+            "fitness": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "finishing_drill",
+      "category": "training",
+      "title": "Finishing School",
+      "text": "The coach sets up a finishing drill: one touch, then shoot. {teammate} keeps hitting the top corner.",
+      "weight": 6,
+      "status": "any",
+      "position": "ST",
+      "choices": [
+        {
+          "label": "Stay behind and match them",
+          "result": "Ball after ball until it's dark. Something clicks.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "shooting",
+                "amount": 1
+              }
+            ],
+            "fitness": -8
+          }
+        },
+        {
+          "label": "Leave them to it",
+          "result": "You shower and head home. {teammate} is still out there.",
+          "effects": {
+            "morale": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "crossing_drill",
+      "category": "training",
+      "title": "Whip It In",
+      "text": "The wingers are working on early crosses. The coach wants yours fizzing in, not floating.",
+      "weight": 6,
+      "status": "any",
+      "position": "LW",
+      "choices": [
+        {
+          "label": "Practise until it's second nature",
+          "result": "Low, hard and into the corridor of uncertainty. Lovely.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "passing",
+                "amount": 1
+              }
+            ],
+            "fitness": -7
+          }
+        },
+        {
+          "label": "Work on beating your man instead",
+          "result": "You skin the full-back three times in a row.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "dribbling",
+                "amount": 1
+              }
+            ],
+            "fitness": -7
+          }
+        }
+      ]
+    },
+    {
+      "id": "crossing_drill_r",
+      "category": "training",
+      "title": "Whip It In",
+      "text": "The wingers are working on early crosses. The coach wants yours fizzing in, not floating.",
+      "weight": 6,
+      "status": "any",
+      "position": "RW",
+      "choices": [
+        {
+          "label": "Practise until it's second nature",
+          "result": "Low, hard and into the corridor of uncertainty. Lovely.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "passing",
+                "amount": 1
+              }
+            ],
+            "fitness": -7
+          }
+        },
+        {
+          "label": "Work on beating your man instead",
+          "result": "You skin the full-back three times in a row.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "dribbling",
+                "amount": 1
+              }
+            ],
+            "fitness": -7
+          }
+        }
+      ]
+    },
+    {
+      "id": "defensive_shape",
+      "category": "training",
+      "title": "Shape Session",
+      "text": "Two hours of walking through the back line's shape. It's dull, but the manager is watching closely.",
+      "weight": 6,
+      "status": "any",
+      "position": "CB",
+      "choices": [
+        {
+          "label": "Concentrate on every step",
+          "result": "You're in the right place without thinking about it now.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "defending",
+                "amount": 1
+              }
+            ],
+            "morale": -1
+          }
+        },
+        {
+          "label": "Switch off a bit",
+          "result": "The manager notices you yawning.",
+          "effects": {
+            "morale": 1,
+            "form": -0.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rondo",
+      "category": "training",
+      "title": "Rondo King",
+      "text": "The rondos are getting competitive. Whoever loses the ball goes in the middle, and {teammate} hasn't been in all week.",
+      "weight": 6,
+      "status": "any",
+      "position": "CM",
+      "choices": [
+        {
+          "label": "Raise your game",
+          "result": "Two-touch, eyes up, no mistakes. You don't go in the middle either.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "passing",
+                "amount": 1
+              }
+            ],
+            "fitness": -4
+          }
+        },
+        {
+          "label": "Try the nutmeg",
+          "result": "It comes off once and the whole group goes up. It doesn't come off the second time.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "dribbling",
+                "amount": 1
+              }
+            ],
+            "morale": 2,
+            "fitness": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "gk_crosses",
+      "category": "training",
+      "title": "Claim It",
+      "text": "The goalkeeping coach has a bag of balls and a crossing machine. Today is about commanding your box.",
+      "weight": 7,
+      "status": "any",
+      "position": "GK",
+      "choices": [
+        {
+          "label": "Come for everything",
+          "result": "You take a few knocks but you're starting to own the six-yard box.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "handling",
+                "amount": 1
+              },
+              {
+                "stat": "positioning",
+                "amount": 1
+              }
+            ],
+            "fitness": -10
+          }
+        },
+        {
+          "label": "Focus on distribution",
+          "result": "Your kicking is crisper by the end.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "kicking",
+                "amount": 1
+              }
+            ],
+            "fitness": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "yoga",
+      "category": "training",
+      "title": "Yoga Class",
+      "text": "The club has brought in a yoga instructor. Half the squad is sceptical; the physio swears by it.",
+      "weight": 4,
+      "status": "any",
+      "minYear": 1995,
+      "choices": [
+        {
+          "label": "Give it a proper go",
+          "result": "You feel looser than you have in months.",
+          "effects": {
+            "fitness": 8,
+            "morale": 1
+          }
+        },
+        {
+          "label": "Skip it for the gym",
+          "result": "You hit the weights instead.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "physical",
+                "amount": 1
+              }
+            ],
+            "fitness": -8
+          }
+        }
+      ]
+    },
+    {
+      "id": "video_analysis",
+      "category": "training",
+      "title": "In The Video Room",
+      "text": "The analyst has cut together every one of your touches from the last match. Some of them are not pretty.",
+      "weight": 6,
+      "status": "any",
+      "minYear": 1990,
+      "choices": [
+        {
+          "label": "Sit through all of it",
+          "result": "Painful, but you see exactly where you keep losing the ball.",
+          "effects": {
+            "form": 0.3,
+            "morale": -2
+          }
+        },
+        {
+          "label": "Ask for the highlights only",
+          "result": "You watch your best bits twice. Confidence up, lessons learned: none.",
+          "effects": {
+            "morale": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "sprint_coach",
+      "category": "training",
+      "title": "Sprint Coach",
+      "text": "A former Olympic sprinter is in for the week, offering one-to-one sessions on acceleration.",
+      "weight": 4,
+      "status": "any",
+      "maxAge": 29,
+      "choices": [
+        {
+          "label": "Book every slot",
+          "result": "Your first five yards are sharper.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "pace",
+                "amount": 1
+              }
+            ],
+            "fitness": -10
+          }
+        },
+        {
+          "label": "Leave it to the wingers",
+          "result": "You keep your legs fresh.",
+          "effects": {
+            "fitness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "weak_foot",
+      "category": "training",
+      "title": "The Other Foot",
+      "text": "The coach is fed up with you shifting the ball onto your stronger side every time.",
+      "weight": 6,
+      "status": "any",
+      "maxAge": 26,
+      "choices": [
+        {
+          "label": "Spend a week on your weaker foot",
+          "result": "It feels like writing with the wrong hand, but you're less predictable.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "key",
+                "amount": 1
+              }
+            ],
+            "morale": -1,
+            "fitness": -6
+          }
+        },
+        {
+          "label": "Play to your strengths",
+          "result": "Why fix what isn't broken? The coach shrugs.",
+          "effects": {
+            "morale": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "captain_armband",
+      "category": "club",
+      "title": "The Armband",
+      "text": "The captain is injured and the manager asks if you'll wear the armband for this week.",
+      "weight": 3,
+      "status": "pro",
+      "minAge": 23,
+      "minOverall": 72,
+      "choices": [
+        {
+          "label": "Take it with pride",
+          "result": "You lead the warm-up and do the coin toss. It suits you.",
+          "effects": {
+            "reputation": 2,
+            "morale": 6
+          }
+        },
+        {
+          "label": "Suggest {teammate} instead",
+          "result": "{teammate} gets it. The manager respects the honesty.",
+          "effects": {
+            "morale": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "dropped_talk",
+      "category": "club",
+      "title": "Not In The Team",
+      "text": "You're not in the starting eleven this week and the manager pulls you aside to explain why.",
+      "weight": 5,
+      "status": "any",
+      "maxForm": 6.2,
+      "choices": [
+        {
+          "label": "Accept it and work harder",
+          "result": "You train like a man possessed. The manager notices.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "key",
+                "amount": 1
+              }
+            ],
+            "morale": -2,
+            "fitness": -6
+          }
+        },
+        {
+          "label": "Tell him he's wrong",
+          "result": "It doesn't go down well, but at least he knows you care.",
+          "effects": {
+            "morale": 2,
+            "form": -0.3,
+            "reputation": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "contract_rumble",
+      "category": "club",
+      "title": "Talk Of A New Deal",
+      "text": "Word is the club want to talk about extending your contract. Your agent says to play it cool.",
+      "weight": 4,
+      "status": "pro",
+      "minForm": 7.0,
+      "choices": [
+        {
+          "label": "Tell the press you're happy here",
+          "result": "The fans love it and the board takes note.",
+          "effects": {
+            "reputation": 1,
+            "morale": 4
+          }
+        },
+        {
+          "label": "Say nothing and let them sweat",
+          "result": "The silence keeps your options open.",
+          "effects": {
+            "morale": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "training_ground_bust_up",
+      "category": "club",
+      "title": "Bust-Up",
+      "text": "{teammate} goes through the back of you in training, twice. The second time you're on the floor.",
+      "weight": 4,
+      "status": "any",
+      "choices": [
+        {
+          "label": "Square up to them",
+          "result": "It takes three coaches to separate you. Fined, but nobody kicks you again.",
+          "effects": {
+            "morale": -2,
+            "reputation": -1,
+            "form": 0.2
+          }
+        },
+        {
+          "label": "Get up and nutmeg them next time",
+          "result": "You do. The whole training pitch erupts.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "dribbling",
+                "amount": 1
+              }
+            ],
+            "morale": 4
+          }
+        },
+        {
+          "label": "Walk away",
+          "result": "The coach notices your restraint.",
+          "effects": {
+            "morale": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "new_manager",
+      "category": "club",
+      "title": "New Manager",
+      "text": "{club} have a new manager. Everyone's fighting for their place again from Monday.",
+      "weight": 3,
+      "status": "pro",
+      "choices": [
+        {
+          "label": "First in, last out",
+          "result": "You make a strong first impression.",
+          "effects": {
+            "form": 0.4,
+            "fitness": -8
+          }
+        },
+        {
+          "label": "Let your football do the talking",
+          "result": "You keep doing what you do.",
+          "effects": {
+            "morale": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "loan_talk",
+      "category": "club",
+      "title": "A Loan Move?",
+      "text": "The manager suggests a short loan could do you good. You'd rather fight for your place.",
+      "weight": 4,
+      "status": "pro",
+      "maxAge": 21,
+      "maxOverall": 68,
+      "choices": [
+        {
+          "label": "Stay and fight",
+          "result": "You tell him you'll prove him wrong. He nods.",
+          "effects": {
+            "morale": -2,
+            "form": 0.3
+          }
+        },
+        {
+          "label": "Ask what he wants to see",
+          "result": "He gives you three things to work on. Clear, at least.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "key",
+                "amount": 1
+              }
+            ],
+            "morale": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit_launch",
+      "category": "club",
+      "title": "Kit Launch",
+      "text": "{club} want you to model the new home shirt for the launch photos.",
+      "weight": 3,
+      "status": "any",
+      "minYear": 1990,
+      "choices": [
+        {
+          "label": "Strike a pose",
+          "result": "You're on every billboard in town by Friday.",
+          "effects": {
+            "reputation": 2,
+            "morale": 3
+          }
+        },
+        {
+          "label": "Leave it to the big names",
+          "result": "You'd rather be training.",
+          "effects": {
+            "fitness": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "youth_coaching",
+      "category": "club",
+      "title": "Coaching The Kids",
+      "text": "The academy has asked a few first-teamers to help coach the under-12s for an afternoon.",
+      "weight": 3,
+      "status": "pro",
+      "minAge": 24,
+      "choices": [
+        {
+          "label": "Get stuck in",
+          "result": "One of the kids asks for your autograph on his shin pads. Best day of the month.",
+          "effects": {
+            "morale": 6,
+            "reputation": 1
+          }
+        },
+        {
+          "label": "Make an excuse",
+          "result": "You stay in the gym. Nobody minds, but you feel a bit guilty.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "physical",
+                "amount": 1
+              }
+            ],
+            "morale": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy_report",
+      "category": "club",
+      "title": "End Of Term Report",
+      "text": "The academy director has written up your progress. It's honest: talent, but not enough consistency.",
+      "weight": 6,
+      "status": "academy",
+      "choices": [
+        {
+          "label": "Pin it above your bed",
+          "result": "Every morning you read the last line and get up.",
+          "effects": {
+            "form": 0.4,
+            "morale": -1
+          }
+        },
+        {
+          "label": "Bin it",
+          "result": "You know your own game.",
+          "effects": {
+            "morale": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy_tournament",
+      "category": "club",
+      "title": "Youth Tournament Abroad",
+      "text": "The academy side is off to a tournament abroad. It clashes with a reserve game you'd hoped to play.",
+      "weight": 4,
+      "status": "academy",
+      "choices": [
+        {
+          "label": "Go to the tournament",
+          "result": "You win it, and come back with a medal and a tan.",
+          "effects": {
+            "morale": 6,
+            "reputation": 1,
+            "fitness": -6
+          }
+        },
+        {
+          "label": "Stay for the reserves",
+          "result": "You play against men, and learn quickly.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "physical",
+                "amount": 1
+              }
+            ],
+            "fitness": -8
+          }
+        }
+      ]
+    },
+    {
+      "id": "first_team_bench",
+      "category": "club",
+      "title": "On The Bench",
+      "text": "There's a gap on the first-team bench and you've been told to bring your boots.",
+      "weight": 4,
+      "status": "academy",
+      "minOverall": 58,
+      "once": true,
+      "choices": [
+        {
+          "label": "Warm up like you're coming on",
+          "result": "You don't get on, but the manager sees how ready you are.",
+          "effects": {
+            "reputation": 1,
+            "morale": 5
+          }
+        },
+        {
+          "label": "Soak it all in",
+          "result": "You watch every touch from the dugout and learn more than in a month of training.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "key",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "captain_advice",
+      "category": "club",
+      "title": "A Word From The Captain",
+      "text": "The club captain sits next to you on the coach and asks how you're finding it.",
+      "weight": 4,
+      "status": "any",
+      "maxAge": 21,
+      "choices": [
+        {
+          "label": "Be honest about the nerves",
+          "result": "He tells you he threw up before his debut. You feel better.",
+          "effects": {
+            "morale": 6
+          }
+        },
+        {
+          "label": "Say you're fine",
+          "result": "He sees through it, but lets it go.",
+          "effects": {
+            "morale": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "chairman_lunch",
+      "category": "club",
+      "title": "Lunch With The Chairman",
+      "text": "The chairman wants to take a few of the senior players to lunch. You're on the list.",
+      "weight": 2,
+      "status": "pro",
+      "minOverall": 75,
+      "choices": [
+        {
+          "label": "Charm him",
+          "result": "He leaves talking about building the team around you.",
+          "effects": {
+            "reputation": 2,
+            "morale": 3
+          }
+        },
+        {
+          "label": "Talk about the squad's problems",
+          "result": "He listens, which is more than you expected.",
+          "effects": {
+            "morale": 1,
+            "reputation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "interview_request",
+      "category": "media",
+      "title": "Big Interview",
+      "text": "A national paper wants a long interview with you. The press officer says it's your call.",
+      "weight": 4,
+      "status": "any",
+      "minOverall": 68,
+      "choices": [
+        {
+          "label": "Open up about your journey",
+          "result": "The piece is lovely. Your mum has it framed.",
+          "effects": {
+            "reputation": 3,
+            "morale": 3
+          }
+        },
+        {
+          "label": "Keep it short and safe",
+          "result": "Clichés only. Nobody remembers it, nobody's upset.",
+          "effects": {
+            "reputation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bad_headline",
+      "category": "media",
+      "title": "Back Page",
+      "text": "A paper has written that you're 'not good enough' for {club}. Your phone won't stop buzzing.",
+      "weight": 4,
+      "status": "any",
+      "maxForm": 6.0,
+      "choices": [
+        {
+          "label": "Prove them wrong on Saturday",
+          "result": "You use it as fuel.",
+          "effects": {
+            "form": 0.4,
+            "morale": -2
+          }
+        },
+        {
+          "label": "Fire back in the press",
+          "result": "It makes the headlines for the wrong reasons.",
+          "effects": {
+            "reputation": -2,
+            "morale": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "pundit_praise",
+      "category": "media",
+      "title": "The Pundits Agree",
+      "text": "A famous pundit spent five minutes on TV saying you're the best young player in the league.",
+      "weight": 4,
+      "status": "any",
+      "minForm": 7.3,
+      "maxAge": 23,
+      "choices": [
+        {
+          "label": "Stay grounded",
+          "result": "You watch it once and turn it off. The manager approves.",
+          "effects": {
+            "morale": 4,
+            "form": 0.2
+          }
+        },
+        {
+          "label": "Watch it on repeat",
+          "result": "It's going to your head, a little.",
+          "effects": {
+            "morale": 8,
+            "form": -0.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "podcast",
+      "category": "media",
+      "title": "Podcast Invite",
+      "text": "A popular football podcast wants you on to talk about life at {club}.",
+      "weight": 3,
+      "status": "any",
+      "minYear": 2012,
+      "choices": [
+        {
+          "label": "Go on and be yourself",
+          "result": "The clips go round. People like you.",
+          "effects": {
+            "reputation": 2,
+            "morale": 2
+          }
+        },
+        {
+          "label": "Turn it down",
+          "result": "You'd rather the football did the talking.",
+          "effects": {
+            "fitness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rumour_mill",
+      "category": "media",
+      "title": "Transfer Rumours",
+      "text": "The papers are linking you with a move to a bigger club. The {club} fans are nervous.",
+      "weight": 4,
+      "status": "pro",
+      "minForm": 7.2,
+      "choices": [
+        {
+          "label": "Kiss the badge on Saturday",
+          "result": "The fans sing your name. For now.",
+          "effects": {
+            "reputation": 1,
+            "morale": 4
+          }
+        },
+        {
+          "label": "Say you never comment on rumours",
+          "result": "Which, everyone decides, means yes.",
+          "effects": {
+            "reputation": 1,
+            "morale": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "documentary",
+      "category": "media",
+      "title": "Behind The Scenes",
+      "text": "A documentary crew is following {club} this season. They'd like to film at your home.",
+      "weight": 2,
+      "status": "pro",
+      "minYear": 2015,
+      "once": true,
+      "choices": [
+        {
+          "label": "Let them in",
+          "result": "You come across well. Fans abroad start buying your shirt.",
+          "effects": {
+            "reputation": 3,
+            "morale": -1
+          }
+        },
+        {
+          "label": "Keep your private life private",
+          "result": "They film {teammate} instead.",
+          "effects": {
+            "morale": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "viral_skill",
+      "category": "media",
+      "title": "Gone Viral",
+      "text": "A clip of your skill in last week's game has a few million views overnight.",
+      "weight": 4,
+      "status": "any",
+      "minYear": 2008,
+      "minForm": 6.8,
+      "choices": [
+        {
+          "label": "Post it yourself",
+          "result": "You gain a load of followers and a bit of an ego.",
+          "effects": {
+            "reputation": 3,
+            "morale": 4,
+            "form": -0.2
+          }
+        },
+        {
+          "label": "Pretend you haven't seen it",
+          "result": "Very modest. Very you.",
+          "effects": {
+            "reputation": 1,
+            "morale": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "press_conference",
+      "category": "media",
+      "title": "In Front Of The Cameras",
+      "text": "The press officer puts you up for the pre-match press conference. The first question is about your form.",
+      "weight": 4,
+      "status": "pro",
+      "choices": [
+        {
+          "label": "Back yourself",
+          "result": "Confident without being cocky. Good answer.",
+          "effects": {
+            "reputation": 1,
+            "morale": 3
+          }
+        },
+        {
+          "label": "Talk up the team",
+          "result": "You say 'we' eleven times. The manager is delighted.",
+          "effects": {
+            "morale": 2,
+            "form": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "family_birthday",
+      "category": "personal",
+      "title": "A Family Birthday",
+      "text": "It's your mum's birthday and the whole family is getting together, two hours away, the night before a match.",
+      "weight": 4,
+      "status": "any",
+      "choices": [
+        {
+          "label": "Go, and drive back late",
+          "result": "Worth it for her face, but you're tired on matchday.",
+          "effects": {
+            "morale": 7,
+            "fitness": -10
+          }
+        },
+        {
+          "label": "Video call instead",
+          "result": "She understands. Mostly.",
+          "effects": {
+            "morale": -2,
+            "fitness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "new_car",
+      "category": "personal",
+      "title": "The Car",
+      "text": "Your first big pay packet has landed and there's a very fast car in the showroom window.",
+      "weight": 3,
+      "status": "pro",
+      "maxAge": 23,
+      "once": true,
+      "choices": [
+        {
+          "label": "Buy it",
+          "result": "It's ridiculous and you love it. The older players never let you forget it.",
+          "effects": {
+            "morale": 6,
+            "reputation": -1
+          }
+        },
+        {
+          "label": "Buy something sensible",
+          "result": "Your agent nods approvingly.",
+          "effects": {
+            "morale": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "first_house",
+      "category": "personal",
+      "title": "A Place Of Your Own",
+      "text": "You've found a house near the training ground. It needs work, but it's yours.",
+      "weight": 2,
+      "status": "pro",
+      "minAge": 21,
+      "once": true,
+      "choices": [
+        {
+          "label": "Buy it and settle down",
+          "result": "Shorter commute, better sleep.",
+          "effects": {
+            "morale": 5,
+            "fitness": 4
+          }
+        },
+        {
+          "label": "Keep renting for now",
+          "result": "You're not sure you'll be here long.",
+          "effects": {
+            "morale": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sleep_trouble",
+      "category": "personal",
+      "title": "Can't Sleep",
+      "text": "You've been lying awake replaying mistakes from the last game.",
+      "weight": 5,
+      "status": "any",
+      "maxMorale": 55,
+      "minYear": 1995,
+      "choices": [
+        {
+          "label": "Talk to the club psychologist",
+          "result": "It helps more than you expected.",
+          "effects": {
+            "morale": 5,
+            "form": 0.2
+          }
+        },
+        {
+          "label": "Push through it",
+          "result": "You're running on fumes.",
+          "effects": {
+            "fitness": -10,
+            "morale": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "charity_match",
+      "category": "personal",
+      "title": "Charity Day",
+      "text": "Your old school is holding a charity day and they've asked you to come back.",
+      "weight": 3,
+      "status": "any",
+      "choices": [
+        {
+          "label": "Go and sign everything",
+          "result": "The kids lose their minds. So do the teachers.",
+          "effects": {
+            "morale": 6,
+            "reputation": 1,
+            "fitness": -3
+          }
+        },
+        {
+          "label": "Send a signed shirt",
+          "result": "A kind gesture, and you keep your rest day.",
+          "effects": {
+            "morale": 1,
+            "fitness": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "diet",
+      "category": "personal",
+      "title": "Nutrition Plan",
+      "text": "The club nutritionist has handed you a new eating plan. Pizza is not on it.",
+      "weight": 4,
+      "status": "any",
+      "minYear": 1995,
+      "choices": [
+        {
+          "label": "Stick to it religiously",
+          "result": "You've never felt lighter.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "physical",
+                "amount": 1
+              }
+            ],
+            "fitness": 6,
+            "morale": -2
+          }
+        },
+        {
+          "label": "Cheat days are allowed, right?",
+          "result": "They're not, actually.",
+          "effects": {
+            "morale": 3,
+            "fitness": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "old_friends",
+      "category": "personal",
+      "title": "Old Friends",
+      "text": "Your mates from home are in town and want a big night. You've got a game in four days.",
+      "weight": 4,
+      "status": "any",
+      "maxAge": 26,
+      "choices": [
+        {
+          "label": "One drink, then home",
+          "result": "Everyone's happy and you're fresh.",
+          "effects": {
+            "morale": 4
+          }
+        },
+        {
+          "label": "Big night out",
+          "result": "You don't remember much, and neither does the fitness coach's patience.",
+          "effects": {
+            "morale": 7,
+            "fitness": -15,
+            "form": -0.3
+          }
+        },
+        {
+          "label": "Cook for them at yours",
+          "result": "Best of both.",
+          "effects": {
+            "morale": 5,
+            "fitness": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "homegrown_hero",
+      "category": "personal",
+      "title": "Hometown Hero",
+      "text": "Your local paper back home has done a full page on you. Your nan has bought twenty copies.",
+      "weight": 3,
+      "status": "any",
+      "maxAge": 21,
+      "choices": [
+        {
+          "label": "Send them a signed photo",
+          "result": "It's on the front of the next edition.",
+          "effects": {
+            "morale": 5,
+            "reputation": 1
+          }
+        },
+        {
+          "label": "Keep your head down",
+          "result": "You're happy for them, quietly.",
+          "effects": {
+            "morale": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "category": "personal",
+      "title": "Study On The Side",
+      "text": "The players' union runs courses for players. You could start a coaching badge or a degree part-time.",
+      "weight": 3,
+      "status": "pro",
+      "minAge": 24,
+      "once": true,
+      "choices": [
+        {
+          "label": "Start a coaching badge",
+          "result": "You start seeing the game differently.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "key",
+                "amount": 1
+              }
+            ],
+            "morale": 1,
+            "fitness": -3
+          }
+        },
+        {
+          "label": "Not now",
+          "result": "Football first.",
+          "effects": {
+            "morale": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "play_through_it",
+      "category": "injury",
+      "title": "Playing Through It",
+      "text": "Your hamstring's tight. The physio says rest; the manager says he needs you this week.",
+      "weight": 6,
+      "status": "any",
+      "choices": [
+        {
+          "label": "Strap it up and play",
+          "result": "You get through the warm-up.",
+          "effects": {
+            "morale": 2,
+            "injuryChance": 0.35,
+            "injuryWeeks": 3
+          }
+        },
+        {
+          "label": "Tell the manager you need a week",
+          "result": "He isn't happy, but you live to fight another day.",
+          "effects": {
+            "morale": -3,
+            "fitness": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "painkillers",
+      "category": "injury",
+      "title": "Jab Before Kick-Off",
+      "text": "Your ankle is swollen. The doctor offers a painkilling injection so you can play.",
+      "weight": 4,
+      "status": "pro",
+      "choices": [
+        {
+          "label": "Take the jab",
+          "result": "You can't feel a thing, which is the problem.",
+          "effects": {
+            "form": 0.2,
+            "injuryChance": 0.4,
+            "injuryWeeks": 4
+          }
+        },
+        {
+          "label": "Sit this one out",
+          "result": "It heals properly.",
+          "effects": {
+            "fitness": 10,
+            "morale": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "recovery_tech",
+      "category": "injury",
+      "title": "Cryotherapy",
+      "text": "The club's new cryotherapy chamber is minus 120 degrees. The physios want everyone in it after games.",
+      "weight": 4,
+      "status": "any",
+      "minYear": 2010,
+      "choices": [
+        {
+          "label": "Three minutes of agony",
+          "result": "Your legs feel brand new.",
+          "effects": {
+            "fitness": 12,
+            "morale": -1
+          }
+        },
+        {
+          "label": "Ice bath instead",
+          "result": "Old school, but it works.",
+          "effects": {
+            "fitness": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "tackle_in_training",
+      "category": "injury",
+      "title": "Reckless Tackle",
+      "text": "{teammate} flies into a tackle in training. You see it coming and have a split second.",
+      "weight": 4,
+      "status": "any",
+      "choices": [
+        {
+          "label": "Ride it",
+          "result": "You jump at the last moment and come out of it fine.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "dribbling",
+                "amount": 1
+              }
+            ],
+            "injuryChance": 0.2,
+            "injuryWeeks": 2
+          }
+        },
+        {
+          "label": "Pull out of it",
+          "result": "The ball's gone, but so is the danger.",
+          "effects": {
+            "morale": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "back_spasm",
+      "category": "injury",
+      "title": "Back Spasm",
+      "text": "You've woken up and can barely bend down to tie your boots.",
+      "weight": 3,
+      "status": "any",
+      "minAge": 26,
+      "choices": [
+        {
+          "label": "Get the physio to work on it",
+          "result": "Two days of treatment and you're moving again.",
+          "effects": {
+            "fitness": -5
+          }
+        },
+        {
+          "label": "Train anyway",
+          "result": "Bad idea.",
+          "effects": {
+            "fitness": -12,
+            "injuryChance": 0.3,
+            "injuryWeeks": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rival_starts",
+      "category": "rival",
+      "title": "Second Choice",
+      "text": "{rival} has started the last few games in your place. The manager says the shirt is up for grabs.",
+      "weight": 6,
+      "status": "any",
+      "needsRival": true,
+      "maxForm": 6.6,
+      "choices": [
+        {
+          "label": "Outwork {rival} every day",
+          "result": "You're first on the training pitch all week.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "key",
+                "amount": 1
+              }
+            ],
+            "fitness": -10,
+            "form": 0.2
+          }
+        },
+        {
+          "label": "Ask the manager what's missing",
+          "result": "He tells you straight. It stings, but now you know.",
+          "effects": {
+            "morale": -2,
+            "form": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "rival_banter",
+      "category": "rival",
+      "title": "Dressing Room Banter",
+      "text": "{rival} has stuck a picture of your worst miss on your locker.",
+      "weight": 4,
+      "status": "any",
+      "needsRival": true,
+      "choices": [
+        {
+          "label": "Laugh it off",
+          "result": "The lads respect you for it.",
+          "effects": {
+            "morale": 3
+          }
+        },
+        {
+          "label": "Get your own back",
+          "result": "You fill {rival}'s boots with shaving foam. War is declared.",
+          "effects": {
+            "morale": 5,
+            "form": -0.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "rival_injured",
+      "category": "rival",
+      "title": "Your Chance",
+      "text": "{rival} has picked up an injury. The place is yours for the next few weeks.",
+      "weight": 4,
+      "status": "any",
+      "needsRival": true,
+      "choices": [
+        {
+          "label": "Text {rival} to wish them well",
+          "result": "A classy move. The manager hears about it.",
+          "effects": {
+            "morale": 4,
+            "reputation": 1
+          }
+        },
+        {
+          "label": "Focus on grabbing your chance",
+          "result": "This is your shirt now.",
+          "effects": {
+            "form": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "rival_mentor",
+      "category": "rival",
+      "title": "Unexpected Help",
+      "text": "{rival} stays behind after training and offers to show you something about your positioning.",
+      "weight": 3,
+      "status": "any",
+      "needsRival": true,
+      "choices": [
+        {
+          "label": "Swallow your pride and listen",
+          "result": "Annoyingly, it's brilliant advice.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "key",
+                "amount": 1
+              }
+            ],
+            "morale": 2
+          }
+        },
+        {
+          "label": "Say thanks but no thanks",
+          "result": "You'll find your own way.",
+          "effects": {
+            "morale": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "rival_interview",
+      "category": "rival",
+      "title": "Comparison",
+      "text": "A journalist asks who should start: you or {rival}?",
+      "weight": 3,
+      "status": "any",
+      "needsRival": true,
+      "choices": [
+        {
+          "label": "Say it's the manager's call",
+          "result": "Diplomatic. Boring, but safe.",
+          "effects": {
+            "morale": 1
+          }
+        },
+        {
+          "label": "Say you, obviously",
+          "result": "{rival} reads it. So does everyone else.",
+          "effects": {
+            "reputation": 1,
+            "morale": 3,
+            "form": -0.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "fan_letter",
+      "category": "fans",
+      "title": "A Letter",
+      "text": "A young fan has written to you to say you're the reason they started playing.",
+      "weight": 4,
+      "status": "any",
+      "choices": [
+        {
+          "label": "Write back by hand",
+          "result": "Their mum sends you a photo of them in your shirt.",
+          "effects": {
+            "morale": 8
+          }
+        },
+        {
+          "label": "Get the club to send a signed photo",
+          "result": "Nice, but you wonder if you should have done more.",
+          "effects": {
+            "morale": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "fans_chant",
+      "category": "fans",
+      "title": "Your Own Song",
+      "text": "The away end has made up a song about you. It's catchy, and only slightly rude.",
+      "weight": 3,
+      "status": "any",
+      "minForm": 7.0,
+      "choices": [
+        {
+          "label": "Applaud them at full time",
+          "result": "They sing it all the way home.",
+          "effects": {
+            "morale": 8,
+            "reputation": 1
+          }
+        },
+        {
+          "label": "Pretend not to hear",
+          "result": "They sing it louder.",
+          "effects": {
+            "morale": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "booed",
+      "category": "fans",
+      "title": "Boos",
+      "text": "A section of the {club} crowd booed when your name was read out on Saturday.",
+      "weight": 4,
+      "status": "pro",
+      "maxForm": 5.8,
+      "choices": [
+        {
+          "label": "Win them back on the pitch",
+          "result": "You run yourself into the ground. They start to come round.",
+          "effects": {
+            "form": 0.3,
+            "fitness": -8,
+            "morale": -2
+          }
+        },
+        {
+          "label": "Cup your ear after scoring next time",
+          "result": "You'll have to score first.",
+          "effects": {
+            "morale": -4,
+            "reputation": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "fan_day",
+      "category": "fans",
+      "title": "Open Training",
+      "text": "{club} are opening the training ground to the fans for a day.",
+      "weight": 3,
+      "status": "any",
+      "choices": [
+        {
+          "label": "Stay for every selfie",
+          "result": "It takes three hours. You've made a lot of friends.",
+          "effects": {
+            "morale": 4,
+            "reputation": 1,
+            "fitness": -3
+          }
+        },
+        {
+          "label": "Do the drills and go",
+          "result": "Professional, polite and quick.",
+          "effects": {
+            "fitness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "agent_deal",
+      "category": "money",
+      "title": "Sponsorship",
+      "text": "Your agent has a sponsorship offer from a sports drink. It means a photoshoot on your day off.",
+      "weight": 4,
+      "status": "any",
+      "minYear": 1985,
+      "minOverall": 65,
+      "choices": [
+        {
+          "label": "Sign up",
+          "result": "Your face is on a can. Strange.",
+          "effects": {
+            "reputation": 2,
+            "fitness": -3,
+            "morale": 2
+          }
+        },
+        {
+          "label": "Turn it down",
+          "result": "You don't even like the drink.",
+          "effects": {
+            "morale": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bad_investment",
+      "category": "money",
+      "title": "Hot Tip",
+      "text": "{teammate} won't stop talking about a 'can't-lose' investment. A few of the lads are in.",
+      "weight": 3,
+      "status": "pro",
+      "minYear": 1990,
+      "choices": [
+        {
+          "label": "Put some money in",
+          "result": "Six weeks later, it's lost. So is the friendship with {teammate}, briefly.",
+          "effects": {
+            "morale": -6
+          }
+        },
+        {
+          "label": "Stay out of it",
+          "result": "You hear later that it went bust.",
+          "effects": {
+            "morale": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "charity_foundation",
+      "category": "money",
+      "title": "Giving Back",
+      "text": "Your agent suggests setting up a foundation in your hometown.",
+      "weight": 2,
+      "status": "pro",
+      "minAge": 25,
+      "minReputation": 50,
+      "once": true,
+      "choices": [
+        {
+          "label": "Do it properly",
+          "result": "A youth pitch with your name on the sign. Nothing feels better.",
+          "effects": {
+            "morale": 6,
+            "reputation": 3
+          }
+        },
+        {
+          "label": "Maybe later",
+          "result": "There's always next year.",
+          "effects": {
+            "morale": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "boot_switch",
+      "category": "money",
+      "title": "New Boots",
+      "text": "A rival brand is offering more money to switch boots. Yours feel perfect.",
+      "weight": 3,
+      "status": "pro",
+      "minYear": 1980,
+      "minOverall": 70,
+      "choices": [
+        {
+          "label": "Take the money",
+          "result": "The new ones give you blisters for a fortnight.",
+          "effects": {
+            "fitness": -8,
+            "reputation": 1,
+            "morale": 2
+          }
+        },
+        {
+          "label": "Stay with what works",
+          "result": "Your feet thank you.",
+          "effects": {
+            "morale": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "nation_scout",
+      "category": "international",
+      "title": "Watched",
+      "text": "The {nation} manager was in the stands last weekend, and he wasn't there for the pies.",
+      "weight": 4,
+      "status": "any",
+      "minOverall": 70,
+      "choices": [
+        {
+          "label": "Push yourself in training",
+          "result": "You're sharper than ever.",
+          "effects": {
+            "form": 0.3,
+            "fitness": -6
+          }
+        },
+        {
+          "label": "Don't think about it",
+          "result": "Easier said than done.",
+          "effects": {
+            "morale": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "dual_nationality",
+      "category": "international",
+      "title": "Another Country Calls",
+      "text": "A federation has been in touch: your grandmother's birthplace means you could play for them.",
+      "weight": 2,
+      "status": "any",
+      "minOverall": 66,
+      "maxAge": 24,
+      "once": true,
+      "choices": [
+        {
+          "label": "Wait for {nation}",
+          "result": "You'll hold out for your own country.",
+          "effects": {
+            "morale": 2
+          }
+        },
+        {
+          "label": "Say you'll think about it",
+          "result": "The {nation} press hear about it. Suddenly they're interested in you too.",
+          "effects": {
+            "reputation": 2,
+            "morale": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "youth_international",
+      "category": "international",
+      "title": "Youth Squad",
+      "text": "You've been called into the {nation} youth squad for a training camp.",
+      "weight": 4,
+      "status": "academy",
+      "minOverall": 56,
+      "once": true,
+      "choices": [
+        {
+          "label": "Go and impress",
+          "result": "You hold your own against the best kids in the country.",
+          "effects": {
+            "stats": [
+              {
+                "stat": "key",
+                "amount": 1
+              }
+            ],
+            "morale": 6,
+            "fitness": -6
+          }
+        },
+        {
+          "label": "Ask to stay with the academy",
+          "result": "It doesn't go down well with the federation.",
+          "effects": {
+            "morale": -3,
+            "reputation": -1
+          }
+        }
       ]
     }
   ]

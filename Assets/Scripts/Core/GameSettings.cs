@@ -23,6 +23,10 @@ namespace RiseToGlory.Core
         public int tickerSpeed;          // 0 normal, 1 fast, 2 very fast
         public bool skipTicker;          // go straight to the match result
         public bool autosave = true;
+        public int events = 2;           // how often events come: 0 off, 1 rare, 2 normal, 3 often
+
+        /// <summary>The events setting as a multiplier on the weekly chance of an event.</summary>
+        public float EventFrequency => events <= 0 ? 0f : events == 1 ? 0.5f : events == 2 ? 1f : 2f;
 
         // Display
         public WindowMode windowMode = WindowMode.Borderless;
@@ -79,6 +83,7 @@ namespace RiseToGlory.Core
 
         public void Sanitise()
         {
+            events = Math.Max(0, Math.Min(3, events));
             master = Clamp01(master); ui = Clamp01(ui); whistle = Clamp01(whistle);
             crowd = Clamp01(crowd); moments = Clamp01(moments); radio = Clamp01(radio);
             tickerSpeed = Math.Max(0, Math.Min(2, tickerSpeed));

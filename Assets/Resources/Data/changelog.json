@@ -2,6 +2,18 @@
   "stage": "Pre-alpha testing",
   "versions": [
     {
+      "version": "0.11.1",
+      "date": "2026-12-19",
+      "title": "Event cards and manager jobs",
+      "changes": [
+        "Events now open on full-screen cards: a colour and picture for each kind of event, the story, and every choice showing what it will do before you pick it. The outcome appears on the same card.",
+        "62 new events, 77 in all: training, the club, the media, life off the pitch, injuries, your rival, the fans, business and your country. Some use your club's, teammates' and rival's names, some risk an injury, and some only happen once in a career.",
+        "New Events setting: Off, Rare, Normal or Often.",
+        "Manager mode: a Jobs screen (J) lists open jobs at clubs and national teams with your chances, and you can apply yourself. A club in your league takes you on straight away; a club in another league from the summer. National jobs run alongside your club job.",
+        "Out of work? Find a job in your league mid-season instead of waiting for the summer."
+      ]
+    },
+    {
       "version": "0.11.0",
       "date": "2026-12-19",
       "title": "Real squads and Manager mode",

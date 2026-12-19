@@ -2,7 +2,7 @@
 
 ### From academy hopeful to all-time great. Every choice is yours.
 
-**Genre:** Sports, Simulation, Management  ·  **Platform:** Windows PC  ·  **Players:** Single-player  ·  **Version:** 0.12 (early access)
+**Genre:** Sports, Simulation, Management  ·  **Platform:** Windows PC  ·  **Players:** Single-player  ·  **Version:** 0.11.1 (early access)
 
 ---
 
